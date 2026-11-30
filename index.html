@@ -301,6 +301,8 @@ button.rung:hover{border-color:var(--fg)}
 .dot span{font-size:11px;line-height:1;font-variant-numeric:tabular-nums;color:var(--host-fg);pointer-events:none}
 .dot.me span{color:var(--bg);font-weight:700}
 .dot.res span{color:var(--accent);font-weight:700}
+@media(max-width:640px){.dots.lbl{grid-template-columns:repeat(8,minmax(0,1fr))!important;max-width:none!important}.dots.lbl .dot span{font-size:10.5px}}
+.dot.part{border:1.5px dashed var(--accent)}
 @media(max-width:640px){.dot span{font-size:9.5px}.dots.many .dot span{display:none}.dots.m8{grid-template-columns:repeat(8,minmax(0,1fr))!important;max-width:none!important}.dots.m8 .dot span{font-size:12px}}
 .dot-read{font-size:15px;min-height:1.8em;margin-top:12px;font-variant-numeric:tabular-nums}
 .dot-read b{font-weight:700}
@@ -672,12 +674,12 @@ function r3(I){
   $('s3Ladder').innerHTML=Array.from({length:hi-lo+1},(_,i)=>{const n=lo+i;return `<button type="button" class="rung${n===I.hb?' now':''}" data-hb="${n}"><span>ホスト部 ${n}ビット ・ /${32-n}</span><b>${comma(2**n)}個</b><em>使える ${comma(2**n-2)}台</em></button>`}).join('');
   const cells=Math.min(I.size,256),per=I.size/cells,cols=Math.min(cells,16);
   const meIdx=Math.floor((I.ip-I.net)/per);
-  $('s3DotTitle').innerHTML=per===1?`区画 ${ipStr(I.net)}/${I.p} のホスト部の値（0〜${comma(I.size-1)}）を、1マス1個で表示（マスを押すと2進数もわかります）`:`区画 ${ipStr(I.net)}/${I.p} のホスト部の値（0〜${comma(I.size-1)}）を256マスで表示（1マス = ${comma(per)}個）`;
-  const box=$('s3Dots');box.classList.toggle('many',cells>64);box.classList.toggle('m8',cols===16&&cells<=64);box.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;box.style.maxWidth=Math.min(680,cols*48)+'px';
+  $('s3DotTitle').innerHTML=per===1?`区画 ${ipStr(I.net)}/${I.p} のホスト部の値（0〜${comma(I.size-1)}）を、1マス1個で表示（マスを押すと2進数もわかります）`:`区画 ${ipStr(I.net)}/${I.p} のホスト部の値（0〜${comma(I.size-1)}）を256マスで表示（1マス = ${comma(per)}個${I.p>=20?'。マスの数字は、そのマスの先頭のホスト部の値':''}）`;
+  const box=$('s3Dots');const lab=per>1&&I.p>=20;box.classList.toggle('many',cells>64&&!lab);box.classList.toggle('lbl',lab);box.classList.toggle('m8',cols===16&&cells<=64);box.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;box.style.maxWidth=Math.min(680,cols*48)+'px';
   if(dotSel!==null&&dotSel>=cells)dotSel=null;
-  box.innerHTML=Array.from({length:cells},(_,i)=>{const res=per===1&&(i===0||i===cells-1);return `<button type="button" class="dot${res?' res':''}${i===meIdx?' me':''}${i===dotSel?' sel':''}" data-dot="${i}" aria-label="${dotLabel(I,i,per,true)}">${per===1?`<span>${i}</span>`:''}</button>`}).join('');
-  $('s3Read').innerHTML=dotSel===null?`<span class="rd rd-me"><i class="sw sw-me"></i>黒いマス：例のIPのホスト部 <b>${comma(I.ip-I.net)}</b>${per===1?`（${hbin(I.ip-I.net,I.hb)}）`:' を含むマス'}</span><span class="rd rd-use"><i class="sw sw-use"></i>グレーのマス：機器に使えるアドレス</span>${per===1?'<span class="rd rd-res"><i class="sw sw-res"></i>青い点線のマス：ネットワークとブロードキャスト（機器に使えない）</span>':''}`:dotLabel(I,dotSel,per,false);
-  $('s3Count').innerHTML=`<span class="chip res"><i class="sw sw-res"></i>ネットワーク 1</span>＋<span class="chip use"><i class="sw sw-use"></i>使える ${comma(I.usable)}</span>＋<span class="chip res"><i class="sw sw-res"></i>ブロードキャスト 1</span>＝<span class="chip tot">${comma(I.size)}個</span>${per===1?'':`<span class="cap" style="width:100%;margin:0">↑ この図は1マスに複数のアドレスをまとめているので、点線のマスは表示していません。</span>`}`;
+  box.innerHTML=Array.from({length:cells},(_,i)=>{const res=per===1&&(i===0||i===cells-1);return `<button type="button" class="dot${res?' res':''}${lab&&(i===0||i===cells-1)?' part':''}${i===meIdx?' me':''}${i===dotSel?' sel':''}" data-dot="${i}" aria-label="${dotLabel(I,i,per,true)}">${per===1?`<span>${i}</span>`:lab?`<span>${comma(i*per)}</span>`:''}</button>`}).join('');
+  $('s3Read').innerHTML=dotSel===null?`<span class="rd rd-me"><i class="sw sw-me"></i>黒いマス：例のIPのホスト部 <b>${comma(I.ip-I.net)}</b>${per===1?`（${hbin(I.ip-I.net,I.hb)}）`:' を含むマス'}</span><span class="rd rd-use"><i class="sw sw-use"></i>グレーのマス：機器に使えるアドレス</span>${per===1?'<span class="rd rd-res"><i class="sw sw-res"></i>青い点線のマス：ネットワークとブロードキャスト（機器に使えない）</span>':''}${per>1&&I.p>=20?'<span class="rd rd-res"><i class="sw sw-res"></i>青い点線の枠：ネットワーク（先頭のマス）とブロードキャスト（末尾のマス）を含むマス</span>':''}`:dotLabel(I,dotSel,per,false);
+  $('s3Count').innerHTML=`<span class="chip res"><i class="sw sw-res"></i>ネットワーク 1</span>＋<span class="chip use"><i class="sw sw-use"></i>使える ${comma(I.usable)}</span>＋<span class="chip res"><i class="sw sw-res"></i>ブロードキャスト 1</span>＝<span class="chip tot">${comma(I.size)}個</span>${per===1||I.p>=20?'':`<span class="cap" style="width:100%;margin:0">↑ この図は1マスに複数のアドレスをまとめているので、点線のマスは表示していません。</span>`}`;
 }
 function hbin(v,hb){return v.toString(2).padStart(hb,'0')}
 function dotLabel(I,i,per,plain){if(per===1){const a=I.net+i;const kind=i===0?'ネットワークアドレス（ホスト部が全部0・機器には使えない）':i===I.size-1?'ブロードキャストアドレス（ホスト部が全部1・機器には使えない）':'機器に使えるアドレス';const me=a===I.ip?'・例のIP':'';const cl=a===I.ip?'me':(i===0||i===I.size-1)?'res':'use';const t=`ホスト部 ${i}（2進数 ${hbin(i,I.hb)}）`;return plain?`${t} ${kind}${me}`:`<span class="rd rd-${cl}"><i class="sw sw-${cl}"></i><b>${t}</b> … ${kind}${me}</span>`}const st0=i*per,en=st0+per-1;const t=`ホスト部 ${comma(st0)}〜${comma(en)}`;return plain?t:`<b>${t}</b>（${comma(per)}個）`}
