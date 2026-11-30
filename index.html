@@ -31,7 +31,7 @@
   --host:#33302A;--host-fg:#CFC9BE;--ok:#6FCF9F;--ng:#FF8A80;color-scheme:dark}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--ctl-h,130px) + 16px)}
 body{background:var(--bg);color:var(--fg);font:400 17px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 button,input{font:inherit;color:inherit}
@@ -40,7 +40,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .num,.mono{font-variant-numeric:tabular-nums}
 sup{font-size:.6em;line-height:0}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
 /* header + hero */
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
@@ -205,6 +205,49 @@ button.bit:hover{filter:brightness(.95)}
 @keyframes flash{0%,30%{background:var(--accent-soft);box-shadow:0 0 0 10px var(--accent-soft)}100%{background:transparent;box-shadow:0 0 0 10px transparent}}
 .flash{animation:flash 1.8s ease-out;border-radius:6px}
 
+/* layout + sidebar */
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:1360px}
+.layout>main{min-width:0}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--ctl-h,130px) + 24px);align-self:start;padding-top:72px;max-height:calc(100vh - var(--ctl-h,130px) - 24px);overflow:auto}
+.side-h{font-size:12.5px;letter-spacing:.14em;color:var(--muted);margin:0 0 10px}
+.side ol{list-style:none;margin:0;padding:0;position:relative}
+.side ol::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:1px;background:var(--line)}
+.side a{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 8px 4px 0;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.4;position:relative}
+.side a:hover{color:var(--fg)}
+.sn{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums;position:relative}
+.side a.on{color:var(--accent);font-weight:700}
+.side a.on .sn{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.toc-fab,.side-scrim{display:none}
+@media(max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{position:fixed;z-index:40;left:0;right:0;bottom:0;top:auto;max-height:70vh;padding:20px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);transform:translateY(105%);transition:transform .25s ease;visibility:hidden}
+  .side.open{transform:none;visibility:visible}
+  .toc-fab{display:block;position:fixed;z-index:35;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:48px;padding:10px 18px;border-radius:999px;border:0;background:var(--fg);color:var(--bg);font-size:14px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+  .side-scrim{display:block;position:fixed;inset:0;z-index:38;background:rgba(0,0,0,.35)}
+  .side-scrim[hidden]{display:none}
+}
+/* step7 wildcard */
+.flip-row{font-size:13px;font-weight:700;color:var(--muted);padding-left:162px}
+.wc-calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr);gap:10px;max-width:860px}
+.wc-col,.wc-ans{border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.wc-col small,.wc-ans small{display:block;font-size:12.5px;color:var(--muted)}
+.wc-col span{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.wc-col b{display:block;font-family:var(--serif);font-weight:600;font-size:28px;font-variant-numeric:tabular-nums}
+.wc-ans{background:var(--panel);border-color:var(--fg)}
+.wc-ans b{display:block;font-family:var(--serif);font-weight:600;font-size:26px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.wc-mean{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px}
+.wc-mean>div{display:flex;align-items:center;gap:14px;border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.5}
+.wc-mean b{font-family:var(--serif);font-size:30px;width:44px;height:44px;border-radius:6px;display:grid;place-items:center;flex:none}
+.wc-m0{background:var(--accent-soft);color:var(--accent)}.wc-m0 b{background:var(--bg);border:1px solid var(--accent-line)}
+.wc-m1{background:var(--host);color:var(--host-fg)}.wc-m1 b{background:var(--bg)}
+.cli{display:grid;gap:10px;max-width:760px}
+.cli-line{background:var(--panel);border-radius:8px;padding:12px 16px;min-width:0}
+.cli-tag{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.cli code,.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;overflow-wrap:anywhere}
+.cli code b{color:var(--accent)}
+@media(max-width:860px){.wc-calc{grid-template-columns:repeat(2,minmax(0,1fr))}.wc-ans{grid-column:1/-1}.flip-row{padding-left:0}}
+@media(max-width:640px){.wc-mean{grid-template-columns:1fr}.toc-fab{padding:10px 16px;font-size:13px}}
+
 /* ladder */
 .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:12px 0}
 .rung{border:1px solid var(--line);border-radius:6px;padding:10px 8px;text-align:center;min-width:0;background:none}
@@ -354,7 +397,6 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   .legend{font-size:12.5px;gap:4px 12px}
   dl.gl{grid-template-columns:1fr}
   .quiz{padding:18px}
-  html{scroll-padding-top:170px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -379,7 +421,11 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   </div>
 </div>
 
-<main class="wrap">
+<div class="layout wrap">
+<nav class="side" id="side" aria-label="ステップ一覧"><p class="side-h">ステップ</p><ol><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">32個の0と1</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">/の数字は境界線</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">3</span><span class="st">使える台数</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">4</span><span class="st">どの区画に入る？</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">5</span><span class="st">区画はいくつ？</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">6</span><span class="st">台数から逆算</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカードマスク</span></a></li><li><a href="#s8" data-step="s8"><span class="sn">8</span><span class="st">練習問題</span></a></li></ol></nav>
+<button type="button" class="toc-fab" id="tocFab" aria-controls="side" aria-expanded="false">ステップ一覧</button>
+<div class="side-scrim" id="sideScrim" hidden></div>
+<main>
 
 <section class="ch" id="s1">
   <div class="ch-num">ステップ 1</div>
@@ -467,6 +513,39 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 
 <section class="ch" id="s7">
   <div class="ch-num">ステップ 7</div>
+  <div class="fig">
+    <p class="fig-title">ワイルドカードマスク：サブネットマスクの0と1を、すべて反対にしたもの</p>
+    <div class="and" id="s7Bits"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title">10進数では、各オクテットを255から引く</p>
+    <div class="wc-calc" id="s7Calc"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title">ビットの意味</p>
+    <div class="wc-mean"><div class="wc-m0"><b>0</b><span>このビットは<br>必ず一致させる</span></div><div class="wc-m1"><b>1</b><span>このビットは<br>何でもよい</span></div></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title" id="s7RangeTitle"></p>
+    <div class="range" id="s7Range"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title">ルーターの設定での使い方（例のIPの区画）</p>
+    <div class="cli" id="s7Cli"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title">よく使うワイルドカードマスク</p>
+    <div class="tbl-wrap"><table><thead><tr><th>ワイルドカードマスク</th><th>意味</th><th>書き方の例</th></tr></thead><tbody>
+      <tr><td><b>0.0.0.0</b></td><td>32ビットすべて一致 ＝ 1台だけ</td><td><code class="kbd">host 192.168.10.77</code> と同じ</td></tr>
+      <tr><td><b>255.255.255.255</b></td><td>すべて何でもよい ＝ すべてのアドレス</td><td><code class="kbd">any</code> と同じ</td></tr>
+      <tr><td><b>0.0.0.255</b></td><td>第4オクテットだけ何でもよい ＝ /24 の区画</td><td>192.168.10.0 0.0.0.255</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="note"><b class="lbl">ポイント</b>サブネットマスクとワイルドカードマスクを足すと、どのオクテットも必ず255になります。</div>
+</section>
+
+<section class="ch" id="s8">
+  <div class="ch-num">ステップ 8</div>
   <div class="quiz" id="quiz"></div>
   <div class="fig">
     <p class="fig-title">早見表（行を押すと、その/の数字を上のバーに入れます）</p>
@@ -484,6 +563,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   </dl></details>
 </section>
 </main>
+</div>
 <footer class="wrap foot">Subnet Studio ・ IPv4の学習用 ・ 計算はすべてこのページの中で行います（/31・/32 などの特殊な区画は扱いません）</footer>
 
 <script>
@@ -529,7 +609,7 @@ function render(){
   $('pfxMinus').disabled=st.p<=MINP;$('pfxPlus').disabled=st.p>=MAXP;
   if(document.activeElement!==$('ipIn'))$('ipIn').value=ipStr(st.ip);
   $('ctlSum').innerHTML=`区画 <b>${ipStr(I.net)}/${st.p}</b>（${comma(I.size)}個）・ 使える台数 <b>${comma(I.usable)}台</b>`;
-  r1(I);r2(I);r3(I);r4(I);r5(I);r6();renderCheat();save();
+  r1(I);r2(I);r3(I);r4(I);r5(I);r6();r7(I);renderCheat();save();
 }
 
 function r1(I){$('s1Bits').innerHTML=octetGrid(I.ip,{click:'flip',weights:true,sum:true});}
@@ -606,6 +686,15 @@ function r5(I){
   <div class="tbl-wrap"><table><thead><tr><th>何番目</th><th>区画（ネットワーク）</th><th>使えるIPの範囲</th><th>ブロードキャスト</th></tr></thead><tbody>${tr}</tbody></table></div>`;
 }
 
+function r7(I){
+  const wc=(~I.m)>>>0,wo=octs(wc);
+  const row=(t,s,v2)=>`<div class="and-row"><div>${t}<small>${s}</small></div><div class="and-oct">${octs(v2).map((d,i)=>`<div><div class="bits small">${W.map((w,j)=>{const nn=i*8+j,bit=(v2>>>(31-nn))&1;return `<span class="bit ${nn<I.p?'net':'host'}${nn===I.p-1?' cut':''}">${bit}</span>`}).join('')}</div><div class="oct-dec">${d}</div></div>`).join('')}</div></div>`;
+  $('s7Bits').innerHTML=row('サブネットマスク',I.mo.join('.'),I.m)+`<div class="flip-row" aria-hidden="true">↓ 0と1を反対にする</div>`+row('ワイルドカードマスク',wo.join('.'),wc);
+  $('s7Calc').innerHTML=I.mo.map((m,i)=>`<div class="wc-col"><small>第${i+1}オクテット</small><span>255 − ${m}</span><b>${wo[i]}</b></div>`).join('')+`<div class="wc-ans"><small>ワイルドカードマスク</small><b>${wo.join('.')}</b></div>`;
+  $('s7RangeTitle').innerHTML=`「${ipStr(I.net)} ${wo.join('.')}」が一致するアドレスの範囲（区画全体）`;
+  $('s7Range').innerHTML=`<div class="r-res"><small>最初<br>（ホスト部が全部0）</small><b>${ipStr(I.net)}</b></div><div class="r-use"><div><small>ワイルドカードが1のビット</small><b>${I.hb}ビット</b></div><span class="r-mid">← ${sup(2,I.hb)} = ${comma(I.size)}個 →</span><div style="text-align:right"><small>が何でもよい</small><b>${comma(I.size)}個</b></div></div><div class="r-res"><small>最後<br>（ホスト部が全部1）</small><b>${ipStr(I.bc)}</b></div>`;
+  $('s7Cli').innerHTML=`<div class="cli-line"><span class="cli-tag">アクセスリスト（ACL）</span><code>access-list 10 permit ${ipStr(I.net)} <b>${wo.join('.')}</b></code></div><div class="cli-line"><span class="cli-tag">OSPF</span><code>network ${ipStr(I.net)} <b>${wo.join('.')}</b> area 0</code></div><p class="cap">サブネットマスク（${I.mo.join('.')}）ではなく、ワイルドカードマスク（${wo.join('.')}）で書く点に注意します。</p>`;
+}
 function r6(){
   const h=st.hosts,box=$('s6Body');
   if(!Number.isInteger(h)||h<1){box.innerHTML='<p class="note">1以上の整数で台数を入れてください。</p>';return;}
@@ -627,7 +716,7 @@ const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function randIp(){const t=ri(0,2);return t===0?((10*2**24)+ri(0,2**24-1)):t===1?((172*2**24)+(ri(16,31)*2**16)+ri(0,65535)):((192*2**24)+(168*2**16)+ri(0,65535))}
 let Q=null,score={ok:0,n:0};
 function newQ(){
-  const types=['net','bc','hosts','mask','prefix','count'];const type=types[ri(0,types.length-1)];
+  const types=['net','bc','hosts','mask','prefix','count','wild','wild2p'];const type=types[ri(0,types.length-1)];
   const p=ri(20,30),ip=randIp(),I=info(ip,p);let q={type,ip,p};
   if(type==='net'){q.text=`${ipStr(ip)}/${p} のネットワークアドレスは？`;q.ph='例：192.168.1.0';q.ans=ipStr(I.net);q.exp=[`区画は第${I.k+1}オクテットで ${I.inc} ずつ（256 − ${I.mo[I.k]}）`,`${I.o[I.k]} ÷ ${I.inc} = ${Math.floor(I.o[I.k]/I.inc)} あまり ${I.o[I.k]%I.inc} → × ${I.inc} = ${I.no[I.k]}`,`${I.k<3?'右側のオクテットを0にして ':''}${ipStr(I.net)}`];}
   else if(type==='bc'){q.text=`${ipStr(ip)}/${p} のブロードキャストアドレスは？`;q.ph='例：192.168.1.255';q.ans=ipStr(I.bc);q.exp=[`まずネットワークアドレスを求める → ${ipStr(I.net)}`,`第${I.k+1}オクテット：${I.no[I.k]} + ${I.inc} − 1 = ${I.bo[I.k]}`,`${I.k<3?'右側のオクテットを255にして ':''}${ipStr(I.bc)}`];}
@@ -635,6 +724,8 @@ function newQ(){
   else if(type==='mask'){q.text=`/${p} をサブネットマスクで書くと？`;q.ph='例：255.255.255.0';q.ans=I.mo.join('.');const u=W.slice(0,p-I.k*8);q.exp=[`左から1を${p}個並べ、8個ずつ区切る`,`全部1のオクテットは255、境界の第${I.k+1}オクテットは ${u.join('+')} = ${I.mo[I.k]}`,`答え：${I.mo.join('.')}`];}
   else if(type==='prefix'){const n=ri(3,10),h=ri(2**(n-1)-1,2**n-2);q.p=32-n;q.text=`${h}台をつなぎたい。足りる中でいちばん小さい区画の「/の数字」は？`;q.ph='例：/26';q.ans='/'+(32-n);q.exp=[`必要なアドレス：${h} + 2 = ${h+2}個`,`${h+2}個以上でいちばん小さい2の累乗：2の${n}乗 = ${2**n}`,`32 − ${n} = /${32-n}`];}
   else {const base=p>24?24:16;q.base=base;q.text=`/${base} の区画を /${p} に分けると、区画はいくつできる？`;q.ph='例：4';q.ans=String(2**(p-base));q.exp=[`借りたビット：${p} − ${base} = ${p-base}ビット`,`区画の数：2の${p-base}乗 = ${comma(2**(p-base))}個`];}
+  if(type==='wild'){const wo=I.mo.map(m=>255-m);q.text=ri(0,1)?`/${p} のワイルドカードマスクは？`:`サブネットマスク ${I.mo.join('.')} のワイルドカードマスクは？`;q.ph='例：0.0.0.63';q.ans=wo.join('.');q.exp=[`サブネットマスク：${I.mo.join('.')}`,`各オクテットを255から引く：${I.mo.map((m,i)=>`255−${m}=${wo[i]}`).join('、')}`,`答え：${wo.join('.')}`];}
+  if(type==='wild2p'){const wo=I.mo.map(m=>255-m);q.text=`ワイルドカードマスク ${wo.join('.')} を「/の数字」で書くと？`;q.ph='例：/26';q.ans='/'+p;q.exp=[`255から引いてサブネットマスクに戻す：${I.mo.join('.')}`,`ワイルドカードの1のビット（何でもよいビット）は ${32-p}個`,`32 − ${32-p} = /${p}`];}
   Q=q;drawQ(null);
 }
 function norm(s){return toHalf(s).trim().replace(/[\s,，台個つ]/g,'')}
@@ -668,7 +759,7 @@ document.addEventListener('click',e=>{
   if(t.id==='qCheck'){check(false);return;}
   if(t.id==='qGive'){check(true);return;}
   if(t.id==='qNext'){newQ();$('qIn').focus();return;}
-  if(t.id==='qShow'){st.ip=Q.ip;st.p=Q.p;if(Q.base)st.base=Q.base;dotSel=null;render();$(Q.type==='count'?'s5':Q.type==='hosts'||Q.type==='prefix'?'s3':Q.type==='mask'?'s2':'s4').scrollIntoView({behavior:'smooth'});return;}
+  if(t.id==='qShow'){st.ip=Q.ip;st.p=Q.p;if(Q.base)st.base=Q.base;dotSel=null;render();$(Q.type==='wild'||Q.type==='wild2p'?'s7':Q.type==='count'?'s5':Q.type==='hosts'||Q.type==='prefix'?'s3':Q.type==='mask'?'s2':'s4').scrollIntoView({behavior:'smooth'});return;}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='qIn'){check(false);}else if(e.target.dataset&&e.target.dataset.cp){setP(+e.target.dataset.cp);}}});
 $('hostIn').addEventListener('input',e=>{st.hosts=e.target.value===''?NaN:Number(e.target.value);r6();if(Number.isInteger(st.hosts))save();});
@@ -677,6 +768,17 @@ $('themeBtn').onclick=()=>{const cur=st.theme||(matchMedia('(prefers-color-schem
 $('ipZero').onclick=()=>{st.ip=0;$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value='0.0.0.0';dotSel=null;render();};
 $('hostIn').value=st.hosts;
 render();newQ();
+/* sidebar */
+(function(){const links=[...document.querySelectorAll('.side a')],side=$('side'),fab=$('tocFab'),scrim=$('sideScrim');
+  const setH=()=>document.documentElement.style.setProperty('--ctl-h',document.querySelector('.ctl').offsetHeight+'px');setH();addEventListener('resize',setH);
+  const close=()=>{side.classList.remove('open');scrim.hidden=true;fab.setAttribute('aria-expanded','false')};
+  fab.onclick=()=>{const o=!side.classList.contains('open');side.classList.toggle('open',o);scrim.hidden=!o;fab.setAttribute('aria-expanded',String(o))};
+  scrim.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.step).scrollIntoView({behavior:'smooth',block:'start'});close();}));
+  const secs=links.map(a=>$(a.dataset.step));
+  const mark=()=>{const y=(document.querySelector('.ctl').offsetHeight)+innerHeight*0.25;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}links.forEach(a=>{const on=a.dataset.step===cur.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})};
+  addEventListener('scroll',mark,{passive:true});mark();
+})();
 })();
 </script>
 </body>
