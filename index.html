@@ -265,6 +265,20 @@ button.bit:hover{filter:brightness(.95)}
 @media(max-width:860px){.use-grid,.vs{grid-template-columns:1fr}}
 @media(max-width:640px){.wc-mean{grid-template-columns:1fr}.toc-fab{padding:10px 16px;font-size:13px}}
 
+/* 255 vs 256 */
+.cnt256{max-width:620px;margin-top:22px}
+.c-row{display:flex;gap:4px}
+.c-row span{flex:1 1 0;min-width:0;text-align:center;padding:8px 0;border:1px solid var(--line);border-radius:4px;font-size:15px;font-variant-numeric:tabular-nums}
+.c-row .cdots{border:0;color:var(--muted)}
+.c-row .cend{border:1.5px solid var(--fg);font-weight:700}
+.c-lab{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:700;margin-top:6px;line-height:1.4}
+.c-lab small{display:block;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-lab span:last-child{text-align:right}
+.c-brace{margin-top:12px;border-top:2px solid var(--accent);padding-top:8px;text-align:center;font-size:15px;position:relative}
+.c-brace::before,.c-brace::after{content:"";position:absolute;top:-8px;width:2px;height:8px;background:var(--accent)}
+.c-brace::before{left:0}.c-brace::after{right:0}
+.c-brace b{color:var(--accent)}
+
 /* ladder */
 .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:12px 0}
 .rung{border:1px solid var(--line);border-radius:6px;padding:10px 8px;text-align:center;min-width:0;background:none}
@@ -451,6 +465,12 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <div class="octets" id="s1Bits"></div>
     <div class="note"><b class="lbl">ビットの重さは 2<sup>n</sup></b>右端のビットから順に 2<sup>0</sup> = 1、2<sup>1</sup> = 2、2<sup>2</sup> = 4 … 2<sup>7</sup> = 128。左へ1つ進むごとに重さは2倍になります。<b>1になっているビットの 2<sup>n</sup> を足した数</b>が、IPアドレスの数字です。</div>
     <p class="cap">4つの数字それぞれを「オクテット」と呼びます。8ビットすべてが1なら 2<sup>7</sup>+2<sup>6</sup>+2<sup>5</sup>+2<sup>4</sup>+2<sup>3</sup>+2<sup>2</sup>+2<sup>1</sup>+2<sup>0</sup> = 255 なので、1つの数字は0〜255です。</p>
+    <div class="cnt256" role="img" aria-label="0から255まで。最大値は255、総数は256通り">
+      <div class="c-row"><span class="cend">0</span><span>1</span><span>2</span><span>3</span><span class="cdots">…</span><span>253</span><span>254</span><span class="cend">255</span></div>
+      <div class="c-lab"><span>最小値 0<small>全部0：00000000</small></span><span>最大値 255<small>全部1：11111111</small></span></div>
+      <div class="c-brace">0 も 1個と数えるので、<b>総数は 255 + 1 = 256通り</b>（= 2<sup>8</sup>）</div>
+    </div>
+    <div class="note"><b class="lbl">最大値と総数は1つずれる</b>数え始めが 1 ではなく 0 だからです。指で数えると「0, 1, 2 … 255」で256個。ステップ3の区画の大きさ（2<sup>n</sup>）や、ステップ4の「256 − マスク」は、この<b>総数</b>のほうを使っています。</div>
   </div>
 </section>
 
