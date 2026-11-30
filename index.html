@@ -66,6 +66,8 @@ sup{font-size:.6em;line-height:0}
 .ip-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .zero-btn{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .zero-btn:hover{border-color:var(--fg)}
+.zero-btn em{font-style:normal}
+@media(max-width:640px){.ip-row{flex-wrap:nowrap;gap:4px}.ip-row .ip-in{width:8.2em;padding:6px 8px}.zero-btn{padding:6px 10px;font-size:12.5px}}
 .pfx{display:flex;align-items:center;gap:8px}
 .step-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:none;font-size:20px;line-height:1}
 .step-btn:hover{border-color:var(--fg)}
@@ -427,7 +429,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 
 <div class="ctl" role="region" aria-label="例のIPアドレスと/の数字">
   <div class="wrap ctl-in">
-    <div><label for="ipIn">例のIPアドレス</label><div class="ip-row"><input id="ipIn" class="ip-in" value="192.168.10.77" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="例のIPアドレス"><button type="button" id="ipZero" class="zero-btn" aria-label="例のIPアドレスを0.0.0.0にする">0.0.0.0 にする</button><button type="button" class="zero-btn" data-ip="192.168.10.0" aria-label="例のIPアドレスを192.168.10.0にする">192.168.10.0 にする</button></div></div>
+    <div><label for="ipIn">例のIPアドレス</label><div class="ip-row"><input id="ipIn" class="ip-in" value="192.168.10.77" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="例のIPアドレス"><button type="button" id="ipZero" class="zero-btn" aria-label="例のIPアドレスを0.0.0.0にする">0.0.0.0<em class="lg-x"> にする</em></button><button type="button" class="zero-btn" data-ip="192.168.10.0" aria-label="例のIPアドレスを192.168.10.0にする">192.168.10.0<em class="lg-x"> にする</em></button></div></div>
     <div><label for="pfxRange">/の数字（プレフィックス長）</label>
       <div class="pfx"><button type="button" class="step-btn" id="pfxMinus" aria-label="/の数字を1減らす">−</button><span class="pfx-val" id="pfxVal">/26</span><button type="button" class="step-btn" id="pfxPlus" aria-label="/の数字を1増やす">＋</button><input type="range" id="pfxRange" min="8" max="30" value="26" aria-label="/の数字"></div></div>
     <div class="ctl-sum" id="ctlSum" aria-live="polite"></div>
