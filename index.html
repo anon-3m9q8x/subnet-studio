@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Subnet Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap">
+<style>
+/* Layout: editorial textbook. One reading column (~620px) for prose, figures run wider. Seven steps in order.
+   Visual code used everywhere: blue = network part, warm gray = host part, dashed = unusable address. One accent only. */
+:root{
+  --bg:oklch(0.975 0.008 80);--panel:oklch(0.945 0.011 80);--panel-2:oklch(0.915 0.013 80);
+  --fg:#1E1E1E;--muted:#5C5852;--line:oklch(0.85 0.012 80);
+  --accent:#1F5FD6;--accent-soft:color-mix(in srgb,#1F5FD6 15%,oklch(0.975 0.008 80));--accent-line:color-mix(in srgb,#1F5FD6 50%,oklch(0.85 0.012 80));
+  --host:oklch(0.9 0.012 80);--host-fg:#4A463F;
+  --ok:#1E7A4F;--ng:#B42318;
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1A1916;--panel:#24221E;--panel-2:#2E2B26;--fg:#ECE9E2;--muted:#ABA69C;--line:#3B3832;
+  --accent:#86AEFF;--accent-soft:color-mix(in srgb,#86AEFF 18%,#1A1916);--accent-line:color-mix(in srgb,#86AEFF 55%,#3B3832);
+  --host:#33302A;--host-fg:#CFC9BE;--ok:#6FCF9F;--ng:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A1916;--panel:#24221E;--panel-2:#2E2B26;--fg:#ECE9E2;--muted:#ABA69C;--line:#3B3832;
+  --accent:#86AEFF;--accent-soft:color-mix(in srgb,#86AEFF 18%,#1A1916);--accent-line:color-mix(in srgb,#86AEFF 55%,#3B3832);
+  --host:#33302A;--host-fg:#CFC9BE;--ok:#6FCF9F;--ng:#FF8A80;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.num,.mono{font-variant-numeric:tabular-nums}
+sup{font-size:.6em;line-height:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* header + hero */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+.brand{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.04em}
+.brand span{color:var(--accent)}
+.brand small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:none}
+.hero{padding-block:13vh 7vh}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--muted)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,6vw,62px);line-height:1.3;letter-spacing:-.01em;margin:14px 0 24px;max-width:14em;word-break:auto-phrase;text-wrap:balance}
+.lead{max-width:600px;color:var(--muted);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;padding:0;list-style:none}
+.toc button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:none;padding:8px 16px;font-size:14px}
+.toc button:hover{border-color:var(--fg)}
+.toc b{font-weight:500;color:var(--muted);margin-right:6px}
+
+/* sticky controls */
+.ctl{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ctl-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:12px}
+.ctl label{font-size:13px;color:var(--muted);display:block;line-height:1.3}
+.ip-in{width:11.5em;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 10px;font-size:17px;font-variant-numeric:tabular-nums}
+.ip-in[aria-invalid="true"]{border-color:var(--ng)}
+.ip-row{display:flex;gap:6px;align-items:center}
+.zero-btn{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zero-btn:hover{border-color:var(--fg)}
+.pfx{display:flex;align-items:center;gap:8px}
+.step-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:none;font-size:20px;line-height:1}
+.step-btn:hover{border-color:var(--fg)}
+.pfx-val{font-family:var(--serif);font-weight:600;font-size:30px;min-width:2.4em;text-align:center;color:var(--accent);font-variant-numeric:tabular-nums}
+.pfx input[type=range]{width:180px;accent-color:var(--accent)}
+.ctl-sum{font-size:14px;color:var(--muted);margin-left:auto;text-align:right;line-height:1.5}
+.ctl-sum b{color:var(--fg);font-weight:500}
+.ctl-err{width:100%;font-size:13px;color:var(--ng);margin:-4px 0 0}
+.ctl-err:empty{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);width:100%}
+.legend em{font-style:normal}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.lg-net{background:var(--accent-soft);border:1px solid var(--accent-line)}
+.lg-host{background:var(--host)}
+.lg-res{border:1.5px dashed var(--accent);background:var(--accent-soft)}
+
+/* chapters */
+.ch{padding-block:88px 8px}
+main>.ch:first-child{padding-top:56px}
+.ch+.ch{border-top:1px solid var(--line);margin-top:72px}
+.ch-num{font-size:13px;letter-spacing:.14em;color:var(--muted)}
+.ch h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.6vw,40px);line-height:1.4;margin:8px 0 16px;max-width:20em;word-break:auto-phrase;text-wrap:balance}
+.prose{max-width:620px}
+.prose p{margin:0 0 14px}
+.fig{margin-block:30px}
+.fig-title{font-size:14px;font-weight:700;margin:0 0 10px}
+.cap{font-size:13.5px;color:var(--muted);margin:10px 0 0;max-width:640px}
+.note{max-width:620px;background:var(--panel);border-left:2px solid var(--fg);padding:12px 16px;border-radius:0 6px 6px 0;font-size:15px;margin:22px 0}
+.note b.lbl{font-size:12.5px;letter-spacing:.08em;margin-right:8px}
+.formula{font-family:var(--serif);font-size:clamp(22px,3.4vw,36px);line-height:1.6;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:26px 0}
+.formula .arrow{color:var(--muted);font-family:var(--sans);font-size:.7em}
+.formula .hl{color:var(--accent)}
+.formula small{font-family:var(--sans);font-size:13px;color:var(--muted);display:block;line-height:1.3}
+.formula .term{display:inline-block}
+
+/* bits */
+.octets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 30px}
+.oct{min-width:0;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px 12px}
+.octets>.oct:not(:last-child)::after{content:"";position:absolute;right:-19px;top:76px;width:8px;height:8px;border-radius:50%;background:var(--fg)}
+.and-oct>div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px;position:relative}
+.and-oct>div:not(:last-child)::after{content:"";position:absolute;right:-15px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--fg)}
+.oct-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.oct-head span{font-size:12.5px;color:var(--muted)}
+.oct-head b{font-family:var(--serif);font-weight:600;font-size:26px;font-variant-numeric:tabular-nums}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.bit{position:relative;min-width:0;height:44px;border-radius:4px;display:grid;place-items:center;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;border:1px solid transparent;background:none;padding:0;transition:background .15s,color .15s}
+.bit.on{background:var(--fg);color:var(--bg)}
+.bit.off{border-color:var(--line);color:var(--muted)}
+.bit.net{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+.bit.host{background:var(--host);color:var(--host-fg)}
+.bit.cut::after{content:"";position:absolute;right:-3px;top:-7px;bottom:-7px;width:3px;border-radius:2px;background:var(--fg);transform:translateX(50%)}
+.bits.small .bit{height:32px;font-size:14px}
+.weights{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin-top:4px}
+.weights span{text-align:center;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.weights span.used{color:var(--fg);font-weight:700}
+.weights span b{display:block;font-size:13px;font-weight:inherit;line-height:1.5}
+.weights span small{display:block;font-size:11px;line-height:1.2}
+.sum{font-size:13.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sum b{color:var(--fg)}
+button.bit:hover{filter:brightness(.95)}
+
+.split{display:flex;height:52px;border-radius:6px;overflow:hidden;margin:6px 0}
+.split div{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;transition:flex-grow .25s}
+.split .s-net{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);border-radius:6px 0 0 6px}
+.split .s-host{background:var(--host);color:var(--host-fg)}
+
+/* stat cards */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.card{background:var(--panel);border-radius:6px;padding:14px 16px;min-width:0}
+.card small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.card b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;margin-top:4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+
+/* special /31 /32 */
+.special{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sp-card{border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.sp-tag{margin:0;font-family:var(--serif);font-weight:600;font-size:30px;color:var(--accent);line-height:1.2}
+.sp-card h3{margin:0;font-size:16px;font-weight:700}
+.sp-sub{margin:0;font-size:14px;color:var(--muted)}
+.sp-sub b{color:var(--fg)}
+.sp-card .oct-head span{font-size:12px}
+.addr-cells{display:flex;gap:6px}
+.addr-cells div{flex:1;min-width:0;background:var(--host);color:var(--host-fg);border-radius:6px;padding:8px;text-align:center;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.addr-cells small{display:block;font-size:12px;font-weight:400}
+.p2p{display:flex;align-items:center;margin-top:6px;padding-top:22px}
+.p2p.solo{padding-top:4px}
+.node{border:1.5px solid var(--fg);border-radius:8px;padding:8px 10px;text-align:center;min-width:0;background:var(--bg);flex:0 1 auto}
+.node b{display:block;font-size:13px}
+.node span{display:block;font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.link{flex:1 1 40px;min-width:28px;height:2px;background:var(--fg);position:relative}
+.link span{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
+@media(max-width:860px){.special{grid-template-columns:1fr}}
+/* router symbol */
+.p2p{align-items:flex-start;padding-top:8px}
+.rnode{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0;flex:0 0 auto}
+.rt{width:96px;height:auto;display:block;overflow:visible}
+.rt.rt-wide{width:112px}
+.rt-shadow{fill:var(--line);opacity:.6}
+.rt-body{fill:var(--panel-2);stroke:var(--fg);stroke-width:1.6}
+.rt-band{fill:none;stroke:var(--fg);stroke-width:1;opacity:.35}
+.rt-top{fill:var(--bg);stroke:var(--fg);stroke-width:1.6}
+.rt-ar line{stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.rt-ar polygon{fill:var(--accent)}
+.rt-led{fill:var(--line)}
+.rt-led.on{fill:var(--ok);animation:led 1.8s steps(1) infinite}
+.rt-port{fill:var(--fg);opacity:.75}
+.rt-loop{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
+.rt-loop-h{fill:var(--accent)}
+@keyframes led{60%{opacity:.25}}
+.rnode b{font-size:14px;margin-top:6px}
+.intf{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.rip{font-size:13.5px;color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.link{align-self:flex-start;margin-top:40px;background:var(--fg)}
+.link::before,.link::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--fg);box-sizing:border-box}
+.link::before{left:-4px}.link::after{right:-4px}
+.link span{bottom:10px}
+.pkt{position:absolute;top:-4px;left:6px;width:10px;height:10px;border-radius:2px;background:var(--accent);animation:pkt 2.8s ease-in-out infinite alternate}
+@keyframes pkt{to{left:calc(100% - 16px)}}
+@keyframes pktv{to{top:calc(100% - 16px)}}
+@media(max-width:640px){.p2p{flex-direction:column;align-items:flex-start;padding-top:4px}.link{flex:none;width:2px;height:64px;min-width:0;margin:6px 0 6px 47px}.link::before{left:-3px;top:-4px}.link::after{right:auto;left:-3px;top:auto;bottom:-4px}.link span{left:16px;bottom:auto;top:50%;transform:translateY(-50%)}.pkt{left:-4px;top:6px;animation-name:pktv}}
+
+/* step5 before/after */
+.ba{display:flex;align-items:stretch;gap:12px;margin:8px 0 28px;max-width:760px}
+.ba-box{border:1px solid var(--line);border-radius:8px;padding:14px 18px;min-width:0;flex:1 1 0}
+.ba-box small{display:block;font-size:12.5px;color:var(--muted)}
+.ba-box b{display:block;font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.3}
+.ba-box span{font-size:14px;font-variant-numeric:tabular-nums}
+.ba-box.now{border-color:var(--accent);background:var(--accent-soft)}
+.ba-box.now b{color:var(--accent)}
+.ba-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);flex:0 0 auto;text-align:center}
+.ba-g{font-size:30px;line-height:1}
+.ba-arrow small{font-size:12.5px;margin-top:4px}
+@media(max-width:640px){.ba{flex-direction:column}.ba-arrow{flex-direction:row;gap:8px}.ba-g{transform:rotate(90deg)}.ba-arrow small{margin:0}}
+
+/* jumps */
+.jump{margin-top:-8px}
+.jump .btn{font-size:14px}
+@keyframes flash{0%,30%{background:var(--accent-soft);box-shadow:0 0 0 10px var(--accent-soft)}100%{background:transparent;box-shadow:0 0 0 10px transparent}}
+.flash{animation:flash 1.8s ease-out;border-radius:6px}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:12px 0}
+.rung{border:1px solid var(--line);border-radius:6px;padding:10px 8px;text-align:center;min-width:0;background:none}
+.rung span{display:block;font-size:12.5px;color:var(--muted)}
+.rung b{display:block;font-family:var(--serif);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.rung em{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:2px}
+.rung.now{border:2px solid var(--accent);background:var(--accent-soft)}
+.rung.now b,.rung.now em{color:var(--accent)}
+.rung.short{opacity:.6}
+.rung.short em{color:var(--ng)}
+button.rung:hover{border-color:var(--fg)}
+
+/* dots */
+.dots{display:grid;gap:4px;margin-top:8px}
+.dot{aspect-ratio:1;border-radius:3px;background:var(--host);border:0;padding:0;min-width:0}
+.dot.res{background:var(--accent-soft);border:1.5px dashed var(--accent)}
+.dot.me{background:var(--fg)}
+.dot.sel{outline:2px solid var(--fg);outline-offset:1px}
+.dot{display:grid;place-items:center;font:inherit}
+.dot span{font-size:11px;line-height:1;font-variant-numeric:tabular-nums;color:var(--host-fg);pointer-events:none}
+.dot.me span{color:var(--bg);font-weight:700}
+.dot.res span{color:var(--accent);font-weight:700}
+@media(max-width:640px){.dot span{font-size:9.5px}.dots.many .dot span{display:none}.dots.m8{grid-template-columns:repeat(8,minmax(0,1fr))!important;max-width:none!important}.dots.m8 .dot span{font-size:12px}}
+.dot-read{font-size:15px;min-height:1.8em;margin-top:12px;font-variant-numeric:tabular-nums}
+.dot-read b{font-weight:700}
+.count-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--panel);font-variant-numeric:tabular-nums}
+.chip.res{background:none;border:1.5px dashed var(--muted)}
+.chip.use{background:var(--host);color:var(--host-fg)}
+.chip.tot{background:none;border:1.5px solid var(--fg);font-weight:700}
+.count-line .chip{background:none;border:1px solid var(--line);color:var(--fg);gap:8px;padding:6px 14px 6px 8px}
+.count-line .chip.tot{border:1.5px solid var(--fg);padding:6px 14px}
+.sw{display:inline-block;width:20px;height:20px;border-radius:3px;flex:none}
+.sw-res{background:var(--accent-soft);border:1.5px dashed var(--accent)}
+.count-line .chip.res{color:var(--accent);font-weight:700}
+.count-line .chip.use{color:var(--host-fg);font-weight:700}
+.sw-me{background:var(--fg)}
+.dot-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.rd{display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.rd-me{color:var(--fg)}.rd-use{color:var(--host-fg)}.rd-res{color:var(--accent)}
+.t-net,.t-res{color:var(--accent)}.t-host{color:var(--host-fg)}
+.sw-use{background:var(--host)}
+
+/* ruler */
+.ruler-wrap{position:relative;padding-top:46px;padding-bottom:30px}
+.ruler{display:flex;height:48px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg{flex:1 1 0;min-width:0;border-right:1px solid var(--line)}
+.seg:last-child{border-right:0}
+.seg.hit{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.marker{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+.marker::after{content:"";display:block;width:2px;height:16px;background:var(--accent);margin:2px auto 0}
+.tick{position:absolute;bottom:0;transform:translateX(-50%);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tick.strong{color:var(--accent);font-weight:700}
+.calc-steps{list-style:none;counter-reset:c;padding:0;margin:20px 0;display:grid;gap:14px;max-width:680px}
+.calc-steps li{counter-increment:c;position:relative;padding-left:40px;font-size:16px}
+.calc-steps li::before{content:counter(c);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.calc-steps .eq{display:block;font-family:var(--serif);font-size:20px;font-variant-numeric:tabular-nums}
+
+/* range bar */
+.range{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);gap:4px;margin:16px 0}
+.range>div{border-radius:6px;padding:12px;min-width:0}
+.range small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.range b{display:block;font-family:var(--serif);font-weight:600;font-size:19px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.r-res{border:1.5px dashed var(--accent);background:var(--accent-soft)}
+.r-res small,.r-res b{color:var(--accent)}
+.r-use{background:var(--host);color:var(--host-fg);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.r-use small{color:var(--host-fg)}
+.r-use .r-mid{align-self:center;font-size:13px}
+
+/* AND table */
+.and{display:grid;gap:10px;margin-top:14px}
+.and-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.and-row>div:first-child{font-size:14px;font-weight:700;line-height:1.4}
+.and-row>div:first-child small{display:block;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.and-oct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px}
+.and-oct .oct-dec{font-size:12.5px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* subnet split */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chips button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:15px}
+.chips button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.bit.borrow{background:repeating-linear-gradient(135deg,var(--accent-soft) 0 5px,var(--bg) 5px 8px);color:var(--accent);border-color:var(--accent)}
+.lg-borrow{background:repeating-linear-gradient(135deg,var(--accent-soft) 0 3px,var(--bg) 3px 5px);border:1px solid var(--accent)}
+.tbl-wrap{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;min-width:460px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:500}
+tr.me td{background:var(--accent-soft)}
+tr.me td:first-child{box-shadow:inset 3px 0 var(--accent)}
+tr.gap td{color:var(--muted);text-align:center;padding:4px}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--panel)}
+tr.click.me:hover td{background:var(--accent-soft)}
+
+/* reverse */
+.host-in{width:9em;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 10px;font-size:20px;font-variant-numeric:tabular-nums}
+.fill{height:40px;border-radius:6px;background:var(--host);position:relative;overflow:hidden;margin-top:8px}
+.fill div{position:absolute;inset:0 auto 0 0;background:var(--accent-soft);border-right:2px solid var(--accent)}
+.fill span{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.btn{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--fg);background:none;font-size:15px}
+.btn:hover{background:var(--panel)}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn.primary:hover{opacity:.88}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+/* quiz */
+.quiz{max-width:680px;background:var(--panel);border-radius:8px;padding:24px}
+.quiz-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
+.quiz-q{font-family:var(--serif);font-size:22px;line-height:1.6;margin:10px 0 16px;word-break:auto-phrase}
+.quiz-in{width:100%;max-width:320px;min-height:48px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px;font-size:18px;font-variant-numeric:tabular-nums}
+.fb{font-weight:700;margin-top:14px}
+.fb.ok{color:var(--ok)}.fb.ng{color:var(--ng)}
+.explain{margin-top:12px;padding-left:20px;font-size:15px}
+.explain li{margin:4px 0;font-variant-numeric:tabular-nums}
+
+details.gloss{max-width:760px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:48px}
+details.gloss summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+dl.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0 0 16px}
+dl.gl div{border-top:1px solid var(--line);padding:10px 0}
+dl.gl dt{font-weight:700;font-size:15px}
+dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.foot{font-size:12.5px;color:var(--muted);padding-block:64px 40px}
+
+@media(max-width:860px){
+  .ctl-sum{margin-left:0;text-align:left;width:100%}
+  .pfx input[type=range]{width:120px}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .octets,.and-oct{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px}
+  .octets>.oct:nth-child(2)::after,.and-oct>div:nth-child(2)::after{display:none}
+  .octets>.oct:not(:last-child)::after{right:-17px}
+  .and-oct>div:not(:last-child)::after{right:-16px}
+  .oct{padding:6px 6px 10px}
+  .ch{padding-block:64px 4px}.ch+.ch{margin-top:48px}
+  .and-row{grid-template-columns:1fr;gap:6px}
+  .range{grid-template-columns:1fr}
+  .r-use .r-mid{display:none}
+  .pfx input[type=range]{display:none}
+  .ctl-in{gap:8px 16px;padding-block:10px}
+  .ctl label{display:none}
+  .ip-in{width:9.2em;font-size:16px}
+  .pfx{gap:6px}.pfx-val{font-size:24px;min-width:2em}
+  .ctl-sum{font-size:13px}
+  .lg-x{display:none}
+  .ctl-err{margin:0}
+  .legend{font-size:12.5px;gap:4px 12px}
+  dl.gl{grid-template-columns:1fr}
+  .quiz{padding:18px}
+  html{scroll-padding-top:170px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">SUBNET <span>STUDIO</span><small>IPアドレスの区画と台数を、図で学ぶ</small></div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="明るい表示と暗い表示を切り替える">◐</button>
+  </header>
+</div>
+
+<div class="ctl" role="region" aria-label="例のIPアドレスと/の数字">
+  <div class="wrap ctl-in">
+    <div><label for="ipIn">例のIPアドレス</label><div class="ip-row"><input id="ipIn" class="ip-in" value="192.168.10.77" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="例のIPアドレス"><button type="button" id="ipZero" class="zero-btn" aria-label="例のIPアドレスを0.0.0.0にする">0.0.0.0 にする</button></div></div>
+    <div><label for="pfxRange">/の数字（プレフィックス長）</label>
+      <div class="pfx"><button type="button" class="step-btn" id="pfxMinus" aria-label="/の数字を1減らす">−</button><span class="pfx-val" id="pfxVal">/26</span><button type="button" class="step-btn" id="pfxPlus" aria-label="/の数字を1増やす">＋</button><input type="range" id="pfxRange" min="8" max="30" value="26" aria-label="/の数字"></div></div>
+    <div class="ctl-sum" id="ctlSum" aria-live="polite"></div>
+    <p class="ctl-err" id="ipErr" role="alert"></p>
+    <div class="legend"><span class="t-net"><i class="lg-net"></i>ネットワーク部<em class="lg-x">（区画の番号）</em></span><span class="t-host"><i class="lg-host"></i>ホスト部<em class="lg-x">（区画の中の番号）</em></span><span class="t-res"><i class="lg-res"></i><em class="lg-x">機器には</em>使えないアドレス</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section class="ch" id="s1">
+  <div class="ch-num">ステップ 1</div>
+  <div class="fig">
+    <p class="fig-title">マスを押すと0と1が切り替わり、IPアドレスも変わります</p>
+    <div class="octets" id="s1Bits"></div>
+    <div class="note"><b class="lbl">ビットの重さは 2<sup>n</sup></b>右端のビットから順に 2<sup>0</sup> = 1、2<sup>1</sup> = 2、2<sup>2</sup> = 4 … 2<sup>7</sup> = 128。左へ1つ進むごとに重さは2倍になります。<b>1になっているビットの 2<sup>n</sup> を足した数</b>が、IPアドレスの数字です。</div>
+    <p class="cap">4つの数字それぞれを「オクテット」と呼びます。8ビットすべてが1なら 2<sup>7</sup>+2<sup>6</sup>+2<sup>5</sup>+2<sup>4</sup>+2<sup>3</sup>+2<sup>2</sup>+2<sup>1</sup>+2<sup>0</sup> = 255 なので、1つの数字は0〜255です。</p>
+  </div>
+</section>
+
+<section class="ch" id="s2">
+  <div class="ch-num">ステップ 2</div>
+  <div class="fig">
+    <p class="fig-title">例のIPアドレスに境界線を引く（マスを押すと、そこに境界線が移ります）</p>
+    <div class="octets" id="s2Bits"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title">32ビットの内訳</p>
+    <div class="split" id="s2Split"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title">サブネットマスク：境界線の左を全部1、右を全部0にしたもの</p>
+    <div class="octets" id="s2Mask"></div>
+    <p class="cap" id="s2MaskCap"></p>
+  </div>
+  <div class="note" id="s2Note"></div>
+  <div class="fig">
+    <p class="fig-title">特別な区画：/31 と /32（例のIPで表示）</p>
+    <div class="special" id="s2Special"></div>
+  </div>
+</section>
+
+<section class="ch" id="s3">
+  <div class="ch-num">ステップ 3</div>
+  <div class="formula" id="s3Formula"></div>
+  <div class="actions jump"><button type="button" class="btn" data-go="s6Formula" data-fb="s6">↓ ステップ6（台数から逆算）へ</button></div>
+  <div class="fig">
+    <p class="fig-title">ホスト部のビット数と区画の大きさ（押すと/の数字が変わります）</p>
+    <div class="ladder" id="s3Ladder"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title" id="s3DotTitle"></p>
+    <div class="dots" id="s3Dots"></div>
+    <div class="dot-read" id="s3Read" aria-live="polite"></div>
+    <div class="count-line" id="s3Count"></div>
+  </div>
+  <div class="note"><b class="lbl">なぜ2個引くの？</b>先頭（ホスト部が全部0）は「区画そのものの名前」＝ネットワークアドレス、末尾（ホスト部が全部1）は「区画の全員に一斉送信する宛先」＝ブロードキャストアドレスとして予約されているからです。</div>
+</section>
+
+<section class="ch" id="s4">
+  <div class="ch-num">ステップ 4</div>
+  <ol class="calc-steps" id="s4Steps"></ol>
+  <div class="fig">
+    <p class="fig-title" id="s4RulerTitle"></p>
+    <div class="ruler-wrap" id="s4Ruler"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title">結果：この区画の範囲</p>
+    <div class="range" id="s4Range"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title">2進数で確かめる：ホスト部を全部0にするとネットワーク、全部1にするとブロードキャスト</p>
+    <div class="and" id="s4And"></div>
+    <p class="cap">コンピュータはIPアドレスとマスクを重ね、マスクが1の部分だけを残します（AND演算）。これはホスト部を全部0にするのと同じです。</p>
+  </div>
+</section>
+
+<section class="ch" id="s5">
+  <div class="ch-num">ステップ 5</div>
+  <p class="fig-title">分割前のプレフィックス長を選ぶ（分割後は上のバーの/の数字）</p>
+  <div class="chips" id="s5Base"></div>
+  <div id="s5Body"></div>
+</section>
+
+<section class="ch" id="s6">
+  <div class="ch-num">ステップ 6</div>
+  <div class="fig">
+    <label class="fig-title" for="hostIn" style="display:block">つなぎたい機器の台数（PC・スマホ・プリンター・ルーターなど）</label>
+    <input id="hostIn" class="host-in" type="number" min="1" max="16777214" value="50" inputmode="numeric">
+    <div class="chips" style="margin-top:12px"><button type="button" data-h="10">10台</button><button type="button" data-h="50">50台</button><button type="button" data-h="120">120台</button><button type="button" data-h="500">500台</button></div>
+  </div>
+  <div id="s6Body"></div>
+</section>
+
+<section class="ch" id="s7">
+  <div class="ch-num">ステップ 7</div>
+  <div class="quiz" id="quiz"></div>
+  <div class="fig">
+    <p class="fig-title">早見表（行を押すと、その/の数字を上のバーに入れます）</p>
+    <div class="tbl-wrap"><table><thead><tr><th>/の数字</th><th>サブネットマスク</th><th>ホスト部</th><th>区画の大きさ</th><th>使える台数</th></tr></thead><tbody id="cheat"></tbody></table></div>
+  </div>
+  <details class="gloss"><summary>用語ミニ辞典</summary><dl class="gl">
+    <div><dt>IPアドレス</dt><dd>ネットワーク上の機器の住所。0〜255の数字4つで表す32ビットの値。</dd></div>
+    <div><dt>ビット / オクテット</dt><dd>0か1の1けたがビット。8ビットのまとまりがオクテット（0〜255）。</dd></div>
+    <div><dt>サブネット（区画）</dt><dd>大きなネットワークを分けた1つのまとまり。</dd></div>
+    <div><dt>プレフィックス長（/26など）</dt><dd>ネットワーク部が左から何ビットかを表す数字。大きいほど区画は小さい。</dd></div>
+    <div><dt>サブネットマスク</dt><dd>プレフィックス長を、1と0の並びとして4つの数字で書いたもの。</dd></div>
+    <div><dt>ネットワークアドレス</dt><dd>区画の先頭。ホスト部が全部0。区画の名前で、機器には使えない。</dd></div>
+    <div><dt>ブロードキャストアドレス</dt><dd>区画の末尾。ホスト部が全部1。全員への一斉送信用で、機器には使えない。</dd></div>
+    <div><dt>ホスト数</dt><dd>区画の中で機器に割り当てられるアドレスの数。2<sup>ホスト部のビット数</sup> − 2。</dd></div>
+  </dl></details>
+</section>
+</main>
+<footer class="wrap foot">Subnet Studio ・ IPv4の学習用 ・ 計算はすべてこのページの中で行います（/31・/32 などの特殊な区画は扱いません）</footer>
+
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const W=[128,64,32,16,8,4,2,1];
+const MINP=8,MAXP=30,KEY='subnet_studio_v3';
+const comma=n=>Number(n).toLocaleString('ja-JP');
+const sup=(b,e)=>`${b}<sup>${e}</sup>`;
+function toHalf(s){return String(s).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[．。]/g,'.').replace(/／/g,'/')}
+function ipToInt(s){const p=toHalf(s).trim().split('.');if(p.length!==4)return null;let v=0;for(const o of p){if(!/^\d{1,3}$/.test(o))return null;const n=+o;if(n>255)return null;v=v*256+n}return v}
+const ipStr=v=>[v>>>24,(v>>>16)&255,(v>>>8)&255,v&255].join('.');
+const octs=v=>[v>>>24,(v>>>16)&255,(v>>>8)&255,v&255];
+const maskInt=p=>p===0?0:(0xFFFFFFFF<<(32-p))>>>0;
+const bitsOf=v=>Array.from({length:32},(_,i)=>(v>>>(31-i))&1);
+function info(ip,p){const m=maskInt(p),net=(ip&m)>>>0,size=2**(32-p),bc=net+size-1,hb=32-p,k=Math.floor((p-1)/8),mo=octs(m),inc=256-mo[k];return {ip,p,m,net,size,bc,hb,usable:size-2,k,mo,inc,o:octs(ip),no:octs(net),bo:octs(bc)}}
+
+const st={ip:ipToInt('192.168.10.77'),p:26,hosts:50,base:null,theme:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){if(Number.isInteger(s.ip)&&s.ip>=0&&s.ip<=4294967295)st.ip=s.ip;if(Number.isInteger(s.p)&&s.p>=MINP&&s.p<=MAXP)st.p=s.p;if(Number.isInteger(s.hosts)&&s.hosts>=1)st.hosts=s.hosts;if(s.theme==='light'||s.theme==='dark')st.theme=s.theme;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+if(st.theme)document.documentElement.dataset.theme=st.theme;
+
+/* ---- bit grid builder ---- */
+function octetGrid(v,{p=null,click=null,weights=false,sum=false,borrowFrom=null}={}){
+  const b=bitsOf(v),o=octs(v);
+  return o.map((dec,i)=>{
+    const cells=W.map((w,j)=>{const n=i*8+j,bit=b[n];let c;
+      if(p===null)c=bit?'on':'off';else if(borrowFrom!==null&&n>=borrowFrom&&n<p)c='borrow';else c=n<p?'net':'host';
+      const cut=p!==null&&n===p-1?' cut':'';
+      const tag=click?'button':'span';
+      const attr=click?` type="button" data-${click}="${n}" aria-label="第${n+1}ビット（重さ${w}）：${bit}"`:'';
+      return `<${tag} class="bit ${c}${cut}"${attr}>${bit}</${tag}>`}).join('');
+    const uj=[0,1,2,3,4,5,6,7].filter(j=>b[i*8+j]);
+    const sumTxt=uj.length?`${uj.map(j=>sup(2,7-j)).join(' + ')} = ${uj.map(j=>W[j]).join(' + ')}`:'0';
+    return `<div class="oct"><div class="oct-head"><span>第${i+1}オクテット</span><b>${dec}</b></div><div class="bits">${cells}</div>${weights?`<div class="weights">${W.map((w,j)=>`<span class="${b[i*8+j]?'used':''}"><b>${sup(2,7-j)}</b><small>${w}</small></span>`).join('')}</div>`:''}${sum?`<div class="sum">${sumTxt} = <b>${dec}</b></div>`:''}</div>`}).join('');
+}
+
+/* ---- render ---- */
+function render(){
+  const I=info(st.ip,st.p);
+  $('pfxVal').textContent='/'+st.p;$('pfxRange').value=st.p;
+  $('pfxMinus').disabled=st.p<=MINP;$('pfxPlus').disabled=st.p>=MAXP;
+  if(document.activeElement!==$('ipIn'))$('ipIn').value=ipStr(st.ip);
+  $('ctlSum').innerHTML=`区画 <b>${ipStr(I.net)}/${st.p}</b>（${comma(I.size)}個）・ 使える台数 <b>${comma(I.usable)}台</b>`;
+  r1(I);r2(I);r3(I);r4(I);r5(I);r6();renderCheat();save();
+}
+
+function r1(I){$('s1Bits').innerHTML=octetGrid(I.ip,{click:'flip',weights:true,sum:true});}
+
+function r2(I){
+  $('s2Bits').innerHTML=octetGrid(I.ip,{p:I.p,click:'cut'});
+  $('s2Split').innerHTML=`<div class="s-net" style="flex-grow:${I.p}">ネットワーク部 ${I.p}ビット</div><div class="s-host" style="flex-grow:${I.hb};flex-basis:${I.hb<6?'112px':'0'}">ホスト部 ${I.hb}ビット</div>`;
+  $('s2Mask').innerHTML=octetGrid(I.m,{p:I.p,sum:true});
+  const mb=I.mo[I.k],used=W.slice(0,I.p-I.k*8);
+  $('s2MaskCap').innerHTML=`マスク = <b class="num">${I.mo.join('.')}</b>。境界線がある第${I.k+1}オクテットは、1が${used.length}個なので ${used.join(' + ')} = ${mb} です。全部1のオクテットは255、全部0のオクテットは0になります。`;
+  $('s2Note').innerHTML=`<b class="lbl">ポイント</b>「/${I.p}」と「${I.mo.join('.')}」は同じことを表す、2通りの書き方です。`;
+  const a0=(I.ip&0xFFFFFFFE)>>>0,a1=a0+1;
+  $('s2Special').innerHTML=`<div class="sp-card"><p class="sp-tag">/31</p><h3>P2P（ポイント・ツー・ポイント）専用</h3><p class="sp-sub">ホスト部 1ビット → ${sup(2,1)} = 2個。ネットワークアドレスとブロードキャストを予約せず、<b>2個とも機器に使えます</b>。</p>${lastOct(I.ip,31)}<div class="addr-cells"><div>${ipStr(a0)}<small>ルーターA</small></div><div>${ipStr(a1)}<small>ルーターB</small></div></div><div class="p2p" role="img" aria-label="ルーターA ${ipStr(a0)} とルーターB ${ipStr(a1)} を1本の回線でつなぐ構造">${routerNode('ルーターA','Gi0/0',ipStr(a0)+'/31',false)}<div class="link"><span>1本の回線（2台だけ）</span><i class="pkt"></i></div>${routerNode('ルーターB','Gi0/0',ipStr(a1)+'/31',false)}</div><p class="cap">P2P（ポイント・ツー・ポイント）は、1本の回線の両端に機器が1台ずつだけつながる形です。相手は常に1台なので一斉送信の宛先はいりません。/30（4個で使えるのは2個）よりアドレスを節約できます。</p></div><div class="sp-card"><p class="sp-tag">/32</p><h3>ホストは1台だけ</h3><p class="sp-sub">ホスト部 0ビット → ${sup(2,0)} = 1個。32ビットすべてがネットワーク部で、<b>そのアドレス自身の1台だけ</b>を表します。</p>${lastOct(I.ip,32)}<div class="addr-cells"><div>${ipStr(I.ip)}<small>この1台だけ</small></div></div><div class="p2p solo" role="img" aria-label="${ipStr(I.ip)}/32 の機器1台">${routerNode('ルーター','Loopback0',ipStr(I.ip)+'/32',true)}</div><p class="cap">ループバックアドレスや、「この1台だけ」への経路を指定するときに使います。</p></div>`;
+}
+
+function routerSVG(loop){return `<svg class="rt${loop?' rt-wide':''}" viewBox="0 0 ${loop?116:100} 80" aria-hidden="true"><ellipse class="rt-shadow" cx="50" cy="68" rx="38" ry="6"/><path class="rt-body" d="M10 24V52A40 13 0 0 0 90 52V24"/><path class="rt-band" d="M10 40A40 13 0 0 0 90 40"/><ellipse class="rt-top" cx="50" cy="24" rx="40" ry="13"/><g class="rt-ar"><line x1="18" y1="24" x2="33" y2="24"/><polygon points="40,24 32,19.5 32,28.5"/><line x1="82" y1="24" x2="67" y2="24"/><polygon points="60,24 68,19.5 68,28.5"/><line x1="50" y1="22" x2="50" y2="17"/><polygon points="50,11 45.5,17.5 54.5,17.5"/><line x1="50" y1="26" x2="50" y2="31"/><polygon points="50,37 45.5,30.5 54.5,30.5"/></g><circle class="rt-led on" cx="22" cy="55" r="2.4"/><circle class="rt-led" cx="30" cy="57.5" r="2.4"/><rect class="rt-port" x="62" y="53" width="9" height="6" rx="1"/><rect class="rt-port" x="74" y="50" width="9" height="6" rx="1"/>${loop?'<path class="rt-loop" d="M90 34C112 34 112 58 92 58"/><polygon class="rt-loop-h" points="89,58 97,53.5 97,62.5"/>':''}</svg>`}
+function routerNode(name,intf,ip,loop){return `<div class="rnode">${routerSVG(loop)}<b>${name}</b><span class="intf">${intf}</span><span class="rip">${ip}</span></div>`}
+function lastOct(v,p){return `<div class="oct"><div class="oct-head"><span>第4オクテット（第1〜3はすべてネットワーク部）</span><b>${v&255}</b></div><div class="bits">${W.map((w,j)=>{const n=24+j,bit=(v>>>(31-n))&1;return `<span class="bit ${n<p?'net':'host'}${n===p-1?' cut':''}">${bit}</span>`}).join('')}</div></div>`}
+let dotSel=null;
+function r3(I){
+  $('s3Formula').innerHTML=`<span class="term"><small>ホスト部</small>32 − ${I.p} = ${I.hb}ビット</span><span class="arrow">→</span><span class="term"><small>区画の大きさ</small>${sup(2,I.hb)} = ${comma(I.size)}個</span><span class="arrow">→</span><span class="term"><small>使える台数</small><span class="hl">${comma(I.size)} − 2 = ${comma(I.usable)}台</span></span>`;
+  const lo=Math.max(2,I.hb-4),hi=Math.min(32-MINP,I.hb+2);
+  $('s3Ladder').innerHTML=Array.from({length:hi-lo+1},(_,i)=>{const n=lo+i;return `<button type="button" class="rung${n===I.hb?' now':''}" data-hb="${n}"><span>ホスト部 ${n}ビット ・ /${32-n}</span><b>${comma(2**n)}個</b><em>使える ${comma(2**n-2)}台</em></button>`}).join('');
+  const cells=Math.min(I.size,256),per=I.size/cells,cols=Math.min(cells,16);
+  const meIdx=Math.floor((I.ip-I.net)/per);
+  $('s3DotTitle').innerHTML=per===1?`区画 ${ipStr(I.net)}/${I.p} のホスト部の値（0〜${comma(I.size-1)}）を、1マス1個で表示（マスを押すと2進数もわかります）`:`区画 ${ipStr(I.net)}/${I.p} のホスト部の値（0〜${comma(I.size-1)}）を256マスで表示（1マス = ${comma(per)}個）`;
+  const box=$('s3Dots');box.classList.toggle('many',cells>64);box.classList.toggle('m8',cols===16&&cells<=64);box.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;box.style.maxWidth=Math.min(680,cols*48)+'px';
+  if(dotSel!==null&&dotSel>=cells)dotSel=null;
+  box.innerHTML=Array.from({length:cells},(_,i)=>{const res=per===1&&(i===0||i===cells-1);return `<button type="button" class="dot${res?' res':''}${i===meIdx?' me':''}${i===dotSel?' sel':''}" data-dot="${i}" aria-label="${dotLabel(I,i,per,true)}">${per===1?`<span>${i}</span>`:''}</button>`}).join('');
+  $('s3Read').innerHTML=dotSel===null?`<span class="rd rd-me"><i class="sw sw-me"></i>黒いマス：例のIPのホスト部 <b>${comma(I.ip-I.net)}</b>${per===1?`（${hbin(I.ip-I.net,I.hb)}）`:' を含むマス'}</span><span class="rd rd-use"><i class="sw sw-use"></i>グレーのマス：機器に使えるアドレス</span>${per===1?'<span class="rd rd-res"><i class="sw sw-res"></i>青い点線のマス：ネットワークとブロードキャスト（機器に使えない）</span>':''}`:dotLabel(I,dotSel,per,false);
+  $('s3Count').innerHTML=`<span class="chip res"><i class="sw sw-res"></i>ネットワーク 1</span>＋<span class="chip use"><i class="sw sw-use"></i>使える ${comma(I.usable)}</span>＋<span class="chip res"><i class="sw sw-res"></i>ブロードキャスト 1</span>＝<span class="chip tot">${comma(I.size)}個</span>${per===1?'':`<span class="cap" style="width:100%;margin:0">↑ この図は1マスに複数のアドレスをまとめているので、点線のマスは表示していません。</span>`}`;
+}
+function hbin(v,hb){return v.toString(2).padStart(hb,'0')}
+function dotLabel(I,i,per,plain){if(per===1){const a=I.net+i;const kind=i===0?'ネットワークアドレス（ホスト部が全部0・機器には使えない）':i===I.size-1?'ブロードキャストアドレス（ホスト部が全部1・機器には使えない）':'機器に使えるアドレス';const me=a===I.ip?'・例のIP':'';const cl=a===I.ip?'me':(i===0||i===I.size-1)?'res':'use';const t=`ホスト部 ${i}（2進数 ${hbin(i,I.hb)}）`;return plain?`${t} ${kind}${me}`:`<span class="rd rd-${cl}"><i class="sw sw-${cl}"></i><b>${t}</b> … ${kind}${me}</span>`}const st0=i*per,en=st0+per-1;const t=`ホスト部 ${comma(st0)}〜${comma(en)}`;return plain?t:`<b>${t}</b>（${comma(per)}個）`}
+function r4(I){
+  const k=I.k,v=I.o[k],q=Math.floor(v/I.inc),nv=q*I.inc,right=k<3;
+  $('s4Steps').innerHTML=`<li>境界線は第${k+1}オクテットにあります。このオクテットのマスクは ${I.mo[k]} なので、区画は<b>${I.inc}ずつ</b>区切られています。<span class="eq">256 − ${I.mo[k]} = ${I.inc}</span></li>
+  <li>例のIPの第${k+1}オクテット ${v} を ${I.inc} で割り、あまりを捨てて ${I.inc} を掛け直します。これが区画の先頭です。<span class="eq">${v} ÷ ${I.inc} = ${q} あまり ${v%I.inc} → ${q} × ${I.inc} = <b>${nv}</b></span></li>
+  <li>${right?'それより右のオクテットを、先頭は0、末尾は255にします。':''}末尾は「次の区画の先頭 − 1」です。<span class="eq">ネットワーク ${ipStr(I.net)} ／ ブロードキャスト ${ipStr(I.bc)}</span></li>`;
+  const n=256/I.inc;
+  $('s4RulerTitle').textContent=`第${k+1}オクテット（0〜255）を ${I.inc} ずつ区切った ${comma(n)}個の区画`;
+  const segs=Array.from({length:n},(_,i)=>`<div class="seg${i===q?' hit':''}"></div>`).join('');
+  const pct=x=>(x/256*100)+'%';
+  let ticks='';
+  if(n<=8){for(let i=0;i<=n;i++){const x=i*I.inc;const strong=i===q||i===q+1;const al=i===0?';transform:none':i===n?';transform:translateX(-100%)':'';ticks+=`<span class="tick${strong?' strong':''}" style="left:${pct(x)}${al}">${x}</span>`}}
+  else{const lp=nv/256*100;const al=lp<12?';transform:none':lp>80?';transform:translateX(-100%)':'';ticks=`<span class="tick strong" style="left:${pct(nv)}${al}">${nv}〜${nv+I.inc-1}</span>`+(lp>=20?`<span class="tick" style="left:0;transform:none">0</span>`:'')+(lp<=70?`<span class="tick" style="left:100%;transform:translateX(-100%)">255</span>`:'');}
+  const mpos=Math.min(94,Math.max(6,(v+.5)/256*100));
+  $('s4Ruler').innerHTML=`<span class="marker" style="left:${mpos}%">例のIP：${v}</span><div class="ruler">${segs}</div>${ticks}`;
+  $('s4Range').innerHTML=`<div class="r-res"><small>ネットワークアドレス<br>（先頭・使えない）</small><b>${ipStr(I.net)}</b></div><div class="r-use"><div><small>最初の使えるIP</small><b>${ipStr(I.net+1)}</b></div><span class="r-mid">← ${comma(I.usable)}台 →</span><div style="text-align:right"><small>最後の使えるIP</small><b>${ipStr(I.bc-1)}</b></div></div><div class="r-res"><small>ブロードキャスト<br>（末尾・使えない）</small><b>${ipStr(I.bc)}</b></div>`;
+  const row=(t,s,v2)=>`<div class="and-row"><div>${t}<small>${s}</small></div><div class="and-oct">${octs(v2).map((d,i)=>`<div><div class="bits small">${W.map((w,j)=>{const nn=i*8+j,bit=(v2>>>(31-nn))&1;return `<span class="bit ${nn<I.p?'net':'host'}${nn===I.p-1?' cut':''}">${bit}</span>`}).join('')}</div><div class="oct-dec">${d}</div></div>`).join('')}</div></div>`;
+  $('s4And').innerHTML=row('IPアドレス',ipStr(I.ip),I.ip)+row('サブネットマスク',I.mo.join('.'),I.m)+row('ネットワーク','ホスト部を全部0',I.net)+row('ブロードキャスト','ホスト部を全部1',I.bc);
+}
+
+function r5(I){
+  const bases=[8,16,24].filter(b=>b<I.p);
+  if(!bases.length){$('s5Base').innerHTML='';$('s5Body').innerHTML='<p class="note">/8 より大きな区画からの分割は、このページでは扱いません。/の数字を9以上にしてください。</p>';return;}
+  if(!bases.includes(st.base))st.base=bases[bases.length-1];
+  const B=st.base,bw=I.p-B,count=2**bw,baseNet=(I.ip&maskInt(B))>>>0,idx=Math.floor((I.net-baseNet)/I.size);
+  $('s5Base').innerHTML=bases.map(b=>`<button type="button" data-base="${b}" aria-pressed="${b===B}">分割前 /${b}</button>`).join('');
+  const drawn=Math.min(count,64),per=count/drawn,hit=Math.floor(idx/per);
+  const segs=Array.from({length:drawn},(_,i)=>`<div class="seg${i===hit?' hit':''}"></div>`).join('');
+  const rows=[...new Set([0,idx-1,idx,idx+1,count-1].filter(x=>x>=0&&x<count))].sort((a,b)=>a-b);
+  let tr='',prev=-1;for(const r of rows){if(r>prev+1)tr+=`<tr class="gap"><td colspan="4">⋮</td></tr>`;const s=baseNet+r*I.size;tr+=`<tr class="${r===idx?'me':''}"><td>${comma(r+1)}番目${r===idx?'（例のIP）':''}</td><td>${ipStr(s)}/${I.p}</td><td>${ipStr(s+1)} 〜 ${ipStr(s+I.size-2)}</td><td>${ipStr(s+I.size-1)}</td></tr>`;prev=r}
+  $('s5Body').innerHTML=`
+  <div class="ba"><div class="ba-box"><small>分割前のプレフィックス長</small><b>/${B}</b><span>${comma(2**(32-B))}個 × 1区画</span></div><div class="ba-arrow"><span class="ba-g">→</span><small>${bw}ビット借りる</small></div><div class="ba-box now"><small>分割後のプレフィックス長</small><b>/${I.p}</b><span>${comma(I.size)}個 × ${comma(count)}区画</span></div></div>
+  <div class="fig"><p class="fig-title">境界線が、分割前 /${B} から分割後 /${I.p} へ ${bw}ビット右へ動く（斜線が借りたビット）</p>
+    <div class="octets">${octetGrid(I.ip,{p:I.p,borrowFrom:B})}</div>
+    <div class="legend" style="margin-top:12px"><span><i class="lg-net"></i>分割前のネットワーク部 ${B}ビット</span><span><i class="lg-borrow"></i>借りたビット ${bw}ビット（分割後 − 分割前）</span><span><i class="lg-host"></i>ホスト部 ${I.hb}ビット</span></div></div>
+  <div class="formula" id="s5Formula"><span class="term"><small>借りたビット（分割後 − 分割前）</small>${I.p} − ${B} = ${bw}ビット</span><span class="arrow">→</span><span class="term"><small>区画の数</small><span class="hl">${sup(2,bw)} = ${comma(count)}個</span></span><span class="arrow">／</span><span class="term"><small>1区画で使える台数</small>${sup(2,I.hb)} − 2 = ${comma(I.usable)}台</span></div>
+  <div class="actions jump"><button type="button" class="btn" data-go="s3Formula">↑ 1区画で使える台数の計算式（ステップ3）を見る</button></div>
+  <div class="fig"><p class="fig-title">分割前 ${ipStr(baseNet)}/${B} を、分割後 /${I.p} の区画 ${comma(count)}個に分けたところ${per>1?`（1目盛り = ${comma(per)}区画）`:''}</p>
+    <div class="ruler-wrap" style="padding-top:8px"><div class="ruler">${segs}</div><span class="tick" style="left:0;transform:none">${ipStr(baseNet)}</span><span class="tick" style="left:100%;transform:translateX(-100%)">${ipStr(baseNet+2**(32-B)-1)}</span></div>
+    <p class="cap">青く囲んだところが、例のIP ${ipStr(I.ip)} が入る <b>${comma(idx+1)}番目</b>の区画です。</p></div>
+  <div class="tbl-wrap"><table><thead><tr><th>何番目</th><th>区画（ネットワーク）</th><th>使えるIPの範囲</th><th>ブロードキャスト</th></tr></thead><tbody>${tr}</tbody></table></div>`;
+}
+
+function r6(){
+  const h=st.hosts,box=$('s6Body');
+  if(!Number.isInteger(h)||h<1){box.innerHTML='<p class="note">1以上の整数で台数を入れてください。</p>';return;}
+  const need=h+2;let n=2;while(2**n<need)n++;
+  if(n>32-MINP){box.innerHTML='<p class="note">この台数は /8 より大きな区画が必要なので、このページでは扱いません。</p>';return;}
+  const lo=Math.max(2,n-3),hi=Math.min(32-MINP,n+2),P=32-n;
+  const rungs=Array.from({length:hi-lo+1},(_,i)=>{const b=lo+i,s=2**b,c=s<need?'short':b===n?'now':'';return `<div class="rung ${c}"><span>${sup(2,b)} ・ /${32-b}</span><b>${comma(s)}個</b><em>${s<need?'足りない':b===n?'ちょうど良い':'大きすぎる'}</em></div>`}).join('');
+  box.innerHTML=`
+  <div class="formula" id="s6Formula"><span class="term"><small>必要なアドレス</small>${comma(h)} + 2 = ${comma(need)}個</span><span class="arrow">→</span><span class="term"><small>入る最小の大きさ</small>${sup(2,n)} = ${comma(2**n)}個</span><span class="arrow">→</span><span class="term"><small>/の数字</small><span class="hl">32 − ${n} = /${P}</span></span></div>
+  <div class="fig"><p class="fig-title">区画の大きさの候補</p><div class="ladder">${rungs}</div></div>
+  <div class="fig"><p class="fig-title">/${P} の区画（${comma(2**n)}個）のうち、使う分</p><div class="fill"><div style="width:${need/2**n*100}%"></div><span><b>${comma(need)}個 使う</b><b>空き ${comma(2**n-need)}個</b></span></div><p class="cap">ひとつ小さい /${P+1}（${comma(2**(n-1))}個）では、${comma(need)}個が入りきりません。</p></div>
+  <div class="actions"><button type="button" class="btn primary" id="useP" data-p="${P}">/${P} で上の図を見る</button></div>`;
+}
+
+function renderCheat(){const rows=[];for(let p=20;p<=30;p++){const s=2**(32-p);rows.push(`<tr class="click${p===st.p?' me':''}" data-cp="${p}" tabindex="0"><td><b>/${p}</b></td><td>${octs(maskInt(p)).join('.')}</td><td>${32-p}ビット</td><td>${comma(s)}</td><td>${comma(s-2)}</td></tr>`)}$('cheat').innerHTML=rows.join('');}
+
+/* ---- quiz ---- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function randIp(){const t=ri(0,2);return t===0?((10*2**24)+ri(0,2**24-1)):t===1?((172*2**24)+(ri(16,31)*2**16)+ri(0,65535)):((192*2**24)+(168*2**16)+ri(0,65535))}
+let Q=null,score={ok:0,n:0};
+function newQ(){
+  const types=['net','bc','hosts','mask','prefix','count'];const type=types[ri(0,types.length-1)];
+  const p=ri(20,30),ip=randIp(),I=info(ip,p);let q={type,ip,p};
+  if(type==='net'){q.text=`${ipStr(ip)}/${p} のネットワークアドレスは？`;q.ph='例：192.168.1.0';q.ans=ipStr(I.net);q.exp=[`区画は第${I.k+1}オクテットで ${I.inc} ずつ（256 − ${I.mo[I.k]}）`,`${I.o[I.k]} ÷ ${I.inc} = ${Math.floor(I.o[I.k]/I.inc)} あまり ${I.o[I.k]%I.inc} → × ${I.inc} = ${I.no[I.k]}`,`${I.k<3?'右側のオクテットを0にして ':''}${ipStr(I.net)}`];}
+  else if(type==='bc'){q.text=`${ipStr(ip)}/${p} のブロードキャストアドレスは？`;q.ph='例：192.168.1.255';q.ans=ipStr(I.bc);q.exp=[`まずネットワークアドレスを求める → ${ipStr(I.net)}`,`第${I.k+1}オクテット：${I.no[I.k]} + ${I.inc} − 1 = ${I.bo[I.k]}`,`${I.k<3?'右側のオクテットを255にして ':''}${ipStr(I.bc)}`];}
+  else if(type==='hosts'){q.text=`/${p} の区画で、機器に使えるアドレスは何個？`;q.ph='例：62';q.ans=String(I.usable);q.exp=[`ホスト部：32 − ${p} = ${I.hb}ビット`,`区画の大きさ：2の${I.hb}乗 = ${comma(I.size)}個`,`先頭と末尾を引いて ${comma(I.size)} − 2 = ${comma(I.usable)}個`];}
+  else if(type==='mask'){q.text=`/${p} をサブネットマスクで書くと？`;q.ph='例：255.255.255.0';q.ans=I.mo.join('.');const u=W.slice(0,p-I.k*8);q.exp=[`左から1を${p}個並べ、8個ずつ区切る`,`全部1のオクテットは255、境界の第${I.k+1}オクテットは ${u.join('+')} = ${I.mo[I.k]}`,`答え：${I.mo.join('.')}`];}
+  else if(type==='prefix'){const n=ri(3,10),h=ri(2**(n-1)-1,2**n-2);q.p=32-n;q.text=`${h}台をつなぎたい。足りる中でいちばん小さい区画の「/の数字」は？`;q.ph='例：/26';q.ans='/'+(32-n);q.exp=[`必要なアドレス：${h} + 2 = ${h+2}個`,`${h+2}個以上でいちばん小さい2の累乗：2の${n}乗 = ${2**n}`,`32 − ${n} = /${32-n}`];}
+  else {const base=p>24?24:16;q.base=base;q.text=`/${base} の区画を /${p} に分けると、区画はいくつできる？`;q.ph='例：4';q.ans=String(2**(p-base));q.exp=[`借りたビット：${p} − ${base} = ${p-base}ビット`,`区画の数：2の${p-base}乗 = ${comma(2**(p-base))}個`];}
+  Q=q;drawQ(null);
+}
+function norm(s){return toHalf(s).trim().replace(/[\s,，台個つ]/g,'')}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawQ(state){
+  const q=Q;
+  $('quiz').innerHTML=`<div class="quiz-meta"><span>問題 ${score.n+(state?0:1)}</span><span>正解 ${score.ok} / ${score.n}</span></div>
+  <p class="quiz-q">${q.text}</p>
+  <input id="qIn" class="quiz-in" placeholder="${q.ph}" autocomplete="off" spellcheck="false" aria-label="答え" ${state?'disabled':''} value="${state?esc(state.raw):''}">
+  ${state?`<p class="fb ${state.ok?'ok':'ng'}">${state.ok?'正解です。':`正解は ${q.ans} です。`}</p><ol class="explain">${q.exp.map(e=>`<li>${e}</li>`).join('')}</ol>`:''}
+  <div class="actions">${state?`<button type="button" class="btn primary" id="qNext">次の問題</button>`:`<button type="button" class="btn primary" id="qCheck">答え合わせ</button><button type="button" class="btn" id="qGive">答えを見る</button>`}<button type="button" class="btn" id="qShow">図で確かめる</button></div>`;
+}
+function check(give){const raw=give?'':$('qIn').value;const v=norm(raw);let ok=false;if(!give){if(Q.ans.startsWith('/'))ok=v===Q.ans||'/'+v===Q.ans;else ok=v===Q.ans;}score.n++;if(ok)score.ok++;drawQ({ok,raw});}
+
+/* ---- events ---- */
+function setP(p){st.p=Math.max(MINP,Math.min(MAXP,p));dotSel=null;render();}
+$('pfxMinus').onclick=()=>setP(st.p-1);$('pfxPlus').onclick=()=>setP(st.p+1);$('pfxRange').oninput=e=>setP(+e.target.value);
+$('ipIn').addEventListener('input',e=>{const v=ipToInt(e.target.value);if(v===null){e.target.setAttribute('aria-invalid','true');$('ipErr').textContent='0〜255の数字を4つ「.」で区切って入力してください（例：192.168.10.77）。';return;}e.target.removeAttribute('aria-invalid');$('ipErr').textContent='';st.ip=v;dotSel=null;render();});
+$('ipIn').addEventListener('blur',()=>{if(ipToInt($('ipIn').value)!==null)$('ipIn').value=ipStr(st.ip)});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,tr[data-cp]');if(!t)return;
+  if(t.dataset.go){const el=$(t.dataset.go)||$(t.dataset.fb||'s5');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return;}
+  if(t.dataset.flip!==undefined){st.ip=(st.ip^(2**(31-(+t.dataset.flip))))>>>0;render();const b=document.querySelector(`[data-flip="${t.dataset.flip}"]`);if(b)b.focus();return;}
+  if(t.dataset.cut!==undefined){setP(+t.dataset.cut+1);const b=document.querySelector(`[data-cut="${t.dataset.cut}"]`);if(b)b.focus();return;}
+  if(t.dataset.hb){setP(32-(+t.dataset.hb));return;}
+  if(t.dataset.dot!==undefined){dotSel=+t.dataset.dot;r3(info(st.ip,st.p));const b=document.querySelector(`[data-dot="${dotSel}"]`);if(b)b.focus();return;}
+  if(t.dataset.base){st.base=+t.dataset.base;r5(info(st.ip,st.p));return;}
+  if(t.dataset.h){st.hosts=+t.dataset.h;$('hostIn').value=st.hosts;r6();save();return;}
+  if(t.id==='useP'){setP(+t.dataset.p);$('s3').scrollIntoView({behavior:'smooth'});return;}
+  if(t.dataset.cp){setP(+t.dataset.cp);return;}
+  if(t.id==='qCheck'){check(false);return;}
+  if(t.id==='qGive'){check(true);return;}
+  if(t.id==='qNext'){newQ();$('qIn').focus();return;}
+  if(t.id==='qShow'){st.ip=Q.ip;st.p=Q.p;if(Q.base)st.base=Q.base;dotSel=null;render();$(Q.type==='count'?'s5':Q.type==='hosts'||Q.type==='prefix'?'s3':Q.type==='mask'?'s2':'s4').scrollIntoView({behavior:'smooth'});return;}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='qIn'){check(false);}else if(e.target.dataset&&e.target.dataset.cp){setP(+e.target.dataset.cp);}}});
+$('hostIn').addEventListener('input',e=>{st.hosts=e.target.value===''?NaN:Number(e.target.value);r6();if(Number.isInteger(st.hosts))save();});
+$('themeBtn').onclick=()=>{const cur=st.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');st.theme=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=st.theme;save();};
+
+$('ipZero').onclick=()=>{st.ip=0;$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value='0.0.0.0';dotSel=null;render();};
+$('hostIn').value=st.hosts;
+render();newQ();
+})();
+</script>
+</body>
+</html>
