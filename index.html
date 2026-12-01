@@ -253,6 +253,20 @@ code.v6 .z{color:var(--muted);text-decoration:line-through}
 code.v6 .dc{color:var(--accent);font-weight:700}
 @media(max-width:860px){.v6-groups{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){.v6-split{flex-direction:column;height:auto;gap:4px}.v6-split>div{padding:10px 12px}.v6-split>div{flex-basis:auto!important;border-radius:6px!important}.v6-split .v6-sub{border-left:1px solid var(--accent-line)}}
+.v6-cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:8px;max-width:980px;margin:4px 0 22px}
+.v6-cmp>div{border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:0}
+.v6-cmp small{display:block;font-size:12.5px;color:var(--muted)}
+.v6-cmp code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:17px;overflow-wrap:anywhere;margin-top:2px}
+.v6-cmp .z{color:var(--muted);opacity:.55}
+.v6-cmp .dc{color:var(--accent);font-weight:700}
+.v6-cmp .zr{color:var(--accent);opacity:.7;text-decoration:underline wavy var(--accent);text-underline-offset:4px}
+.v6-cmp .cmp-s{border-color:var(--accent-line);background:var(--accent-soft)}
+.v6-cmp .cmp-s code{color:var(--accent)}
+.v6-cmp .cmp-arrow{border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:12.5px;text-align:center}
+.v6-cmp .cmp-arrow b{font-size:22px;line-height:1;color:var(--fg)}
+.v6-cmp .cmp-same{grid-column:1/-1;border:0;padding:0;font-size:13.5px;color:var(--muted)}
+.v6-cmp .cmp-same b{color:var(--ok)}
+@media(max-width:640px){.v6-cmp{grid-template-columns:1fr}.v6-cmp .cmp-arrow{flex-direction:row;gap:8px}.v6-cmp .cmp-arrow b{transform:rotate(90deg)}}
 /* step8 address-type animation */
 .at-hint{display:none;font-size:12.5px;color:var(--muted);padding:6px 14px 0}
 .at-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:980px;background:var(--bg)}
@@ -692,7 +706,8 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <label class="fig-title" for="v6In" style="display:block">IPv6アドレスを入れてみる（省略した書き方でもOK。末尾に /64 などを付けると、その/の数字になります）</label>
     <input id="v6In" class="ip-in v6-in" type="text" value="2001:db8:abcd:12::1a" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="v6Err">
     <p class="cap v6-err" id="v6Err" aria-live="polite"></p>
-    <div class="chips" id="v6Ex"><button type="button" data-v6="2001:db8:abcd:12::1a">2001:db8:abcd:12::1a</button><button type="button" data-v6="fe80::1">fe80::1</button><button type="button" data-v6="::1">::1</button><button type="button" data-v6="2001:0db8:0000:0000:0001:0000:0000:0001">0を省略していない例</button></div>
+    <div class="chips" id="v6Ex"><button type="button" data-v6="2001:db8:abcd:12::1a">2001:db8:abcd:12::1a</button><button type="button" data-v6="fe80::1">fe80::1</button><button type="button" data-v6="::1">::1</button><button type="button" data-v6="2001:0db8:0000:0000:0001:0000:0000:0001">0を省略していない例</button><button type="button" data-v6="2001:db8::1:0:0:1">同じアドレスを省略した例</button></div>
+    <div class="v6-cmp" id="v6Cmp" aria-live="polite"></div>
     <p class="fig-title">/の数字</p>
     <div class="chips" id="v6Pfx"></div>
   </div>
@@ -1040,6 +1055,11 @@ function render(){
   const fullMark=g.map(n=>{const h=hex4(n),t=n.toString(16),lead=h.length-t.length;return lead?`<span class="z">${h.slice(0,lead)}</span>${t==='0'&&lead===3?'0':h.slice(lead)}`:h}).join(':');
   const s1Mark=b<0?esc(s1):g.map((n,i)=>i>=b&&i<b+l?`<span class="z">${n.toString(16)}</span>`:n.toString(16)).join(':');
   const comp=compress(g);
+  {const raw=$('v6In').value.trim().replace(/\s*[\/／].*$/,'').toLowerCase();
+   const fullZ=g.map((n,i)=>{if(b>=0&&i>=b&&i<b+l)return `<span class="zr">0000</span>`;const h=hex4(n),t=n.toString(16),lead=4-t.length;return lead?`<span class="z">${h.slice(0,lead)}</span>${h.slice(lead)}`:h}).join(':');
+   const zero=g.filter(n=>n===0).length;
+   const saved=39-comp.length;
+   $('v6Cmp').innerHTML=`<div><small>省略しない書き方（完全表記・39文字）</small><code>${fullZ}</code></div><div class="cmp-arrow"><b>→</b>${saved>0?`${saved}文字短く`:'省略できる所なし'}</div><div class="cmp-s"><small>省略した書き方（${comp.length}文字）</small><code>${b<0?esc(comp):comp.replace('::','<span class="dc">::</span>')}</code></div><div class="cmp-same">${raw===full?'入力は<b>完全表記</b>です。同じアドレスを省略すると「省略した書き方」の形になります。':raw===comp?'入力は<b>いちばん短い正しい省略形</b>です。省略しないと「完全表記」の形になります。':'入力の書き方はどちらとも少し違いますが、<b>同じアドレス</b>です。正式な省略形は「省略した書き方」の形です（RFC 5952）。'} 灰色の0は先頭の0として省略される部分、波線の0000は「::」にまとめられる部分です。</div>`;}
   const compMark=b<0?esc(comp):comp.replace('::','<span class="dc">::</span>');
   $('v6Steps').innerHTML=`<li>省略しない書き方（完全表記）：4けた × 8つ<span class="eq"><code class="v6">${fullMark}</code></span></li>
 <li>ルール1：各フィールドの<b>先頭の0</b>は省略できる（0000 は 0 に）<span class="eq"><code class="v6">${s1Mark}</code></span></li>
