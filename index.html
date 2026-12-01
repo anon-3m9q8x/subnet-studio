@@ -201,18 +201,19 @@ button.bit:hover{filter:brightness(.95)}
 .nt-place span b{font-size:18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .nt-place span small{font-size:11px}
 .nt-place8 span.on{background:var(--accent);color:var(--bg)}
+.nt-place8 button{flex:1 1 0;min-width:0;max-width:56px;display:flex;flex-direction:column;align-items:center;border-radius:5px;border:1px solid transparent;background:var(--host);color:var(--host-fg);padding:4px 0;min-height:44px;cursor:pointer;font:inherit;transition:background .15s,transform .15s}
+.nt-place8 button b{font-size:18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nt-place8 button small{font-size:11px}
+.nt-place8 button:hover{border-color:var(--fg)}
+.nt-place8 button.on{background:var(--accent);color:var(--bg)}
+.nt-place8 button.pop{animation:euiPop .35s ease}
+.nt-dec-pop{animation:euiPop .35s ease}
+.nt-ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nt-ctl button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--accent-line);background:var(--bg);color:var(--accent);font-size:13px}
 .nt-eq{font-variant-numeric:tabular-nums}
 .nt-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
 .nt-mid b{font-size:28px;color:var(--fg);line-height:1}
-.nt-ip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;max-width:920px}
-.nt-ip>small{font-size:12.5px;color:var(--muted)}
-.nt-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-variant-numeric:tabular-nums;min-width:0}
-.nt-row span{border-radius:5px;padding:4px 10px;background:var(--panel)}
-.nt-row.dec span{font-family:var(--serif);font-size:24px;font-weight:600}
-.nt-row.bin span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:17px;color:var(--accent);background:var(--accent-soft)}
-.nt-row i{font-style:normal;color:var(--muted);font-weight:700}
-.nt-row span.o1{outline:2px solid var(--accent)}
-@media(max-width:640px){.nt-pair{grid-template-columns:1fr}.nt-mid{flex-direction:row;gap:8px}.nt-ip{grid-template-columns:1fr;gap:4px}.nt-row{flex-wrap:nowrap;gap:2px}.nt-row.bin span{font-size:12.5px;padding:3px 4px}.nt-row.dec span{font-size:20px}}
+@media(max-width:640px){.nt-pair{grid-template-columns:1fr}.nt-mid{flex-direction:row;gap:8px}}
 /* step5 before/after */
 .ba{display:flex;align-items:stretch;gap:12px;margin:8px 0 28px;max-width:760px}
 .ba-box{border:1px solid var(--line);border-radius:8px;padding:14px 18px;min-width:0;flex:1 1 0}
@@ -612,14 +613,12 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <div class="ch-num">ステップ 1</div>
   <div class="fig nt">
     <p class="fig-title">はじめに：同じ数を「10進数」と「2進数」の2通りで書ける</p>
-    <div class="nt-pair">
-      <div class="nt-card"><small>10進数表記（ふだん使う書き方）</small><b class="nt-big">192</b><p>使う数字は <b>0〜9 の10種類</b>。9の次でけたが上がります。</p><div class="nt-place"><span><b>1</b><small>×100</small></span><span><b>9</b><small>×10</small></span><span><b>2</b><small>×1</small></span></div><p class="nt-eq">100 + 90 + 2 = <b>192</b></p></div>
+    <p class="cap" style="margin:0 0 10px">右の2進数のマスを押すと、0と1が切り替わり、左の10進数も一緒に変わります。</p>
+    <div class="nt-pair" id="ntPair">
+      <div class="nt-card"><small>10進数表記（ふだん使う書き方）</small><b class="nt-big" id="ntDec">192</b><p>使う数字は <b>0〜9 の10種類</b>。9の次でけたが上がります。</p><div class="nt-place" id="ntDecPlace"></div><p class="nt-eq" id="ntDecEq"></p></div>
       <div class="nt-mid" aria-hidden="true"><b>＝</b><small>同じ数</small></div>
-      <div class="nt-card nt-bin"><small>2進数表記（コンピュータの中の書き方）</small><b class="nt-big">11000000</b><p>使う数字は <b>0と1 の2種類</b>。1の次でけたが上がります。</p><div class="nt-place nt-place8"><span class="on"><b>1</b><small>128</small></span><span class="on"><b>1</b><small>64</small></span><span><b>0</b><small>32</small></span><span><b>0</b><small>16</small></span><span><b>0</b><small>8</small></span><span><b>0</b><small>4</small></span><span><b>0</b><small>2</small></span><span><b>0</b><small>1</small></span></div><p class="nt-eq">128 + 64 = <b>192</b></p></div>
+      <div class="nt-card nt-bin"><small>2進数表記（コンピュータの中の書き方）</small><b class="nt-big" id="ntBin">11000000</b><p>使う数字は <b>0と1 の2種類</b>。1の次でけたが上がります。</p><div class="nt-place nt-place8" id="ntBinPlace"></div><p class="nt-eq" id="ntBinEq"></p><div class="nt-ctl"><button type="button" data-nt="192">192 に戻す</button><button type="button" data-nt="0">全部0</button><button type="button" data-nt="255">全部1</button></div></div>
     </div>
-    <p class="fig-title" style="margin-top:22px">IPアドレス全体では（例のIPで表示）</p>
-    <div class="nt-ip" id="s1Notation"></div>
-    <div class="note"><b class="lbl">見分け方</b>「192」のように0〜9が入っていれば10進数、「11000000」のように<b>0と1だけで8けた</b>なら2進数です。IPアドレスは人が読みやすいように10進数で書きますが、コンピュータは2進数の32ビットとして扱います。サブネットの計算は2進数で考えると分かりやすいので、このページでは両方を並べて見ていきます。</div>
   </div>
   <div class="fig">
     <p class="fig-title">マスを押すと0と1が切り替わり、IPアドレスも変わります</p>
@@ -887,7 +886,7 @@ function render(){
   r1(I);r2(I);r3(I);r4(I);r5(I);r6();r7(I);renderCheat();save();
 }
 
-function r1(I){$('s1Bits').innerHTML=octetGrid(I.ip,{click:'flip',weights:true,sum:true});const o=I.o;$('s1Notation').innerHTML=`<small>10進数表記</small><div class="nt-row dec">${o.map(n=>`<span>${n}</span>`).join('<i>.</i>')}</div><small>2進数表記</small><div class="nt-row bin">${o.map(n=>`<span>${n.toString(2).padStart(8,'0')}</span>`).join('<i>.</i>')}</div>`;}
+function r1(I){$('s1Bits').innerHTML=octetGrid(I.ip,{click:'flip',weights:true,sum:true});}
 
 function r2(I){
   $('s2Bits').innerHTML=octetGrid(I.ip,{p:I.p,click:'cut'});
@@ -1288,6 +1287,30 @@ inp.addEventListener('input',()=>{const r=parse(inp.value);if(!r){inp.setAttribu
 $('euiEx').addEventListener('click',e=>{const b=e.target.closest('[data-mac]');if(!b)return;inp.value=b.dataset.mac;inp.dispatchEvent(new Event('input'));play()});
 $('euiPlay').addEventListener('click',()=>{render();play()});
 const v6=$('v6In');if(v6)v6.addEventListener('input',render);
+render();
+})();
+</script>
+
+<script>
+'use strict';
+/* step1: decimal / binary toggle */
+(()=>{
+const $=id=>document.getElementById(id);if(!$('ntPair'))return;
+const W=[128,64,32,16,8,4,2,1];let v=192,last=null;
+function render(){
+  const bin=v.toString(2).padStart(8,'0');
+  $('ntBin').textContent=bin;
+  const d=$('ntDec');d.textContent=v;d.classList.remove('nt-dec-pop');void d.offsetWidth;d.classList.add('nt-dec-pop');
+  $('ntBinPlace').innerHTML=W.map((w,j)=>`<button type="button" class="${bin[j]==='1'?'on':''}${j===last?' pop':''}" data-ntb="${j}" aria-pressed="${bin[j]==='1'}" aria-label="重さ${w}のビット：${bin[j]}"><b>${bin[j]}</b><small>${w}</small></button>`).join('');
+  const used=W.filter((w,j)=>bin[j]==='1');
+  $('ntBinEq').innerHTML=used.length?`${used.join(' + ')} = <b>${v}</b>`:`全部0なので <b>0</b>`;
+  const ds=String(v).padStart(3,'0').split('').map(Number),pw=[100,10,1];
+  $('ntDecPlace').innerHTML=ds.map((x,i)=>`<span><b>${x}</b><small>×${pw[i]}</small></span>`).join('');
+  const parts=ds.map((x,i)=>x*pw[i]).filter(x=>x);
+  $('ntDecEq').innerHTML=parts.length?`${parts.join(' + ')} = <b>${v}</b>`:'<b>0</b>';
+}
+$('ntBinPlace').addEventListener('click',e=>{const b=e.target.closest('[data-ntb]');if(!b)return;const j=+b.dataset.ntb;v^=W[j];last=j;render()});
+document.querySelector('.nt-ctl').addEventListener('click',e=>{const b=e.target.closest('[data-nt]');if(!b)return;v=+b.dataset.nt;last=null;render()});
 render();
 })();
 </script>
