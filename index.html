@@ -253,6 +253,67 @@ code.v6 .z{color:var(--muted);text-decoration:line-through}
 code.v6 .dc{color:var(--accent);font-weight:700}
 @media(max-width:860px){.v6-groups{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){.v6-split{flex-direction:column;height:auto;gap:4px}.v6-split>div{padding:10px 12px}.v6-split>div{flex-basis:auto!important;border-radius:6px!important}.v6-split .v6-sub{border-left:1px solid var(--accent-line)}}
+/* step8 address-type animation */
+.at-hint{display:none;font-size:12.5px;color:var(--muted);padding:6px 14px 0}
+.at-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:980px;background:var(--bg)}
+.at-stage{background:var(--panel);border-bottom:1px solid var(--line);padding:8px}
+.at-stage svg{display:block;width:100%;height:auto;max-height:340px}
+.at-info{padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px 24px;animation:atIn .45s ease}
+.at-info h3{margin:0 0 4px;font-family:var(--serif);font-weight:600;font-size:22px}
+.at-info p{margin:0 0 8px;font-size:15px;line-height:1.7}
+.at-kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:0}
+.at-kv dt{color:var(--muted)}.at-kv dd{margin:0;overflow-wrap:anywhere}
+.at-kv code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.at-bits{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+.at-bits .hx{font-size:24px;font-weight:600;letter-spacing:.06em}
+.at-bits .hx i{font-style:normal;color:var(--accent);background:var(--accent-soft);border-radius:3px}
+.at-bits .bn span{display:inline-block;min-width:.62em;text-align:center}
+.at-bits .bn .on{color:var(--accent);font-weight:700;background:var(--accent-soft);border-radius:2px;animation:atBit .35s ease both}
+.at-bits small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--muted)}
+@keyframes atIn{from{opacity:0;transform:translateY(6px)}}
+@keyframes atBit{from{opacity:0;transform:translateY(-4px)}}
+#atTabs button small{font-size:12px;color:var(--muted);margin-left:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#atTabs button[aria-pressed="true"] small{color:var(--accent)}
+.at-wire{stroke:var(--fg);stroke-width:2}
+.at-wire.dim{stroke:var(--line);stroke-dasharray:6 5}
+.at-zone{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.5;stroke-dasharray:7 5}
+.at-zone-t{fill:var(--accent);font-size:15px;font-weight:700}
+.at-pc rect.sc{fill:var(--bg);stroke:var(--fg);stroke-width:1.8}
+.at-pc rect.in{fill:var(--panel-2)}
+.at-pc path{fill:none;stroke:var(--fg);stroke-width:1.8;stroke-linecap:round}
+.at-pc.mem rect.sc{stroke:var(--accent);stroke-width:2.4}
+.at-name{fill:var(--fg);font-size:15px;font-weight:700;text-anchor:middle}
+.at-addr{fill:var(--accent);font-size:14px;text-anchor:middle;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.at-addr.mute{fill:var(--muted)}
+.at-cloud{fill:var(--bg);stroke:var(--fg);stroke-width:1.8}
+.at-cloud.dim{stroke:var(--line);fill:var(--panel)}
+.at-cloud-t{fill:var(--fg);font-size:14px;text-anchor:middle}
+.at-cloud-t.dim{fill:var(--muted)}
+.at-pk rect{fill:var(--accent)}
+.at-pk text{fill:var(--accent);font-size:13px;font-weight:700;text-anchor:middle}
+.at-x{fill:var(--ng);font-size:30px;font-weight:700;text-anchor:middle}
+.at-xt{fill:var(--ng);font-size:13px;font-weight:700;text-anchor:middle}
+.at-head{fill:var(--fg);font-size:15px}
+.at-head tspan.a{fill:var(--accent);font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.at-loop{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 5;opacity:.6}
+@media(max-width:640px){.at-info{grid-template-columns:1fr;padding:14px}.at-stage{padding:4px;overflow-x:auto;-webkit-overflow-scrolling:touch}.at-stage svg{width:560px;max-width:none;max-height:none}.at-hint{display:block}}
+/* step8 EUI-64 */
+.eui-steps{list-style:none;counter-reset:e;padding:0;margin:12px 0 0;display:grid;gap:12px;max-width:980px}
+.eui-steps li{counter-increment:e;position:relative;padding:12px 14px 12px 52px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px;min-width:0;animation:euiIn .5s ease both;animation-delay:calc(var(--i) * 1.1s)}
+.eui-steps li::before{content:counter(e);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.eui-steps li.fin{border-color:var(--accent);background:var(--accent-soft)}
+.eui-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:17px}
+.eui-row span{display:inline-block;padding:3px 8px;border-radius:5px;background:var(--host);color:var(--host-fg)}
+.eui-row .ins{background:var(--accent-soft);color:var(--accent);border:1px dashed var(--accent);font-weight:700;animation:euiPop .6s ease both;animation-delay:calc(var(--i) * 1.1s + .35s)}
+.eui-row .flip{background:var(--accent);color:var(--bg);font-weight:700;animation:euiPop .6s ease both;animation-delay:calc(var(--i) * 1.1s + .35s)}
+.eui-row .net{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.eui-row .gap{background:none;padding:3px 2px;color:var(--muted)}
+.eui-bin{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;margin-top:8px;overflow-wrap:anywhere}
+.eui-bin b{color:var(--muted);font-weight:400}
+.eui-bin i{font-style:normal;display:inline-block;padding:0 3px;border-radius:3px;background:var(--accent);color:var(--bg);font-weight:700;animation:euiPop .6s ease both;animation-delay:calc(var(--i) * 1.1s + .35s)}
+.eui-steps small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+@keyframes euiIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes euiPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
 /* step7 wildcard */
 .flip-row{font-size:13px;font-weight:700;color:var(--muted);padding-left:162px}
 .wc-calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr);gap:10px;max-width:860px}
@@ -661,16 +722,26 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   </div>
 
   <div class="fig">
-    <p class="fig-title">主なアドレスの種類（先頭の数字で見分ける）</p>
-    <div class="tbl-wrap"><table><thead><tr><th>種類</th><th>範囲</th><th>IPv4でいうと</th><th>例</th></tr></thead><tbody>
-      <tr><td><b>グローバルユニキャスト</b><br><small>インターネットで使う</small></td><td>2000::/3<br><small>2 か 3 で始まる</small></td><td>グローバルアドレス</td><td>2001:db8::1</td></tr>
-      <tr><td><b>リンクローカル</b><br><small>同じ区画の中だけ。全機器が自動で持つ</small></td><td>fe80::/10</td><td>169.254.0.0/16</td><td>fe80::1</td></tr>
-      <tr><td><b>ユニークローカル</b><br><small>組織の中だけで使う</small></td><td>fc00::/7<br><small>実際は fd で始まる</small></td><td>10.0.0.0/8 などのプライベートアドレス</td><td>fd12:3456::1</td></tr>
-      <tr><td><b>マルチキャスト</b><br><small>グループへの一斉送信</small></td><td>ff00::/8</td><td>224.0.0.0/4（ブロードキャストの代わりも担う）</td><td>ff02::1（同じ区画の全機器）</td></tr>
-      <tr><td><b>ループバック</b><br><small>自分自身</small></td><td>::1/128</td><td>127.0.0.1</td><td>::1</td></tr>
-      <tr><td><b>未指定</b><br><small>まだアドレスがない</small></td><td>::/128</td><td>0.0.0.0</td><td>::</td></tr>
-    </tbody></table></div>
-    <p class="cap">2001:db8::/32 は説明・資料用に予約されたアドレスで、実際のネットワークでは使われません。</p>
+    <p class="fig-title">EUI-64：MACアドレスから、インターフェースID（下位64ビット）を自動で作る方法</p>
+    <label class="cap" for="euiIn" style="display:block;margin:0 0 6px">MACアドレス（48ビット。「:」「-」区切りでも、区切りなしでもOK）</label>
+    <input id="euiIn" class="ip-in v6-in" type="text" value="00:1a:2b:3c:4d:5e" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="euiErr">
+    <p class="cap v6-err" id="euiErr" aria-live="polite"></p>
+    <div class="chips" id="euiEx"><button type="button" data-mac="00:1a:2b:3c:4d:5e">00:1a:2b:3c:4d:5e</button><button type="button" data-mac="02:00:5e:10:00:01">02:00:5e:10:00:01</button><button type="button" data-mac="ac:de:48:00:11:22">ac:de:48:00:11:22</button></div>
+    <ol class="eui-steps" id="euiSteps"></ol>
+    <div class="actions"><button type="button" class="btn" id="euiPlay">↻ 1から順に再生</button></div>
+    <div class="note"><b class="lbl">7ビット目を反転する理由</b>MACアドレスの7ビット目（U/Lビット）は、0なら「メーカーが割り当てた世界で1つの番号」、1なら「手で決めた番号」という意味です。IPv6ではこれを反対にして、世界で1つの番号なら<b>1</b>になるようにしています。そうすると、手で決める短い番号（::1 など）は0のままで書けるからです。</div>
+    <p class="cap">EUI-64で作ったアドレスはMACアドレスがそのまま分かるため、どこへ行っても同じ機器だと追跡されるおそれがあります。そのため今のパソコンやスマホは、<b>ランダムなインターフェースID</b>（一時アドレスなど）を使うのがふつうです。ルーターのインターフェースでは <code class="kbd">ipv6 address 2001:db8:1::/64 eui-64</code> のように、今でもよく使われます。</p>
+  </div>
+
+  <div class="fig">
+    <p class="fig-title">主なアドレスの種類（先頭の数字で見分ける）：種類を押すと、そのアドレスがどこまで届くかをアニメーションで見られます</p>
+    <div class="chips" id="atTabs" role="tablist" aria-label="アドレスの種類"></div>
+    <div class="at-card">
+      <span class="at-hint">← 図は横にスクロールできます →</span><div class="at-stage"><svg id="atSvg" viewBox="0 0 640 260" role="img" aria-labelledby="atAria"><title id="atAria"></title></svg></div>
+      <div class="at-info" id="atInfo" aria-live="polite"></div>
+    </div>
+    <div class="actions"><button type="button" class="btn" id="atAuto" aria-pressed="false">▶ 順番に自動で見る</button><button type="button" class="btn" id="atReplay">↻ もう一度再生</button></div>
+    <p class="cap">2001:db8::/32 は説明・資料用に予約されたアドレスで、実際のネットワークでは使われません（この図の例でも使っています）。</p>
   </div>
 </section>
 
@@ -985,6 +1056,124 @@ function setFromInput(){const r=parse($('v6In').value);const inp=$('v6In');
 $('v6In').addEventListener('input',setFromInput);
 $('v6Ex').addEventListener('click',e=>{const b=e.target.closest('[data-v6]');if(!b)return;$('v6In').value=b.dataset.v6;setFromInput()});
 $('v6Pfx').addEventListener('click',e=>{const b=e.target.closest('[data-v6p]');if(!b)return;st.p=+b.dataset.v6p;const raw=$('v6In').value.replace(/\s*[\/／]\s*\d*\s*$/,'');$('v6In').value=raw;render()});
+render();
+})();
+</script>
+
+<script>
+'use strict';
+/* step8: animated IPv6 address types (SMIL) */
+(()=>{
+const $=id=>document.getElementById(id);
+const svg=$('atSvg');if(!svg)return;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const RT='<ellipse class="rt-shadow" cx="50" cy="68" rx="38" ry="6"/><path class="rt-body" d="M10 24V52A40 13 0 0 0 90 52V24"/><path class="rt-band" d="M10 40A40 13 0 0 0 90 40"/><ellipse class="rt-top" cx="50" cy="24" rx="40" ry="13"/><g class="rt-ar"><line x1="18" y1="24" x2="33" y2="24"/><polygon points="40,24 32,19.5 32,28.5"/><line x1="82" y1="24" x2="67" y2="24"/><polygon points="60,24 68,19.5 68,28.5"/><line x1="50" y1="22" x2="50" y2="17"/><polygon points="50,11 45.5,17.5 54.5,17.5"/><line x1="50" y1="26" x2="50" y2="31"/><polygon points="50,37 45.5,30.5 54.5,30.5"/></g><circle class="rt-led on" cx="22" cy="55" r="2.4"/><circle class="rt-led" cx="30" cy="57.5" r="2.4"/><rect class="rt-port" x="62" y="53" width="9" height="6" rx="1"/><rect class="rt-port" x="74" y="50" width="9" height="6" rx="1"/>';
+const rt=(x,y,name,addr)=>`<svg x="${x-44}" y="${y-36}" width="88" height="70" viewBox="0 0 100 80" overflow="visible">${RT}</svg>${name?`<text class="at-name" x="${x}" y="${y+52}">${name}</text>`:''}${addr?`<text class="at-addr" x="${x}" y="${y+70}">${addr}</text>`:''}`;
+const pc=(x,y,name,addr,cls='')=>`<g class="at-pc ${cls}"><rect class="sc" x="${x-26}" y="${y-22}" width="52" height="34" rx="4"/><rect class="in" x="${x-21}" y="${y-17}" width="42" height="24" rx="2"/><path d="M${x} ${y+12}v8M${x-12} ${y+21}h24"/></g>${name?`<text class="at-name" x="${x}" y="${y+42}">${name}</text>`:''}${addr?`<text class="at-addr" x="${x}" y="${y+60}">${addr}</text>`:''}`;
+const cloud=(x,y,t,dim)=>`<path class="at-cloud${dim?' dim':''}" d="M${x-52} ${y+18}a22 22 0 0 1 6-38a28 28 0 0 1 48-12a26 26 0 0 1 46 14a20 20 0 0 1 4 36z"/><text class="at-cloud-t${dim?' dim':''}" x="${x}" y="${y+8}">${t}</text>`;
+const wire=(x1,y1,x2,y2,dim)=>`<line class="at-wire${dim?' dim':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+/* packet: path, duration, begin offset, cycle length; fades in/out */
+const pk=(d,dur,begin=0,cycle=null,label='')=>{const c=cycle||dur;const kt=`0;${(dur/c).toFixed(3)};1`;
+  return `<g class="at-pk" opacity="0"><rect x="-7" y="-7" width="14" height="14" rx="3"/>${label?`<text y="-13">${label}</text>`:''}<animateMotion path="${d}" dur="${c}s" begin="${begin}s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="${kt}" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;${(dur/c*.96).toFixed(3)};${(dur/c).toFixed(3)};1" dur="${c}s" begin="${begin}s" repeatCount="indefinite"/></g>`};
+const block=(x,y,at,cycle,t='ここで止まる')=>{const k=(at/cycle).toFixed(3),k2=Math.min(.99,at/cycle+.3).toFixed(3);return `<g opacity="0"><text class="at-x" x="${x}" y="${y+10}">✕</text><text class="at-xt" x="${x}" y="${y+34}">${t}</text><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${k};${(at/cycle+.02).toFixed(3)};${k2};${Math.min(.995,+k2+.03).toFixed(3)};1" dur="${cycle}s" repeatCount="indefinite"/></g>`};
+const pkLate=(d,c)=>`<g class="at-pk" opacity="0"><rect x="-7" y="-7" width="14" height="14" rx="3"/><text y="-13">番号の情報</text><animateMotion path="${d}" dur="${c}s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.37;.62;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.37;.39;.6;.62;1" dur="${c}s" repeatCount="indefinite"/></g>`;
+const head=(t,a)=>`<text class="at-head" x="20" y="30">${t} <tspan class="a">${a}</tspan></text>`;
+const zone=(x,y,w,h,t)=>`<rect class="at-zone" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/><text class="at-zone-t" x="${x+12}" y="${y+22}">${t}</text>`;
+
+const T=[
+{id:'gua',tab:'グローバルユニキャスト',pre:'2',name:'グローバルユニキャスト',range:'2000::/3',v4:'グローバルアドレス',ex:'2001:db8:1::10',
+ hex:'2001',n:3,bitNote:'先頭3ビットが 001 → 16進数では 2 か 3 で始まる',
+ text:'世界中でただ1つの番号です。ルーターを何台越えても、<b>インターネットの向こう側まで届きます</b>。IPv6ではNATを使わず、機器ごとにこのアドレスを持つのがふつうです。',
+ scene:()=>head('宛先','2001:db8:9::20')+wire(70,130,570,130)+pc(70,130,'PC','2001:db8:1::10')+rt(195,130,'ルーター')+cloud(320,128,'インターネット')+rt(445,130,'ルーター')+pc(570,130,'サーバー','2001:db8:9::20')+pk('M70 130H570',3.2,0,4.2)},
+{id:'ll',tab:'リンクローカル',pre:'fe80',name:'リンクローカル',range:'fe80::/10',v4:'169.254.0.0/16（APIPA）',ex:'fe80::1',
+ hex:'fe80',n:10,bitNote:'先頭10ビットが 1111 1110 10 → ふつうは fe80 で始まる',
+ text:'<b>同じリンク（ルーターをはさまない同じ線の上）</b>だけで使う番号です。IPv6を有効にすると、すべての機器が<b>自動で</b>持ちます。ルーターはこの宛先を<b>ほかのリンクへ転送しません</b>。近くのルーターを探すときなどに使われます。',
+ scene:()=>head('送信元も宛先も','fe80::…')+zone(16,52,452,190,'同じリンク')+wire(80,140,430,140)+wire(430,140,600,140,true)+pc(80,140,'PC-A','fe80::a')+pc(250,140,'PC-B','fe80::b')+rt(410,140,'ルーター','fe80::1')+cloud(565,134,'外のネットワーク',true)+pk('M80 140H250',1.6,0,4.4)+pk('M80 140H470',2.4,1.9,4.4)+block(486,96,1.9+2.4,4.4,'転送しない')},
+{id:'ula',tab:'ユニークローカル',pre:'fd',name:'ユニークローカル',range:'fc00::/7（実際は fd00::/8）',v4:'10.0.0.0/8 などのプライベートアドレス',ex:'fd12:3456:1::10',
+ hex:'fd12',n:8,bitNote:'先頭7ビットが 1111 110、8ビット目を1にするので fd で始まる',
+ text:'<b>会社や家庭の中だけ</b>で使う番号です。ルーターを越えて組織の中のほかのリンクには届きますが、<b>インターネットには出ていきません</b>。fd のあとの40ビットはランダムに決めるので、ほかの組織とかぶりにくくなっています。',
+ scene:()=>head('宛先','fd12:3456:2::20')+zone(16,52,476,190,'組織の中')+wire(100,140,600,140)+pc(100,140,'PC-A','fd12:3456:1::10')+rt(240,140,'ルーター')+pc(410,140,'PC-B','fd12:3456:2::20')+cloud(570,134,'インターネット',true)+pk('M100 140H410',2.4,0,5)+pk('M410 140H500',1,2.8,5)+block(505,96,3.8,5,'外へ出ない')},
+{id:'mc',tab:'マルチキャスト',pre:'ff',name:'マルチキャスト',range:'ff00::/8',v4:'224.0.0.0/4（ブロードキャストの代わりも担う）',ex:'ff02::1（同じリンクの全機器）',
+ hex:'ff02',n:8,bitNote:'先頭8ビットが 1111 1111 → ff で始まる',
+ text:'<b>グループへの一斉送信</b>の宛先です。1回送ると、グループに入っている機器すべてに<b>コピーが届きます</b>。IPv6にはブロードキャストがないので、「全員へ」も <b>ff02::1</b> というマルチキャストで送ります。',
+ scene:()=>{const P='M80 130H260';return head('宛先','ff02::1（全機器）')+wire(80,130,260,130)+'<path class="at-wire" fill="none" d="M260 130L470 58M260 130H470M260 130L470 202"/>'+pc(80,130,'送信する機器')+rt(260,130,'')+pc(500,58,'','', 'mem')+pc(500,130,'','','mem')+pc(500,202,'','','mem')+`<text class="at-name" x="590" y="134">グループ</text>`+pk(P+'L470 58',2.6,0,3.8)+pk(P+'H470',2.6,0,3.8)+pk(P+'L470 202',2.6,0,3.8)}},
+{id:'lo',tab:'ループバック',pre:'::1',name:'ループバック',range:'::1/128',v4:'127.0.0.1',ex:'::1',
+ hex:'0000',n:16,full:'0000:0000:0000:0000:0000:0000:0000:0001',bitNote:'128ビットのうち最後の1ビットだけが1',
+ text:'<b>自分自身</b>を表す番号です。宛先を ::1 にすると、パケットは<b>線に出ていかず、機器の中で折り返します</b>。自分のパソコンで動かしているWebサーバーの確認などに使います。',
+ scene:()=>head('宛先','::1')+wire(320,140,560,140,true)+rt(560,140,'ルーター')+`<text class="at-xt" x="440" y="128" style="fill:var(--muted)">通らない</text>`+pc(320,140,'自分のPC','::1')+'<path class="at-loop" d="M300 118C220 30 420 30 340 118"/>'+pk('M300 118C220 30 420 30 340 118',2.2,0,3)},
+{id:'un',tab:'未指定',pre:'::',name:'未指定アドレス',range:'::/128',v4:'0.0.0.0',ex:'::',
+ hex:'0000',n:16,full:'0000:0000:0000:0000:0000:0000:0000:0000',bitNote:'128ビットすべて0',
+ text:'<b>まだアドレスが決まっていない</b>ことを表す番号です。電源を入れたばかりの機器が、自分の番号を決める前の問い合わせ（同じ番号を使っている機器がいないかの確認など）で、<b>送信元</b>として使います。宛先には使いません。',
+ scene:()=>{const c=6;return head('送信元','::（まだ番号がない）')+wire(110,140,470,140)+pc(110,140,'電源を入れたPC')+`<g><text class="at-addr mute" x="110" y="200">::（まだない）</text><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.62;.66;.98;1" dur="${c}s" repeatCount="indefinite"/></g><g opacity="0"><text class="at-addr" x="110" y="200">2001:db8:1::10</text><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.62;.66;.98;1" dur="${c}s" repeatCount="indefinite"/></g>`+rt(470,140,'ルーター')+pk('M110 140H470',2.2,0,c,'送信元 ::')+pkLate('M470 140H110',c)}}
+];
+
+
+let cur=0,auto=null;
+function bits(t){
+  const hx=t.full||t.hex;
+  const first=t.full?hx.replace(/:/g,''):t.hex;
+  const nb=t.full?128:16;
+  const bin=[...first].map(h=>parseInt(h,16).toString(2).padStart(4,'0')).join('');
+  const show=t.full?bin.slice(-16):bin;const off=t.full?112:0;
+  const bn=[...show].map((b,i)=>`<span class="${(t.full?(t.id==='un'||i===15):i<t.n)?'on':''}" style="animation-delay:${(i*0.04).toFixed(2)}s">${b}</span>${(i+1)%4===0&&i<15?' ':''}`).join('');
+  const hxMark=t.full?`<span style="font-size:15px">${t.full.replace(/0001$/,'000<i>1</i>')}</span>`:(()=>{const nd=Math.ceil(t.n/4);return `<i>${hx.slice(0,nd)}</i>${hx.slice(nd)}`})();
+  return `<div class="at-bits"><small>${t.full?'128ビット（16進数）':'先頭のフィールド（16進数 → 2進数）'}</small><span class="hx">${hxMark}</span><br><small>${t.full?'最後の16ビット（2進数）':'2進数'}</small><span class="bn">${bn}</span><small>${t.bitNote}</small></div>`;
+}
+function show(i,fromUser){
+  cur=i;const t=T[i];
+  $('atTabs').innerHTML=T.map((x,j)=>`<button type="button" data-at="${j}" aria-pressed="${j===i}">${x.tab}<small>${x.pre}</small></button>`).join('');
+  svg.innerHTML=`<title id="atAria">${t.name}（${t.range}）がどこまで届くかのアニメーション</title>`+t.scene();
+  try{svg.setCurrentTime(0);if(RM.matches){svg.setCurrentTime(1.3);svg.pauseAnimations()}else svg.unpauseAnimations()}catch(e){}
+  $('atInfo').style.animation='none';void $('atInfo').offsetWidth;$('atInfo').style.animation='';
+  $('atInfo').innerHTML=`<div><h3>${t.name}</h3><p>${t.text}</p><dl class="at-kv"><dt>範囲</dt><dd><code>${t.range}</code></dd><dt>例</dt><dd><code>${t.ex}</code></dd><dt>IPv4でいうと</dt><dd>${t.v4}</dd></dl></div>${bits(t)}`;
+  if(fromUser&&auto)toggleAuto(false);
+}
+function toggleAuto(on){
+  if(auto){clearInterval(auto);auto=null}
+  if(on){auto=setInterval(()=>show((cur+1)%T.length,false),7000)}
+  $('atAuto').setAttribute('aria-pressed',String(!!on));$('atAuto').textContent=on?'■ 自動再生を止める':'▶ 順番に自動で見る';
+}
+$('atTabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(b)show(+b.dataset.at,true)});
+$('atAuto').addEventListener('click',()=>{const on=!auto;toggleAuto(on);if(on)show((cur+1)%T.length,false)});
+$('atReplay').addEventListener('click',()=>show(cur,false));
+show(0,false);
+})();
+</script>
+
+<script>
+'use strict';
+/* step8: EUI-64 */
+(()=>{
+const $=id=>document.getElementById(id);
+const inp=$('euiIn');if(!inp)return;
+let mac=[0x00,0x1a,0x2b,0x3c,0x4d,0x5e];
+function parse(v){const h=String(v).trim().toLowerCase().replace(/[０-９ａ-ｆＡ-Ｆ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[:\-.\s]/g,'');if(!/^[0-9a-f]{12}$/.test(h))return null;return h.match(/../g).map(x=>parseInt(x,16))}
+const hx=n=>n.toString(16).padStart(2,'0');
+const bin8=n=>n.toString(2).padStart(8,'0');
+function prefix(){const v=$('v6In');let pre='2001:db8:abcd:12';if(v){const m=v.value.trim().toLowerCase().split('/')[0];const parts=m.split('::')[0].split(':').filter(Boolean);if(parts.length>=4&&parts.slice(0,4).every(x=>/^[0-9a-f]{1,4}$/.test(x)))pre=parts.slice(0,4).map(x=>parseInt(x,16).toString(16)).join(':')}return pre}
+function render(){
+  const m=mac,f=m[0]^2,b0=bin8(m[0]),b1=bin8(f);
+  const eui=[f,m[1],m[2],0xff,0xfe,m[3],m[4],m[5]];
+  const groups=[0,2,4,6].map(i=>((eui[i]<<8)|eui[i+1]).toString(16));
+  const pre=prefix();
+  let addr=pre+':'+groups.join(':');
+  const zg=(pre+':'+groups.join(':')).split(':').map(x=>parseInt(x,16));
+  // compress
+  let best=-1,bl=0;for(let i=0;i<8;){if(zg[i]===0){let j=i;while(j<8&&zg[j]===0)j++;if(j-i>bl){best=i;bl=j-i}i=j}else i++}
+  if(bl>=2){const h=zg.map(n=>n.toString(16));addr=h.slice(0,best).join(':')+'::'+h.slice(best+bl).join(':')}
+  const sp=a=>a.map(x=>`<span>${hx(x)}</span>`).join('');
+  $('euiSteps').innerHTML=`
+<li style="--i:0">MACアドレス（48ビット）を、前半24ビットと後半24ビットに分ける<small>前半はメーカーの番号（OUI）、後半はメーカーが付けた機器ごとの番号</small><div class="eui-row">${sp(m.slice(0,3))}<span class="gap">｜</span>${sp(m.slice(3))}</div></li>
+<li style="--i:1">真ん中に <b>ff fe</b>（16ビット）を差し込んで、64ビットにする<div class="eui-row">${sp(m.slice(0,3))}<span class="ins">ff</span><span class="ins">fe</span>${sp(m.slice(3))}</div></li>
+<li style="--i:2">先頭から<b>7ビット目</b>（U/Lビット）を反転する（0なら1、1なら0）<div class="eui-bin"><b>${hx(m[0])}</b> = ${b0.slice(0,6)}<span style="text-decoration:line-through;color:var(--muted)">${b0[6]}</span>${b0[7]} → ${b1.slice(0,6)}<i>${b1[6]}</i>${b1[7]} = <b>${hx(f)}</b></div><small>16進数では、先頭2けたの2けた目に2を足す／引くのと同じです（${hx(m[0])} → ${hx(f)}）</small><div class="eui-row"><span class="flip">${hx(f)}</span>${sp(m.slice(1,3))}<span>ff</span><span>fe</span>${sp(m.slice(3))}</div></li>
+<li style="--i:3">16ビットずつ「:」で区切ると、インターフェースID（下位64ビット）の完成<div class="eui-row">${groups.map(g=>`<span>${g}</span>`).join('<span class="gap">:</span>')}</div></li>
+<li style="--i:4" class="fin">上位64ビットのプレフィックス（上で入れたIPv6アドレスの前半）とつなげると、IPv6アドレスになる<div class="eui-row"><span class="net">${pre}</span><span class="gap">:</span><span>${groups.join(':')}</span></div><small>省略すると <b style="color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace">${addr}/64</b></small></li>`;
+}
+function play(){const ol=$('euiSteps');ol.style.display='none';void ol.offsetWidth;ol.style.display=''}
+inp.addEventListener('input',()=>{const r=parse(inp.value);if(!r){inp.setAttribute('aria-invalid','true');$('euiErr').textContent='MACアドレスは16進数12けた（例：00:1a:2b:3c:4d:5e）です';return}inp.removeAttribute('aria-invalid');$('euiErr').textContent='';mac=r;render()});
+$('euiEx').addEventListener('click',e=>{const b=e.target.closest('[data-mac]');if(!b)return;inp.value=b.dataset.mac;inp.dispatchEvent(new Event('input'));play()});
+$('euiPlay').addEventListener('click',()=>{render();play()});
+const v6=$('v6In');if(v6)v6.addEventListener('input',render);
 render();
 })();
 </script>
