@@ -344,6 +344,11 @@ code.v6 .dc{color:var(--accent);font-weight:700}
 .gapb{width:8px}
 .conv>li{border:0;border-left:2px solid var(--line);border-radius:0;background:none;padding:2px 0 2px 12px;animation:none}
 @media(max-width:640px){.pos-row{gap:3px}.pos{min-width:0;flex:1 1 0;padding:3px 0}.pos b{font-size:16px}.gapb{width:4px;flex:none}.nibs{gap:8px}.nib{padding:6px 8px}.nb{min-width:30px}}
+.ra-stage{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:10px;overflow-x:auto}
+.ra-stage svg{display:block;width:100%;max-width:700px;height:auto;min-width:520px;margin:0 auto}
+.ra-list{margin:10px 0 0;padding-left:1.4em;display:grid;gap:6px;font-size:14.5px}
+.ra-list>li{border:0;padding:0;background:none;animation:none}
+.ra-list>li::before{content:none}
 @keyframes euiIn{from{opacity:0;transform:translateY(10px)}}
 @keyframes euiPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
 /* step7 wildcard */
@@ -1106,6 +1111,7 @@ const $=id=>document.getElementById(id);
 const svg=$('atSvg');if(!svg)return;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const RT='<ellipse class="rt-shadow" cx="50" cy="68" rx="38" ry="6"/><path class="rt-body" d="M10 24V52A40 13 0 0 0 90 52V24"/><path class="rt-band" d="M10 40A40 13 0 0 0 90 40"/><ellipse class="rt-top" cx="50" cy="24" rx="40" ry="13"/><g class="rt-ar"><line x1="18" y1="24" x2="33" y2="24"/><polygon points="40,24 32,19.5 32,28.5"/><line x1="82" y1="24" x2="67" y2="24"/><polygon points="60,24 68,19.5 68,28.5"/><line x1="50" y1="22" x2="50" y2="17"/><polygon points="50,11 45.5,17.5 54.5,17.5"/><line x1="50" y1="26" x2="50" y2="31"/><polygon points="50,37 45.5,30.5 54.5,30.5"/></g><circle class="rt-led on" cx="22" cy="55" r="2.4"/><circle class="rt-led" cx="30" cy="57.5" r="2.4"/><rect class="rt-port" x="62" y="53" width="9" height="6" rx="1"/><rect class="rt-port" x="74" y="50" width="9" height="6" rx="1"/>';
+window.SS_RT=RT;
 const rt=(x,y,name,addr)=>`<svg x="${x-44}" y="${y-36}" width="88" height="70" viewBox="0 0 100 80" overflow="visible">${RT}</svg>${name?`<text class="at-name" x="${x}" y="${y+52}">${name}</text>`:''}${addr?`<text class="at-addr" x="${x}" y="${y+70}">${addr}</text>`:''}`;
 const pc=(x,y,name,addr,cls='')=>`<g class="at-pc ${cls}"><rect class="sc" x="${x-26}" y="${y-22}" width="52" height="34" rx="4"/><rect class="in" x="${x-21}" y="${y-17}" width="42" height="24" rx="2"/><path d="M${x} ${y+12}v8M${x-12} ${y+21}h24"/></g>${name?`<text class="at-name" x="${x}" y="${y+42}">${name}</text>`:''}${addr?`<text class="at-addr" x="${x}" y="${y+60}">${addr}</text>`:''}`;
 const cloud=(x,y,t,dim)=>`<path class="at-cloud${dim?' dim':''}" d="M${x-52} ${y+18}a22 22 0 0 1 6-38a28 28 0 0 1 48-12a26 26 0 0 1 46 14a20 20 0 0 1 4 36z"/><text class="at-cloud-t${dim?' dim':''}" x="${x}" y="${y+8}">${t}</text>`;
@@ -1204,6 +1210,23 @@ function conv(b0,b1){
 <li><b>④ 7ビット目を反転する</b>　${all0[6]} → ${all1[6]}<div class="pos-row">${row(all1,'fl')}</div></li>
 <li><b>⑤ 16進数に戻す</b>　4ビットずつ、1のマスの重さを足します<div class="nibs">${nibCard(h1,-1,true)}${nibCard(l1,2,true)}</div><div class="eui-bin"><b>${hx(b0)}</b> → <i>${hx(b1)}</i></div><small>重さ2のビットが変わるだけなので、16進数では<b>2けた目に2を${(b0&2)?'引く':'足す'}</b>のと同じです（${l0.toString(16)} ${(b0&2)?'−':'＋'} 2 = ${l1.toString(16)}）。</small></li>
 </ol>`}
+function raScene(pre){
+  const RT=window.SS_RT||'';const c=7;
+  const rt=(x,y)=>`<svg x="${x-44}" y="${y-36}" width="88" height="70" viewBox="0 0 100 80" overflow="visible">${RT}</svg>`;
+  const pc=(x,y)=>`<g class="at-pc"><rect class="sc" x="${x-26}" y="${y-22}" width="52" height="34" rx="4"/><rect class="in" x="${x-21}" y="${y-17}" width="42" height="24" rx="2"/><path d="M${x} ${y+12}v8M${x-12} ${y+21}h24"/></g>`;
+  const mv=(d,t0,t1,label)=>`<g class="at-pk" opacity="0"><rect x="-7" y="-7" width="14" height="14" rx="3"/><text y="-14">${label}</text><animateMotion path="${d}" dur="${c}s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;${t0};${t1};1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${t0};${(+t0+.01).toFixed(3)};${(+t1-.01).toFixed(3)};${t1};1" dur="${c}s" repeatCount="indefinite"/></g>`;
+  const appear=(t0,inner)=>`<g opacity="0">${inner}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;${t0};${(+t0+.03).toFixed(3)};.97;1" dur="${c}s" repeatCount="indefinite"/></g>`;
+  return `<div class="ra-stage"><svg viewBox="0 0 640 196" role="img" aria-label="プロバイダーがルーターに範囲を割り当て、ルーターがRAでプレフィックスを機器に知らせる流れ">
+<path class="at-cloud" d="M48 118a22 22 0 0 1 6-38a28 28 0 0 1 48-12a26 26 0 0 1 46 14a20 20 0 0 1 4 36z"/><text class="at-cloud-t" x="100" y="106">プロバイダー</text>
+<line class="at-wire" x1="155" y1="100" x2="535" y2="100"/>
+${rt(320,100)}<text class="at-name" x="320" y="152">ルーター</text><text class="at-addr" x="320" y="170">fe80::1</text>
+${pc(540,100)}<text class="at-name" x="540" y="142">PC</text>
+<text class="at-addr mute" x="228" y="84">/48 など</text>${mv('M150 100H300','0','.28','')}
+<text class="at-addr" x="450" y="62">RA：${pre}::/64</text><text class="at-addr mute" x="440" y="88">宛先 ff02::1</text>${mv('M340 100H530','.36','.64','')}
+${appear('.64',`<text class="at-addr" x="540" y="162">${pre}:</text><text class="at-addr" x="540" y="180">…（＋自分のID）</text>`)}
+<text class="at-head" x="16" y="26">① ISP → ルーター</text><text class="at-head" x="380" y="26">② ルーター → 機器（RA）</text>
+</svg></div>`;
+}
 function prefix(){const v=$('v6In');let pre='2001:db8:abcd:12';if(v){const m=v.value.trim().toLowerCase().split('/')[0];const parts=m.split('::')[0].split(':').filter(Boolean);if(parts.length>=4&&parts.slice(0,4).every(x=>/^[0-9a-f]{1,4}$/.test(x)))pre=parts.slice(0,4).map(x=>parseInt(x,16).toString(16)).join(':')}return pre}
 function render(){
   const m=mac,f=m[0]^2,b0=bin8(m[0]),b1=bin8(f);
@@ -1221,7 +1244,8 @@ function render(){
 <li style="--i:1">真ん中に <b>ff fe</b>（16ビット）を差し込んで、64ビットにする<div class="eui-row">${sp(m.slice(0,3))}<span class="ins">ff</span><span class="ins">fe</span>${sp(m.slice(3))}</div></li>
 <li style="--i:2">先頭から<b>7ビット目</b>（U/Lビット）を反転する（0なら1、1なら0）<small>反転するには、まず先頭の2けた <b>${hx(m[0])}</b> を2進数に直します。</small>${conv(m[0],f)}<div class="eui-row"><span class="flip">${hx(f)}</span>${sp(m.slice(1,3))}<span>ff</span><span>fe</span>${sp(m.slice(3))}</div></li>
 <li style="--i:3">16ビットずつ「:」で区切ると、インターフェースID（下位64ビット）の完成<div class="eui-row">${groups.map(g=>`<span>${g}</span>`).join('<span class="gap">:</span>')}</div></li>
-<li style="--i:4" class="fin">上位64ビットのプレフィックス（上で入れたIPv6アドレスの前半）とつなげると、IPv6アドレスになる<div class="eui-row"><span class="net">${pre}</span><span class="gap">:</span><span>${groups.join(':')}</span></div><small>省略すると <b style="color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace">${addr}/64</b></small></li>`;
+<li style="--i:4">前半64ビット（プレフィックス）は、<b>同じリンクのルーター</b>が教えてくれる<small>機器が自分で作れるのは後半64ビットだけです。前半は、ルーターが送る<b>RA（ルーター広告）</b>で受け取ります。</small>${raScene(pre)}<ol class="ra-list"><li><b>プロバイダー → ルーター</b>：契約しているプロバイダー（ISP）が、ルーターに大きな範囲（例：<code class="kbd">2001:db8:abcd::/48</code>、家庭向けは /56 など）を割り当てます（DHCPv6-PD という仕組み）。</li><li><b>ルーター → 同じリンクの全機器</b>：ルーターはその中から /64 を1つ選び（例：<code class="kbd">${pre}::/64</code>）、<b>RA</b>で「このリンクのプレフィックスはこれです」と知らせます。宛先は全機器あての <code class="kbd">ff02::1</code>、送信元はルーターのリンクローカルアドレス <code class="kbd">fe80::1</code> です。RAは数分おきに送られ、つないだばかりの機器が<b>RS（ルーター要請）</b>で催促すると、すぐに送られます。</li><li><b>機器</b>：受け取ったプレフィックスと、自分で作ったインターフェースID（EUI-64）をつなげて、アドレスを完成させます。DHCPサーバーなしで自分で決めるこの仕組みを <b>SLAAC</b>（ステートレス自動設定）といいます。RAを送ってきたルーターは、そのまま<b>デフォルトゲートウェイ</b>にもなります。</li></ol></li>
+<li style="--i:5" class="fin">上位64ビットのプレフィックス（ルーターから受け取った前半）とつなげると、IPv6アドレスになる<div class="eui-row"><span class="net">${pre}</span><span class="gap">:</span><span>${groups.join(':')}</span></div><small>省略すると <b style="color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace">${addr}/64</b></small></li>`;
 }
 function play(){const ol=$('euiSteps');ol.style.display='none';void ol.offsetWidth;ol.style.display=''}
 inp.addEventListener('input',()=>{const r=parse(inp.value);if(!r){inp.setAttribute('aria-invalid','true');$('euiErr').textContent='MACアドレスは16進数12けた（例：00:1a:2b:3c:4d:5e）です';return}inp.removeAttribute('aria-invalid');$('euiErr').textContent='';mac=r;render()});
