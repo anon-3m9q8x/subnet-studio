@@ -158,6 +158,14 @@ button.bit:hover{filter:brightness(.95)}
 .node span{display:block;font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .link{flex:1 1 40px;min-width:28px;height:2px;background:var(--fg);position:relative}
 .link span{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
+.blk-cap{margin:22px 0 8px;font-size:13.5px;color:var(--muted)}
+.blk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:340px;overflow:auto;padding:2px}
+.blk-list.w{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.blk{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:6px;padding:5px 4px;font-variant-numeric:tabular-nums;line-height:1.35;background:var(--panel,transparent)}
+.blk small{font-size:11px;color:var(--muted)}
+.blk b{font-weight:500;font-size:14.5px;white-space:nowrap}
+.blk.hit{border:1.5px solid var(--accent);background:var(--accent-soft)}
+.blk.hit b,.blk.hit small{color:var(--accent)}
 @media(max-width:860px){.special{grid-template-columns:1fr}}
 /* router symbol */
 .p2p{align-items:flex-start;padding-top:8px}
@@ -694,6 +702,8 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <div class="fig">
     <p class="fig-title" id="s4RulerTitle"></p>
     <div class="ruler-wrap" id="s4Ruler"></div>
+    <p class="blk-cap" id="s4BlkCap"></p>
+    <div class="blk-list" id="s4Blocks"></div>
   </div>
   <div class="fig">
     <p class="fig-title">結果：この区画の範囲</p>
@@ -978,6 +988,10 @@ function r4(I){
   if(n<=8){for(let i=0;i<=n;i++){const x=i*I.inc;const strong=i===q||i===q+1;const al=i===0?';transform:none':i===n?';transform:translateX(-100%)':'';ticks+=`<span class="tick${strong?' strong':''}" style="left:${pct(x)}${al}">${x}</span>`}}
   else{const lp=nv/256*100;const al=lp<12?';transform:none':lp>80?';transform:translateX(-100%)':'';ticks=`<span class="tick strong" style="left:${pct(nv)}${al}">${nv}〜${nv+I.inc-1}</span>`+(lp>=20?`<span class="tick" style="left:0;transform:none">0</span>`:'')+(lp<=70?`<span class="tick" style="left:100%;transform:translateX(-100%)">255</span>`:'');}
   const mpos=Math.min(94,Math.max(6,(v+.5)/256*100));
+  $('s4BlkCap').textContent=`区切りごとの範囲（第${k+1}オクテットの値）。青い枠が例のIP ${v} の入る区画です。`;
+  const bl=$('s4Blocks');bl.classList.toggle('w',I.inc<4);
+  bl.innerHTML=Array.from({length:n},(_,i)=>{const a=i*I.inc,b=a+I.inc-1;return `<div class="blk${i===q?' hit':''}"${i===q?' id="s4BlkHit"':''}><small>${i+1}番目${i===q?'・例のIP':''}</small><b>${I.inc===1?a:`${a}〜${b}`}</b></div>`}).join('');
+  const hb=$('s4BlkHit');if(hb)bl.scrollTop=Math.max(0,hb.offsetTop-bl.offsetTop-bl.clientHeight/2);
   $('s4Ruler').innerHTML=`<span class="marker" style="left:${mpos}%">例のIP：${v}</span><div class="ruler">${segs}</div>${ticks}`;
   $('s4Range').innerHTML=`<div class="r-res"><small>ネットワークアドレス<br>（先頭・使えない）</small><b>${ipStr(I.net)}</b></div><div class="r-use"><div><small>最初の使えるIP</small><b>${ipStr(I.net+1)}</b></div><span class="r-mid">← ${comma(I.usable)}台 →</span><div style="text-align:right"><small>最後の使えるIP</small><b>${ipStr(I.bc-1)}</b></div></div><div class="r-res"><small>ブロードキャスト<br>（末尾・使えない）</small><b>${ipStr(I.bc)}</b></div>`;
   const row=(t,s,v2)=>`<div class="and-row"><div>${t}<small>${s}</small></div><div class="and-oct">${octs(v2).map((d,i)=>`<div><div class="bits small">${W.map((w,j)=>{const nn=i*8+j,bit=(v2>>>(31-nn))&1;return `<span class="bit ${nn<I.p?'net':'host'}${nn===I.p-1?' cut':''}">${bit}</span>`}).join('')}</div><div class="oct-dec">${d}</div></div>`).join('')}</div></div>`;
