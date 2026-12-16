@@ -189,6 +189,24 @@ button.bit:hover{filter:brightness(.95)}
 .r6-f .mix{background:var(--panel);border:1.5px solid var(--accent);color:var(--fg);font-weight:700}
 .r6-bits .bits{grid-template-columns:repeat(16,minmax(0,1fr))}
 .r6-sub{margin:18px 0 6px;font-size:14px;font-weight:700}
+.q4-rule{max-width:820px;margin:24px 0 8px;padding:16px 18px;border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:10px}
+.q4-rule .q4-h{margin:0 0 6px;font-size:16px}
+.q4-rule ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.q4-strip{display:flex;flex-wrap:wrap;gap:10px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.q4-f{display:flex;flex-direction:column;align-items:center;gap:3px}
+.q4-f>div{display:flex;gap:2px}
+.q4-f small{font-size:11px;color:var(--muted);font-family:var(--sans,inherit)}
+.q4-d{width:24px;height:32px;display:grid;place-items:center;border-radius:4px;font-size:16px}
+.q4-d.net{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);font-weight:700}
+.q4-d.mix{background:var(--panel);border:2px solid var(--accent);color:var(--fg);font-weight:700}
+.q4-d.host{background:var(--host);color:var(--host-fg)}
+.q4-lg-mix{display:inline-block;width:14px;height:14px;border-radius:3px;border:2px solid var(--accent);vertical-align:-2px;margin-right:6px}
+.q4-tbl td,.q4-tbl th{text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.q4-tbl td.on{background:var(--accent-soft);color:var(--accent);font-weight:700;outline:2px solid var(--accent);outline-offset:-2px}
+.q4-tbl tr.me th{color:var(--accent)}
+.q4-alt{margin-top:28px}
+.q4-alt .calc-steps{margin-top:8px}
+@media(max-width:640px){.q4-d{width:19px;height:28px;font-size:14px}}
 @media(max-width:640px){.range.r6-range{grid-template-columns:1fr}.r6-row{grid-template-columns:1fr;gap:4px}.r6-f{grid-template-columns:repeat(4,minmax(0,1fr))}.r6-bits .bits{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:860px){.special{grid-template-columns:1fr}}
 /* router symbol */
@@ -902,10 +920,27 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <label class="fig-title" for="r6In" style="display:block">IPv6アドレスと/の数字を入れる（省略した書き方でもOK）</label>
     <input id="r6In" class="ip-in v6-in" type="text" value="2001:db8:abcd:1234::1a/52" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="r6Err">
     <p class="cap v6-err" id="r6Err" aria-live="polite"></p>
-    <div class="chips" id="r6Ex"><button type="button" data-r6="2001:db8:abcd:1234::1a/52">/52（フィールドの途中）</button><button type="button" data-r6="2001:db8:abcd:1234::1a/56">/56</button><button type="button" data-r6="2001:db8:abcd:1234::1a/60">/60</button><button type="button" data-r6="2001:db8:abcd:1234::1a/64">/64（フィールドの切れ目）</button><button type="button" data-r6="2001:db8:abcd:1234::1a/50">/50（16進数1けたの途中）</button><button type="button" data-r6="fe80::1/10">fe80::1/10</button></div>
+    <div class="chips" id="r6Ex"><button type="button" data-r6="2001:db8:abcd:1234::1a/52">/52（4で割り切れる）</button><button type="button" data-r6="2001:db8:abcd:1234::1a/56">/56</button><button type="button" data-r6="2001:db8:abcd:1234::1a/60">/60</button><button type="button" data-r6="2001:db8:abcd:1234::1a/64">/64（フィールドの切れ目）</button><button type="button" data-r6="2001:db8:abcd:1234::1a/50">/50（4で割り切れない）</button><button type="button" data-r6="2001:db8:1:4::/62">2001:db8:1:4::/62</button><button type="button" data-r6="fe80::1/10">fe80::1/10</button></div>
     <div class="r6-p"><span class="r6-plab">/の数字</span><button type="button" class="r6-step" data-d="-1" aria-label="/の数字を1減らす">−</button><b class="pfx-val" id="r6PVal">/52</b><button type="button" class="r6-step" data-d="1" aria-label="/の数字を1増やす">＋</button><input type="range" id="r6P" min="1" max="128" value="52" aria-label="IPv6の/の数字"></div>
   </div>
+  <div class="q4-rule">
+    <p class="q4-h">かんたん計算：<b>/の数字を4で割るだけ</b>（16進数1けた＝4ビット）</p>
+    <ul><li><b>割り切れる</b> → 左から商のけた数はそのまま。残りを<b>全部0なら先頭、全部fなら末尾</b></li><li><b>あまりが出る</b> → 次の<b>1けただけ</b>下の早見表で範囲を出し、その右を0／fで埋める</li></ul>
+  </div>
+  <div class="fig">
+    <p class="fig-title" id="q4StripTitle"></p>
+    <div class="q4-strip" id="q4Strip"></div>
+    <div class="legend" style="margin-top:10px"><span><i class="lg-net"></i>そのまま書き写すけた</span><span><i class="q4-lg-mix"></i>早見表で決めるけた</span><span><i class="lg-host"></i>先頭は0、末尾はf</span></div>
+  </div>
+  <ol class="calc-steps v6-calc r6-steps" id="q4Steps"></ol>
+  <div class="fig">
+    <p class="fig-title">早見表：境界線が16進数1けたの途中にあるとき（そのけただけに使う）</p>
+    <div class="tbl-wrap"><table class="q4-tbl" id="q4Tbl"></table></div>
+    <p class="cap">元のけたの値が入っている組を選ぶと、その組の左端が先頭、右端が末尾です。IPv4の「256 − マスク」の区切りを、1けた（0〜f の16通り）の中でやっているのと同じです。</p>
+  </div>
+  <details class="gloss q4-alt"><summary>別の方法：16ビット（フィールド）単位で、10進数の割り算で計算する</summary>
   <ol class="calc-steps v6-calc r6-steps" id="r6Steps"></ol>
+  </details>
   <div class="fig">
     <p class="fig-title" id="r6RulerTitle"></p>
     <div class="ruler-wrap" id="r6Ruler"></div>
@@ -1282,6 +1317,7 @@ function render(){
   }
   h+=`<li>省略して書くと、区画は次のとおりです。<span class="eq"><b>${compress(netG)}/${p}</b></span><small>先頭 ${compress(netG)} 〜 末尾 ${compress(lastG)}。アドレスの数は 2<sup>${hostBits}</sup> 個です。</small></li>`;
   $('r6Steps').innerHTML=h;
+  renderQ4(g,p);
   // ruler
   $('r6RulerTitle').textContent=r?`第${df+1}フィールド（0000〜ffff）を ${hx(bs)} ずつ（10進数で ${cm(bs)} ずつ）区切った ${cm(cnt)}個の区画`:`第${df+1}フィールド（0000〜ffff）の値1つが1区画（${cm(cnt)}個の区画）`;
   const drawn=Math.min(cnt,64),per=cnt/drawn,hit=Math.floor(idx/per);
@@ -1320,6 +1356,32 @@ function render(){
   $('r6AndTitle').textContent='2進数で確かめる：ネットワーク部より右のビットを全部0にすると先頭、全部1にすると末尾';
   $('r6And').innerHTML=and;
   $('r6AndCap').innerHTML=`青＝ネットワーク部、灰色＝それより右のビット${r?'、枠付き＝境界線のあるフィールド':''}。IPv4と同じく、アドレスとマスクを重ねてマスクが1の部分だけを残す（AND演算）と先頭になります。IPv6ではマスクを書かず、/${p} のように/の数字だけで表します。`;
+}
+function renderQ4(g,p){
+  const D=g.map(hex4).join('').split(''),d=Math.floor(p/4),r=p%4;
+  const w=r?2**(4-r):0,v=r?parseInt(D[d],16):0,s0=r?Math.floor(v/w)*w:0,e0=r?s0+w-1:0;
+  const first=D.map((c,i)=>i<d?c:i===d&&r?hx(s0):'0'),last=D.map((c,i)=>i<d?c:i===d&&r?hx(e0):'f');
+  const cls=i=>i<d?'net':i===d&&r?'mix':'host';
+  const strip=arr=>Array.from({length:8},(_,f)=>`<div class="q4-f"><div>${arr.slice(f*4,f*4+4).map((c,j)=>`<span class="q4-d ${cls(f*4+j)}">${c}</span>`).join('')}</div><small>${f*4+1}〜${f*4+4}けた目</small></div>`).join('');
+  $('q4StripTitle').textContent=`32けたに展開したところ（${p} ÷ 4 = ${d}${r?` あまり ${r}`:''}）`;
+  $('q4Strip').innerHTML=strip(D);
+  const mk=arr=>{let o='';arr.forEach((c,i)=>{if(i&&i%4===0)o+=':';o+=i<d?`<i>${c}</i>`:i===d&&r?`<span class="hl">${c}</span>`:`<u>${c}</u>`});return o};
+  const toG=arr=>Array.from({length:8},(_,f)=>parseInt(arr.slice(f*4,f*4+4).join(''),16));
+  const fG=toG(first),lG=toG(last),hb=128-p;
+  let h=`<li>省略された0を戻して、<b>4けた×8＝32けた</b>に書き直します。<span class="eq">${D.join('').match(/.{4}/g).join(':')}</span></li>`;
+  if(p===128){h+=`<li>128 ÷ 4 = 32 なので<b>32けた全部が固定</b>です。区画はこのアドレス1個だけです。</li>`;}
+  else if(!r){
+    h+=`<li>${p} ÷ 4 = <b>${d}</b>　あまり0（割り切れる）→ 左から<b>${d}けた</b>をそのまま書き写します。</li>`;
+    h+=`<li>残りの${32-d}けたを、先頭は全部<b>0</b>、末尾は全部<b>f</b>にします。<span class="eq">先頭：${mk(first)}</span><span class="eq">末尾：${mk(last)}</span></li>`;
+  }else{
+    h+=`<li>${p} ÷ 4 = <b>${d} あまり ${r}</b> → 左から<b>${d}けた</b>はそのまま。<b>${d+1}けた目</b>（<b>${D[d]}</b>）だけ早見表を見ます。</li>`;
+    h+=`<li>早見表の「あまり${r}」の行は <b>${w}ずつ</b>の組です。<b>${D[d]}</b> が入る組は <b>${hx(s0)}〜${hx(e0)}</b> なので、${d+1}けた目は先頭が <b>${hx(s0)}</b>、末尾が <b>${hx(e0)}</b> です。<small>計算で出すなら：${D[d]}（10進数で${v}）÷ ${w} の商 ${Math.floor(v/w)} × ${w} = ${s0}（16進数 ${hx(s0)}）、末尾は ${s0} + ${w} − 1 = ${e0}（16進数 ${hx(e0)}）</small></li>`;
+    h+=`<li>その右の${31-d}けたは、先頭は全部<b>0</b>、末尾は全部<b>f</b>にします。<span class="eq">先頭：${mk(first)}</span><span class="eq">末尾：${mk(last)}</span></li>`;
+  }
+  h+=`<li>省略して書くと：<span class="eq">先頭 <b>${compress(fG)}</b></span><span class="eq">末尾 <b>${compress(lG)}</b></span><small>アドレスの数は 2<sup>${hb}</sup> 個${p<64?`。/64 の区画が 2<sup>${64-p}</sup>${64-p<=40?` = ${cm(2**(64-p))}`:''}個 入ります`:''}。IPv6にはブロードキャストがないので、末尾の ffff… まで範囲に入ります。</small></li>`;
+  $('q4Steps').innerHTML=h;
+  const rows=[1,2,3].map(rr=>{const ww=2**(4-rr);return `<tr class="${rr===r?'me':''}"><th>あまり${rr}</th><td>${ww}ずつ</td>${Array.from({length:16/ww},(_,k)=>`<td class="${rr===r&&k*ww===s0?'on':''}" colspan="${ww}">${hx(k*ww)}〜${hx(k*ww+ww-1)}</td>`).join('')}</tr>`}).join('');
+  $('q4Tbl').innerHTML=`<thead><tr><th>${p}÷4 の余り</th><th>1組の幅</th><th colspan="16">そのけたが取り得る範囲の組</th></tr></thead><tbody>${rows}</tbody>`;
 }
 function fromInput(){const inp=$('r6In');const res=parse(inp.value);
   if(res.err){inp.setAttribute('aria-invalid','true');$('r6Err').textContent=res.err;return}
