@@ -166,6 +166,30 @@ button.bit:hover{filter:brightness(.95)}
 .blk b{font-weight:500;font-size:14.5px;white-space:nowrap}
 .blk.hit{border:1.5px solid var(--accent);background:var(--accent-soft)}
 .blk.hit b,.blk.hit small{color:var(--accent)}
+.r6-p{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.r6-plab{font-size:13px;color:var(--muted)}
+.r6-step{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:none;font-size:20px}
+.r6-p input[type=range]{flex:1 1 200px;max-width:420px;accent-color:var(--accent)}
+.blk-list.v6b{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.blk-list.v6b .blk b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.blk em{font-style:normal;font-size:11.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;text-align:center}
+.blk.hit em{color:var(--accent)}
+.blk.gap{border-style:dashed;justify-content:center;color:var(--muted);background:none}
+.range.r6-range{grid-template-columns:repeat(3,minmax(0,1fr))}
+.range.r6-range b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:17px}
+.range.r6-range .full{display:block;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;margin-top:4px;opacity:.85}
+.r6-and{display:grid;gap:10px;max-width:900px}
+.r6-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.r6-row>div:first-child{font-size:14px;font-weight:700;line-height:1.4}
+.r6-row>div:first-child small{display:block;font-weight:400;color:var(--muted)}
+.r6-f{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.r6-f span{border-radius:4px;text-align:center;padding:6px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.r6-f .net{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.r6-f .host{background:var(--host);color:var(--host-fg)}
+.r6-f .mix{background:var(--panel);border:1.5px solid var(--accent);color:var(--fg);font-weight:700}
+.r6-bits .bits{grid-template-columns:repeat(16,minmax(0,1fr))}
+.r6-sub{margin:18px 0 6px;font-size:14px;font-weight:700}
+@media(max-width:640px){.range.r6-range{grid-template-columns:1fr}.r6-row{grid-template-columns:1fr;gap:4px}.r6-f{grid-template-columns:repeat(4,minmax(0,1fr))}.r6-bits .bits{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:860px){.special{grid-template-columns:1fr}}
 /* router symbol */
 .p2p{align-items:flex-start;padding-top:8px}
@@ -627,7 +651,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </div>
 
 <div class="layout wrap">
-<nav class="side" id="side" aria-label="ステップ一覧"><p class="side-h">ステップ</p><ol><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">3</span><span class="st">ホスト数</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">4</span><span class="st">区画の範囲</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">5</span><span class="st">サブネット数</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">6</span><span class="st">台数から逆算</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s8" data-step="s8"><span class="sn">8</span><span class="st">IPv6</span></a></li><li><a href="#s9" data-step="s9"><span class="sn">9</span><span class="st">練習問題</span></a></li></ol></nav>
+<nav class="side" id="side" aria-label="ステップ一覧"><p class="side-h">ステップ</p><ol><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">3</span><span class="st">ホスト数</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">4</span><span class="st">区画の範囲</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">5</span><span class="st">サブネット数</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">6</span><span class="st">台数から逆算</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s8" data-step="s8"><span class="sn">8</span><span class="st">IPv6</span></a></li><li><a href="#s9" data-step="s9"><span class="sn">9</span><span class="st">IPv6の範囲</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">10</span><span class="st">練習問題</span></a></li></ol></nav>
 <button type="button" class="toc-fab" id="tocFab" aria-controls="side" aria-expanded="false">ステップ一覧</button>
 <div class="side-scrim" id="sideScrim" hidden></div>
 <main>
@@ -808,11 +832,8 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   </div>
 
   <div class="fig">
-    <p class="fig-title" id="v6RangeTitle"></p>
-    <div class="range" id="v6Range"></div>
-    <p class="fig-title" style="margin-top:22px">ネットワーク範囲の求め方（入れたアドレスと/の数字で計算）</p>
-    <ol class="calc-steps v6-calc" id="v6Calc"></ol>
     <div class="note" id="v6Note"></div>
+    <div class="actions jump"><button type="button" class="btn" id="v6ToRange">↓ このアドレスと/の数字で、区画の範囲を計算する（ステップ9）</button></div>
   </div>
 
   <div class="fig" id="v6Why">
@@ -877,6 +898,33 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 
 <section class="ch" id="s9">
   <div class="ch-num">ステップ 9</div>
+  <div class="fig r6-in">
+    <label class="fig-title" for="r6In" style="display:block">IPv6アドレスと/の数字を入れる（省略した書き方でもOK）</label>
+    <input id="r6In" class="ip-in v6-in" type="text" value="2001:db8:abcd:1234::1a/52" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="r6Err">
+    <p class="cap v6-err" id="r6Err" aria-live="polite"></p>
+    <div class="chips" id="r6Ex"><button type="button" data-r6="2001:db8:abcd:1234::1a/52">/52（フィールドの途中）</button><button type="button" data-r6="2001:db8:abcd:1234::1a/56">/56</button><button type="button" data-r6="2001:db8:abcd:1234::1a/60">/60</button><button type="button" data-r6="2001:db8:abcd:1234::1a/64">/64（フィールドの切れ目）</button><button type="button" data-r6="2001:db8:abcd:1234::1a/50">/50（16進数1けたの途中）</button><button type="button" data-r6="fe80::1/10">fe80::1/10</button></div>
+    <div class="r6-p"><span class="r6-plab">/の数字</span><button type="button" class="r6-step" data-d="-1" aria-label="/の数字を1減らす">−</button><b class="pfx-val" id="r6PVal">/52</b><button type="button" class="r6-step" data-d="1" aria-label="/の数字を1増やす">＋</button><input type="range" id="r6P" min="1" max="128" value="52" aria-label="IPv6の/の数字"></div>
+  </div>
+  <ol class="calc-steps v6-calc r6-steps" id="r6Steps"></ol>
+  <div class="fig">
+    <p class="fig-title" id="r6RulerTitle"></p>
+    <div class="ruler-wrap" id="r6Ruler"></div>
+    <p class="blk-cap" id="r6BlkCap"></p>
+    <div class="blk-list v6b" id="r6Blocks"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title">結果：この区画の範囲</p>
+    <div class="range r6-range" id="r6Range"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title" id="r6AndTitle"></p>
+    <div class="r6-and" id="r6And"></div>
+    <p class="cap" id="r6AndCap"></p>
+  </div>
+</section>
+
+<section class="ch" id="s10">
+  <div class="ch-num">ステップ 10</div>
   <div class="quiz" id="quiz"></div>
   <div class="fig">
     <p class="fig-title">早見表（行を押すと、その/の数字を上のバーに入れます）</p>
@@ -1185,22 +1233,7 @@ function render(){
 <li>ルール2：<b>0だけのフィールドが2つ以上続く部分</b>を、1か所だけ「::」にまとめられる${b<0?'<br><small>このアドレスには0のフィールドが2つ以上続く部分がないので、「::」は使いません。</small>':`（第${b+1}〜第${b+l}フィールドの${l}つ）`}<span class="eq"><code class="v6">${compMark}</code></span></li>`;
   const v=toBig(g),hostMask=p===128?0n:(ALL>>BigInt(p)),net=v&(ALL^hostMask),last=net|hostMask;
   const hb=128-p;
-  $('v6RangeTitle').textContent=`この区画の範囲：${compress(fromBig(net))}/${p}`;
-  $('v6Range').innerHTML=`<div class="r-net" style="background:var(--accent-soft);color:var(--accent)"><small>区画の先頭（プレフィックス）</small><b>${compress(fromBig(net))}</b></div><div style="background:var(--panel)"><small>区画のアドレスの数</small><b>2<sup>${hb}</sup>${hb<=40?` = ${(2**hb).toLocaleString('ja-JP')}`:hb===64?' ≒ 1,800京':''}個</b></div><div style="background:var(--host);color:var(--host-fg)"><small>区画の末尾</small><b>${compress(fromBig(last))}</b></div>`;
-  {const q=Math.floor(p/16),r=p%16,netG=fromBig(net),lastG=fromBig(last);
-   const fld=arr=>arr.map((n,i)=>i<q?`<i>${hex4(n)}</i>`:(i===q&&r?`<span class="hl">${hex4(n)}</span>`:`<u>${hex4(n)}</u>`)).join(':');
-   const bin=(n,keep)=>n.toString(2).padStart(16,'0').split('').map((c,k)=>(k<keep?`<i>${c}</i>`:`<u>${c}</u>`)+(k===keep-1&&keep%4?'<b class="cut">|</b>':'')+(k%4===3&&k<15?' ':'')).join('');
-   let h='';
-   if(p===128){h=`<li>/128 は128ビットすべてがネットワーク部なので、区画には<b>このアドレス1個だけ</b>が入ります<span class="eq"><i>${g.map(hex4).join(':')}</i></span></li>`}
-   else{
-   h+=`<li>/の数字を<b>16（1フィールドのビット数）</b>で割る<span class="eq">${p} ÷ 16 = ${q} あまり ${r}</span><small>${r===0?`前から<b>${q}つのフィールドがまるごとネットワーク部</b>。境界がフィールドの切れ目にあるので、2進数にしなくても求められます。`:`前から${q}つのフィールドはまるごとネットワーク部、<b>第${q+1}フィールドの上位${r}ビット</b>もネットワーク部。境界がフィールドの途中にあるので、第${q+1}フィールドだけ計算します。`}</small></li>`;
-   h+=`<li>ネットワーク部（青）はそのまま書き写す${q?'':'（このプレフィックスでは、まるごとのフィールドはありません）'}<span class="eq">${fld(g)}</span><small>青＝そのまま、${r?'色付き＝これから計算するフィールド、':''}灰色＝インターフェースID</small></li>`;
-   if(r){const n=g[q],blk=1<<(16-r),m=(0xffff<<(16-r))&0xffff,a=n&m,z=n|(~m&0xffff);
-     const nib=r%4===0;
-     h+=`<li>第${q+1}フィールド <b>${hex4(n)}</b> を2進数にして、上位${r}ビットを残す<span class="eq">${hex4(n)} = ${bin(n,r)}</span><span class="eq">先頭：${bin(a,r)} = <b>${hex4(a)}</b>（残りを0）</span><span class="eq">末尾：${bin(z,r)} = <b>${hex4(z)}</b>（残りを1）</span><small>IPv4のステップ4と同じ考え方です。このフィールドでのブロックサイズは 2<sup>${16-r}</sup> = ${blk.toLocaleString('ja-JP')}（16進で ${blk.toString(16)}）なので、${parseInt(hex4(n),16).toLocaleString('ja-JP')} 以下で ${blk.toLocaleString('ja-JP')} の倍数 → ${a.toLocaleString('ja-JP')}（${hex4(a)}）が先頭、そこから ${blk.toLocaleString('ja-JP')} − 1 進んだ ${z.toLocaleString('ja-JP')}（${hex4(z)}）が末尾です。${nib?`<br>${r}ビットは4の倍数なので、<b>16進数の上位${r/4}けたはそのまま、残り${4-r/4}けたを0（先頭）／f（末尾）</b>にするだけでもOKです。`:''}</small></li>`}
-   h+=`<li>残りのフィールド（インターフェースID）を、<b>先頭は全部0</b>、<b>末尾は全部f</b>にする<span class="eq">先頭：${fld(netG)}</span><span class="eq">末尾：${fld(lastG)}</span></li>`;
-   h+=`<li>省略して書くと、区画は<span class="eq"><b>${compress(netG)}/${p}</b></span><small>先頭 ${compress(netG)} 〜 末尾 ${compress(lastG)}、アドレスは 2<sup>${128-p}</sup> 個</small></li>`;}
-   $('v6Calc').innerHTML=h;}
+
   const pNote=p<64?`この /${p} の中に、/64 の区画が 2<sup>${64-p}</sup>${64-p<=20?` = ${(2**(64-p)).toLocaleString('ja-JP')}`:''}個 入ります。`:p===64?'/64 の区画1つに、IPv4インターネット全体（2<sup>32</sup>）の約43億倍のアドレスがあります。':p<127?`<b>/${p} は /64 より小さい</b>ので、パソコンやスマホは SLAAC で自分のアドレスを作れません（<a href="#v6Why">理由</a>）。`:p===127?'/127 はルーター同士を1対1でつなぐリンク用で、アドレスは2個だけです。':'';
   $('v6Note').innerHTML=`<b class="lbl">このアドレスは</b>${kind(g)}。IPv6には<b>ブロードキャストがない</b>ので、IPv4のように「− 2」はしません（先頭はルーター用に予約されることがある程度）。${pNote}`;
 }
@@ -1209,10 +1242,98 @@ function setFromInput(){const r=parse($('v6In').value);const inp=$('v6In');
   inp.removeAttribute('aria-invalid');$('v6Err').textContent='';st.g=r.g;if(r.p!==null)st.p=r.p;render()}
 $('v6In').addEventListener('input',setFromInput);
 $('v6Ex').addEventListener('click',e=>{const b=e.target.closest('[data-v6]');if(!b)return;$('v6In').value=b.dataset.v6;setFromInput()});
+$('v6ToRange').addEventListener('click',()=>{const inp=$('r6In');if(!inp)return;inp.value=compress(st.g)+'/'+st.p;inp.dispatchEvent(new Event('input'));const t=$('s9');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+window.V6={parse,compress,hex4,toBig,fromBig};
 $('v6Pfx').addEventListener('click',e=>{const b=e.target.closest('[data-v6p]');if(!b)return;st.p=+b.dataset.v6p;const raw=$('v6In').value.replace(/\s*[\/／]\s*\d*\s*$/,'');$('v6In').value=raw;render()});
 render();
 })();
 </script>
+<script>
+'use strict';
+/* step9 IPv6 range */
+(()=>{
+const $=id=>document.getElementById(id);
+const {parse,compress,hex4}=window.V6;
+const st={g:[0x2001,0xdb8,0xabcd,0x1234,0,0,0,0x1a],p:52};
+const cm=n=>n.toLocaleString('ja-JP');
+const hx=n=>n.toString(16);
+const fullForm=g=>g.map(hex4).join(':');
+function render(){
+  const g=st.g,p=st.p,q=Math.floor(p/16),r=p%16;
+  $('r6PVal').textContent='/'+p;$('r6P').value=p;
+  // division field
+  const df=r?q:q-1,bs=r?2**(16-r):1,cnt=r?2**r:65536;
+  const n=g[df],idx=Math.floor(n/bs),a=idx*bs,z=a+bs-1;
+  const netG=g.map((v,i)=>i<df?v:i===df?a:0),lastG=g.map((v,i)=>i<df?v:i===df?z:0xffff);
+  const hostBits=128-p;
+  const fldMark=(arr,hi)=>arr.map((v,i)=>i<df||(i===df&&!r)?`<i>${hex4(v)}</i>`:i===df?`<span class="hl">${hex4(v)}</span>`:`<u>${hex4(v)}</u>`).join(':');
+  let h='';
+  if(r){
+    const m=(0xffff<<(16-r))&0xffff;
+    h+=`<li>${p} ÷ 16 = ${q} あまり ${r} なので、境界線は<b>第${q+1}フィールドの上位${r}ビット目のあと</b>にあります。このフィールドのマスクは <b>${hex4(m)}</b>（10進数で ${cm(m)}）なので、区画は<b>${cm(bs)}ずつ</b>（16進数で ${hx(bs)} ずつ）区切られています。<span class="eq">65,536 − ${cm(m)} = ${cm(bs)}</span><small>IPv4のステップ4の「256 − マスク」と同じ考え方です。1フィールドは16ビットなので 256 ではなく 2<sup>16</sup> = 65,536（16進数で 10000）から引きます。16進数のまま書くと 10000 − ${hx(m)} = ${hx(bs)} です。</small></li>`;
+    h+=`<li>例のアドレスの第${q+1}フィールド <b>${hex4(n)}</b>（10進数で ${cm(n)}）を ${cm(bs)} で割り、あまりを捨てて ${cm(bs)} を掛け直します。これが区画の先頭です。<span class="eq">${cm(n)} ÷ ${cm(bs)} = ${cm(idx)} あまり ${cm(n%bs)} → ${cm(idx)} × ${cm(bs)} = <b>${cm(a)}</b>（16進数で <b>${hex4(a)}</b>）</span>${r%4===0?`<small>${r}ビットは4の倍数なので、16進数の<b>上位${r/4}けたをそのまま残し、残り${4-r/4}けたを0</b>にしても同じ結果になります（${hex4(n)} → ${hex4(a)}）。</small>`:`<small>${r}ビットは4の倍数ではないので、16進数の1けたの途中に境界線があります。このときは10進数に直して割り算するか、下の2進数で確かめます。</small>`}</li>`;
+    h+=`<li>このフィールドの末尾は「次の区画の先頭 − 1」です。それより右のフィールドは、先頭は<b>0000</b>、末尾は<b>ffff</b>にします。<span class="eq">${cm(a)} + ${cm(bs)} − 1 = ${cm(z)}（16進数で <b>${hex4(z)}</b>）</span><span class="eq">先頭：${fldMark(netG)}</span><span class="eq">末尾：${fldMark(lastG)}</span></li>`;
+  }else if(p<128){
+    h+=`<li>${p} ÷ 16 = ${q} あまり 0 なので、境界線は<b>第${q}フィールドと第${q+1}フィールドの切れ目</b>にあります。割り算はいりません。<span class="eq">${q}フィールド × 16ビット = ${p}ビット</span></li>`;
+    h+=`<li>第${q}フィールドまでをそのまま書き写します。第${q}フィールドの値が1つ違えば別の区画です（1増やすと次の区画）。<span class="eq">${g.slice(0,q).map(v=>`<i>${hex4(v)}</i>`).join(':')}</span></li>`;
+    h+=`<li>残りのフィールドを、先頭は全部<b>0000</b>、末尾は全部<b>ffff</b>にします。<span class="eq">先頭：${fldMark(netG)}</span><span class="eq">末尾：${fldMark(lastG)}</span></li>`;
+  }else{
+    h+=`<li>/128 は128ビットすべてがネットワーク部です。区画には<b>このアドレス1個だけ</b>が入るので、先頭と末尾は同じです。<span class="eq"><i>${fullForm(g)}</i></span></li>`;
+  }
+  h+=`<li>省略して書くと、区画は次のとおりです。<span class="eq"><b>${compress(netG)}/${p}</b></span><small>先頭 ${compress(netG)} 〜 末尾 ${compress(lastG)}。アドレスの数は 2<sup>${hostBits}</sup> 個です。</small></li>`;
+  $('r6Steps').innerHTML=h;
+  // ruler
+  $('r6RulerTitle').textContent=r?`第${df+1}フィールド（0000〜ffff）を ${hx(bs)} ずつ（10進数で ${cm(bs)} ずつ）区切った ${cm(cnt)}個の区画`:`第${df+1}フィールド（0000〜ffff）の値1つが1区画（${cm(cnt)}個の区画）`;
+  const drawn=Math.min(cnt,64),per=cnt/drawn,hit=Math.floor(idx/per);
+  const segs=Array.from({length:drawn},(_,i)=>`<div class="seg${i===hit?' hit':''}"></div>`).join('');
+  const pct=x=>(x/65536*100)+'%';let ticks='';
+  if(cnt<=8){for(let i=0;i<=cnt;i++){const x=i*bs;const strong=i===idx||i===idx+1;const al=i===0?';transform:none':i===cnt?';transform:translateX(-100%)':'';ticks+=`<span class="tick${strong?' strong':''}" style="left:${pct(x)}${al}">${i===cnt?'10000':hex4(x)}</span>`}}
+  else{const lp=a/65536*100;const al=lp<12?';transform:none':lp>80?';transform:translateX(-100%)':'';ticks=`<span class="tick strong" style="left:${pct(a)}${al}">${bs===1?hex4(a):`${hex4(a)}〜${hex4(z)}`}</span>`+(lp>=20?`<span class="tick" style="left:0;transform:none">0000</span>`:'')+(lp<=70?`<span class="tick" style="left:100%;transform:translateX(-100%)">ffff</span>`:'')}
+  const mpos=Math.min(94,Math.max(6,(n+.5)/65536*100));
+  const mal=mpos<16?';transform:none':mpos>84?';transform:translateX(-100%)':'';
+  $('r6Ruler').innerHTML=`<span class="marker" style="left:${mpos}%${mal}">例のアドレス：${hex4(n)}</span><div class="ruler">${segs}</div>${ticks}`;
+  // block list
+  let ids;
+  if(cnt<=64)ids=Array.from({length:cnt},(_,i)=>i);
+  else ids=[...new Set([0,1,idx-2,idx-1,idx,idx+1,idx+2,cnt-2,cnt-1].filter(x=>x>=0&&x<cnt))].sort((x,y)=>x-y);
+  let bh='',prev=-1;
+  for(const i of ids){
+    if(i>prev+1)bh+=`<div class="blk gap" aria-hidden="true">⋮<small>${cm(i-prev-1)}個 省略</small></div>`;
+    const s0=i*bs,e0=s0+bs-1,pg=g.map((v,k)=>k<df?v:k===df?s0:0);
+    bh+=`<div class="blk${i===idx?' hit':''}"${i===idx?' id="r6BlkHit"':''}><small>${cm(i+1)}番目${i===idx?'・例のアドレス':''}</small><b>${bs===1?hex4(s0):`${hex4(s0)}〜${hex4(e0)}`}</b><em>${compress(pg)}/${p}</em></div>`;
+    prev=i;
+  }
+  const bl=$('r6Blocks');bl.innerHTML=bh;
+  $('r6BlkCap').textContent=`区切りごとの範囲（第${df+1}フィールドの値と、その区画のプレフィックス）${cnt>64?`。全${cm(cnt)}個のうち、先頭・例のアドレスの前後・末尾を表示`:''}。青い枠が例のアドレスの入る区画です。`;
+  const hb=$('r6BlkHit');if(hb)bl.scrollTop=Math.max(0,hb.offsetTop-bl.offsetTop-bl.clientHeight/2);
+  // result
+  $('r6Range').innerHTML=`<div class="r-net" style="background:var(--accent-soft);color:var(--accent)"><small>区画の先頭（プレフィックス）</small><b>${compress(netG)}</b><span class="full">${fullForm(netG)}</span></div><div style="background:var(--panel)"><small>区画のアドレスの数</small><b>2<sup>${hostBits}</sup>${hostBits<=40?` = ${cm(2**hostBits)}`:hostBits===64?' ≒ 1,800京':''}個</b><span class="full">ブロードキャストはないので「− 2」はしません</span></div><div style="background:var(--host);color:var(--host-fg)"><small>区画の末尾</small><b>${compress(lastG)}</b><span class="full">${fullForm(lastG)}</span></div>`;
+  // binary check
+  const maskG=Array.from({length:8},(_,i)=>{const b=Math.max(0,Math.min(16,p-i*16));return b?(0xffff<<(16-b))&0xffff:0});
+  const cls=i=>(i+1)*16<=p?'net':i*16>=p?'host':'mix';
+  const row=(t,sub,arr)=>`<div class="r6-row"><div>${t}<small>${sub}</small></div><div class="r6-f">${arr.map((v,i)=>`<span class="${cls(i)}">${hex4(v)}</span>`).join('')}</div></div>`;
+  let and=row('IPv6アドレス',compress(g),g)+row('マスクにすると',`/${p}（1が${p}個）`,maskG)+row('先頭','ネットワーク部より右を全部0',netG)+row('末尾','ネットワーク部より右を全部1',lastG);
+  if(r){
+    const bitRow=(t,v)=>`<div class="r6-row r6-bits"><div>${t}<small>${hex4(v)}</small></div><div class="bits small">${Array.from({length:16},(_,j)=>{const bit=(v>>(15-j))&1;return `<span class="bit ${j<r?'net':'host'}${j===r-1?' cut':''}">${bit}</span>`}).join('')}</div></div>`;
+    and+=`<p class="r6-sub">境界線のある第${q+1}フィールドを2進数で見る（上位${r}ビットがネットワーク部）</p>`+bitRow('アドレス',n)+bitRow('マスク',maskG[q])+bitRow('先頭（残りを0）',a)+bitRow('末尾（残りを1）',z);
+  }
+  $('r6AndTitle').textContent='2進数で確かめる：ネットワーク部より右のビットを全部0にすると先頭、全部1にすると末尾';
+  $('r6And').innerHTML=and;
+  $('r6AndCap').innerHTML=`青＝ネットワーク部、灰色＝それより右のビット${r?'、枠付き＝境界線のあるフィールド':''}。IPv4と同じく、アドレスとマスクを重ねてマスクが1の部分だけを残す（AND演算）と先頭になります。IPv6ではマスクを書かず、/${p} のように/の数字だけで表します。`;
+}
+function fromInput(){const inp=$('r6In');const res=parse(inp.value);
+  if(res.err){inp.setAttribute('aria-invalid','true');$('r6Err').textContent=res.err;return}
+  if(res.p===0){inp.setAttribute('aria-invalid','true');$('r6Err').textContent='/の数字は1〜128にしてください';return}
+  inp.removeAttribute('aria-invalid');$('r6Err').textContent='';st.g=res.g;if(res.p!==null)st.p=res.p;render()}
+function setP(v){st.p=Math.max(1,Math.min(128,v));const inp=$('r6In');inp.value=inp.value.replace(/\s*[\/／]\s*\d*\s*$/,'')+'/'+st.p;inp.removeAttribute('aria-invalid');$('r6Err').textContent='';render()}
+$('r6In').addEventListener('input',fromInput);
+$('r6Ex').addEventListener('click',e=>{const b=e.target.closest('[data-r6]');if(!b)return;$('r6In').value=b.dataset.r6;fromInput()});
+$('r6P').addEventListener('input',e=>setP(+e.target.value));
+document.querySelectorAll('.r6-step').forEach(b=>b.addEventListener('click',()=>setP(st.p+ +b.dataset.d)));
+fromInput();
+})();
+</script>
+
 
 <script>
 'use strict';
