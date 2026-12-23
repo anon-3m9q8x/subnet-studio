@@ -493,16 +493,7 @@ code.v6 .dc{color:var(--accent);font-weight:700}
 .use-what{margin:0;font-size:15px;line-height:1.6}
 .cmd{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--panel);border-radius:6px;padding:8px 12px;margin-top:4px;overflow-wrap:anywhere;line-height:1.6}
 .cmd b.w{color:var(--accent)}.cmd b.m{color:var(--fg)}
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:920px;margin-top:16px}
-.vs>div{border-radius:8px;padding:16px 18px;min-width:0}
-.vs-w{background:var(--accent-soft);border:1px solid var(--accent-line)}
-.vs-w .vs-h{color:var(--accent)}
-.vs-m{border:1px solid var(--line)}
-.vs-h{margin:0;font-family:var(--serif);font-weight:600;font-size:20px}
-.vs-s{margin:2px 0 8px;font-size:14px;color:var(--muted)}
-.vs ul{margin:0;padding-left:20px;font-size:15px;display:grid;gap:8px}
-.vs-w .cmd{background:var(--bg)}
-@media(max-width:860px){.use-grid,.vs{grid-template-columns:1fr}}
+@media(max-width:860px){.use-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.wc-mean{grid-template-columns:1fr}.toc-fab{padding:10px 16px;font-size:13px}}
 
 /* 255 vs 256 */
@@ -752,7 +743,6 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <ol class="calc-steps" id="s4Steps"></ol>
   <div class="fig">
     <p class="fig-title" id="s4RulerTitle"></p>
-    <div class="ruler-wrap" id="s4Ruler"></div>
     <p class="blk-cap" id="s4BlkCap"></p>
     <div class="blk-list" id="s4Blocks"></div>
   </div>
@@ -799,7 +789,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 <section class="ch" id="s7">
   <div class="ch-num">ステップ 7</div>
   <div class="fig">
-    <p class="fig-title">ワイルドカードマスク：サブネットマスクの0と1を、すべて反対にしたもの</p>
+    <p class="fig-title">ワイルドカードマスク：サブネットマスクの0と1を、すべて反対にしたもの（マスを押すと、0と1が切り替わります）</p>
     <div class="and" id="s7Bits"></div>
   </div>
   <div class="fig">
@@ -1092,18 +1082,11 @@ function r4(I){
   <li>${right?'それより右のオクテットを、先頭は0、末尾は255にします。':''}末尾は「次の区画の先頭 − 1」です。<span class="eq">${I.p>30?`先頭 ${ipStr(I.net)} ／ 末尾 ${ipStr(I.bc)}`:`ネットワーク ${ipStr(I.net)} ／ ブロードキャスト ${ipStr(I.bc)}`}</span></li>`;
   const n=256/I.inc;
   $('s4RulerTitle').textContent=`第${k+1}オクテット（0〜255）を ${I.inc} ずつ区切った ${comma(n)}個の区画`;
-  const segs=Array.from({length:n},(_,i)=>`<div class="seg${i===q?' hit':''}${i===sq&&sq!==q?' sel':''}"></div>`).join('');
-  const pct=x=>(x/256*100)+'%';
-  let ticks='';
-  if(n<=8){for(let i=0;i<=n;i++){const x=i*I.inc;const strong=i===q||i===q+1;const al=i===0?';transform:none':i===n?';transform:translateX(-100%)':'';ticks+=`<span class="tick${strong?' strong':''}" style="left:${pct(x)}${al}">${x}</span>`}}
-  else{const lp=nv/256*100;const al=lp<12?';transform:none':lp>80?';transform:translateX(-100%)':'';ticks=`<span class="tick strong" style="left:${pct(nv)}${al}">${I.inc===1?nv:`${nv}〜${nv+I.inc-1}`}</span>`+(lp>=20?`<span class="tick" style="left:0;transform:none">0</span>`:'')+(lp<=70?`<span class="tick" style="left:100%;transform:translateX(-100%)">255</span>`:'');}
-  const mpos=Math.min(94,Math.max(6,(v+.5)/256*100));
   $('s4BlkCap').textContent=`区切りごとの範囲（第${k+1}オクテットの値）。青い枠が例のIP ${v} の入る区画です。区画を押すと、その範囲を下の結果に表示します。`;
   const bl=$('s4Blocks');bl.classList.toggle('w',I.inc<4);
   bl.innerHTML=Array.from({length:n},(_,i)=>{const a=i*I.inc,b=a+I.inc-1;return `<button type="button" class="blk${i===q?' hit':''}${i===sq?' sel':''}" data-blk="${i}" aria-pressed="${i===sq}"${i===q?' id="s4BlkHit"':''}><small>${i+1}番目${i===q?'・例のIP':''}</small><b>${I.inc===1?a:`${a}〜${b}`}</b></button>`}).join('');
   const hb=$('s4BlkHit');if(hb&&blkSel===null)bl.scrollTop=Math.max(0,hb.offsetTop-bl.offsetTop-bl.clientHeight/2);
   $('s4RangeTitle').innerHTML=`結果：${comma(sq+1)}番目の区画の範囲${sq===q?'（例のIPが入る区画）':` <button type="button" class="zero-btn" data-blk="${q}">例のIPの区画に戻す</button>`}`;
-  $('s4Ruler').innerHTML=`<span class="marker" style="left:${mpos}%">例のIP：${v}</span><div class="ruler">${segs}</div>${ticks}`;
   $('s4Range').classList.toggle('one',I.p>30);
   $('s4Range').innerHTML=I.p===32?`<div class="r-use"><div><small>使えるIP（この1台だけ）</small><b>${ipStr(sNet)}</b></div></div>`:I.p===31?`<div class="r-use"><div><small>使えるIP（1台目）</small><b>${ipStr(sNet)}</b></div><span class="r-mid">2個とも機器に使える</span><div style="text-align:right"><small>使えるIP（2台目）</small><b>${ipStr(sBc)}</b></div></div>`:`<div class="r-res"><small>ネットワークアドレス<br>（先頭・使えない）</small><b>${ipStr(sNet)}</b></div><div class="r-use"><div><small>最初の使えるIP</small><b>${ipStr(sNet+1)}</b></div><span class="r-mid">← ${comma(I.usable)}台 →</span><div style="text-align:right"><small>最後の使えるIP</small><b>${ipStr(sBc-1)}</b></div></div><div class="r-res"><small>ブロードキャスト<br>（末尾・使えない）</small><b>${ipStr(sBc)}</b></div>`;
 }
@@ -1133,7 +1116,7 @@ function r5(I){
 
 function r7(I){
   const wc=(~I.m)>>>0,wo=octs(wc);
-  const row=(t,s,v2)=>`<div class="and-row"><div>${t}<small>${s}</small></div><div class="and-oct">${octs(v2).map((d,i)=>`<div><div class="bits small">${W.map((w,j)=>{const nn=i*8+j,bit=(v2>>>(31-nn))&1;return `<span class="bit ${nn<I.p?'net':'host'}${nn===I.p-1?' cut':''}">${bit}</span>`}).join('')}</div><div class="oct-dec">${d}</div></div>`).join('')}</div></div>`;
+  const row=(t,s,v2)=>`<div class="and-row"><div>${t}<small>${s}</small></div><div class="and-oct">${octs(v2).map((d,i)=>`<div><div class="bits small">${W.map((w,j)=>{const nn=i*8+j,bit=(v2>>>(31-nn))&1;const c=`bit ${nn<I.p?'net':'host'}${nn===I.p-1?' cut':''}`;return nn<MINP?`<span class="${c}">${bit}</span>`:`<button type="button" class="${c}" data-flipbit="${nn}" aria-label="${t}の第${nn+1}ビット：${bit}">${bit}</button>`}).join('')}</div><div class="oct-dec">${d}</div></div>`).join('')}</div></div>`;
   $('s7Bits').innerHTML=row('サブネットマスク',I.mo.join('.'),I.m)+`<div class="flip-row" aria-hidden="true">↓ 0と1を反対にする</div>`+row('ワイルドカードマスク',wo.join('.'),wc);
   $('s7Calc').innerHTML=I.mo.map((m,i)=>`<div class="wc-col"><small>第${i+1}オクテット</small><span>255 − ${m}</span><b>${wo[i]}</b></div>`).join('')+`<div class="wc-ans"><small>ワイルドカードマスク</small><b>${wo.join('.')}</b></div>`;
   $('s7RangeTitle').innerHTML=`「${ipStr(I.net)} ${wo.join('.')}」が一致するアドレスの範囲（区画全体）`;
@@ -1141,7 +1124,8 @@ function r7(I){
   const N=ipStr(I.net),WC=`<b class="w">${wo.join('.')}</b>`,MK=`<b class="m">${I.mo.join('.')}</b>`;
   const card=(tag,what,cmd)=>`<div class="use-card"><span class="cli-tag">${tag}</span><p class="use-what">${what}</p><code class="cmd">${cmd}</code></div>`;
   $('s7Cli').innerHTML=`<div class="use-grid">${card('ACL（標準アクセスリスト）','通信を許可・拒否する<b>送信元</b>の範囲を指定する',`access-list 10 permit ${N} ${WC}`)}${card('ACL（拡張アクセスリスト）','<b>送信元と宛先</b>の範囲を指定する',`access-list 110 permit ip ${N} ${WC} any`)}${card('OSPF','OSPFを動かす<b>インターフェースの範囲</b>を指定する',`router ospf 1<br>&nbsp;network ${N} ${WC} area 0`)}${card('EIGRP','EIGRPを動かす<b>インターフェースの範囲</b>を指定する',`router eigrp 100<br>&nbsp;network ${N} ${WC}`)}</div>
-  <div class="vs"><div class="vs-w"><p class="vs-h">ワイルドカードマスクを使う</p><p class="vs-s">「どのアドレスに<b>当てはまるか</b>」を選ぶとき</p><ul><li>アクセスリスト（ACL）</li><li>OSPF・EIGRP の network コマンド</li></ul></div><div class="vs-m"><p class="vs-h">サブネットマスクを使う</p><p class="vs-s">「区画の<b>大きさ</b>」を設定するとき</p><ul><li>インターフェースのIP設定<code class="cmd">ip address ${ipStr(I.p>30?I.net:I.net+1)} ${MK}</code></li><li>スタティックルート<code class="cmd">ip route ${N} ${MK} 次のルーターのIP</code></li>${I.p>30?'':`<li>DHCPのアドレスプール<code class="cmd">network ${N} ${MK}</code></li>`}</ul></div></div>
+  <p class="fig-title" style="margin-top:32px">サブネットマスクを使う場面（例のIPの区画で表示）</p>
+  <div class="use-grid">${card('インターフェース','機器の<b>IPアドレスと区画の大きさ</b>を設定する',`ip address ${ipStr(I.p>30?I.net:I.net+1)} ${MK}`)}${card('スタティックルート','<b>宛先の区画</b>への経路を設定する',`ip route ${N} ${MK} 次のルーターのIP`)}${I.p>30?'':card('DHCP','配るアドレスの<b>区画</b>を設定する',`network ${N} ${MK}`)}</div>
   <p class="cap">同じ区画でも、コマンドによって ${wo.join('.')}（ワイルドカード）と ${I.mo.join('.')}（サブネットマスク）を使い分けます。</p>`;
 }
 const okGrow=g=>Number.isFinite(g)&&g>=0&&g<=1000;
@@ -1205,6 +1189,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.ip){st.ip=ipToInt(t.dataset.ip);$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value=t.dataset.ip;render();return;}
   if(t.dataset.go){const el=$(t.dataset.go)||$(t.dataset.fb||'s5');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return;}
   if(t.dataset.flip!==undefined){st.ip=(st.ip^(2**(31-(+t.dataset.flip))))>>>0;render();const b=document.querySelector(`[data-flip="${t.dataset.flip}"]`);if(b)b.focus();return;}
+  // 押したビットの0と1が入れ替わる位置へ境界線を動かす（マスクは1が左に連続するため、間のビットも一緒に変わる）
+  if(t.dataset.flipbit!==undefined){const n=+t.dataset.flipbit,i=[...document.querySelectorAll('#s7Bits [data-flipbit]')].indexOf(t);setP(n<st.p?n:n+1);const b=document.querySelectorAll('#s7Bits [data-flipbit]')[i];if(b)b.focus();return;}
   if(t.dataset.cut!==undefined){const box=t.closest('.octets').id;setP(+t.dataset.cut+1);const b=document.querySelector(`#${box} [data-cut="${t.dataset.cut}"]`);if(b)b.focus();return;}
   if(t.dataset.hb){setP(32-(+t.dataset.hb));return;}
   if(t.dataset.blk!==undefined){const i=+t.dataset.blk,inBl=!!t.closest('#s4Blocks');blkSel=i;r4(info(st.ip,st.p));if(inBl){const b=document.querySelector(`#s4Blocks [data-blk="${i}"]`);if(b)b.focus();}return;}
