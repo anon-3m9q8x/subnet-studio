@@ -300,6 +300,11 @@ button.blk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* jumps */
 .jump{margin-top:-8px}
+.b6-in{width:18em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px}
+#b6Val{min-width:2.8em}
+.ctl.v6 .pfx #b6Range{width:120px}
+@media(max-width:640px){.ctl.v6 .pfx #b6Range{display:none}}
+@media(max-width:640px){.b6-addr{width:100%}.ip-row .b6-in{flex:1;width:auto;min-width:0;font-size:16px}.b6-ex{display:none}}
 .jump .btn{font-size:14px}
 @keyframes flash{0%,30%{background:var(--accent-soft);box-shadow:0 0 0 10px var(--accent-soft)}100%{background:transparent;box-shadow:0 0 0 10px transparent}}
 .flash{animation:flash 1.8s ease-out;border-radius:6px}
@@ -317,8 +322,6 @@ body[data-ver="4"] .v6,body[data-ver="6"] .v4{display:none!important}
 /* 切り替え後に先頭へ来る IPv6 ステップ1は、上の区切り線と余白を付けない */
 .ch+#v6s1{border-top:0;margin-top:0}
 #s1.ch,#v6s1.ch{padding-top:24px}
-.v6-now{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0;font-size:14px;color:var(--muted)}
-.v6-now code{color:var(--fg)}
 
 /* layout + sidebar */
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:1360px}
@@ -694,6 +697,17 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   </div>
 </div>
 
+<div class="ctl v6" role="region" aria-label="例のIPv6アドレスと/の数字">
+  <div class="wrap ctl-in">
+    <div class="b6-addr"><label for="b6In">例のIPv6アドレス</label><div class="ip-row"><input id="b6In" class="ip-in b6-in" value="2001:db8:abcd:12::1a" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="例のIPv6アドレス"><button type="button" class="zero-btn" data-b6="::" aria-label="例のIPv6アドレスを::（全部0）にする">::<em class="lg-x"> にする</em></button><button type="button" class="zero-btn b6-ex" data-b6="2001:db8::" aria-label="例のIPv6アドレスを2001:db8::にする">2001:db8::<em class="lg-x"> にする</em></button></div></div>
+    <div><label for="b6Range">/の数字（プレフィックス長）</label>
+      <div class="pfx"><button type="button" class="step-btn" id="b6Minus" aria-label="/の数字を1減らす">−</button><span class="pfx-val" id="b6Val">/64</span><button type="button" class="step-btn" id="b6Plus" aria-label="/の数字を1増やす">＋</button><input type="range" id="b6Range" min="1" max="128" value="64" aria-label="IPv6の/の数字"></div></div>
+    <div class="ctl-sum" id="b6Sum" aria-live="polite"></div>
+    <p class="ctl-err" id="b6Err" role="alert"></p>
+    <div class="legend"><span class="t-net"><i class="lg-net"></i>ネットワーク部<em class="lg-x">（区画の番号）</em></span><span class="t-host"><i class="lg-host"></i>インターフェースID<em class="lg-x">（区画の中の番号）</em></span></div>
+  </div>
+</div>
+
 <div class="layout wrap">
 <nav class="side" id="side" aria-label="ステップ一覧"><div class="ver ver-side" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div><ol class="v4"><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">3</span><span class="st">区画の範囲</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">4</span><span class="st">サブネットマスクからホスト台数を算出</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">5</span><span class="st">台数から逆算</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">6</span><span class="st">サブネット数（分割）</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">8</span><span class="st">練習問題</span></a></li></ol><ol class="v6"><li><a href="#v6s1" data-step="v6s1"><span class="sn">1</span><span class="st">IPv4との違い</span></a></li><li><a href="#v6s2" data-step="v6s2"><span class="sn">2</span><span class="st">アドレスを8つに区切る</span></a></li><li><a href="#v6s3" data-step="v6s3"><span class="sn">3</span><span class="st">省略のルール</span></a></li><li><a href="#v6s4" data-step="v6s4"><span class="sn">4</span><span class="st">なぜ /64 なのか</span></a></li><li><a href="#v6s5" data-step="v6s5"><span class="sn">5</span><span class="st">/48 から /64 を作る</span></a></li><li><a href="#v6s6" data-step="v6s6"><span class="sn">6</span><span class="st">/の数字の使い分け</span></a></li><li><a href="#v6s7" data-step="v6s7"><span class="sn">7</span><span class="st">EUI-64</span></a></li><li><a href="#v6s8" data-step="v6s8"><span class="sn">8</span><span class="st">アドレスの種類</span></a></li><li><a href="#v6s9" data-step="v6s9"><span class="sn">9</span><span class="st">範囲の計算（4で割る）</span></a></li><li><a href="#v6s10" data-step="v6s10"><span class="sn">10</span><span class="st">区画の範囲の結果</span></a></li><li><a href="#v6s11" data-step="v6s11"><span class="sn">11</span><span class="st">2進数で確かめる</span></a></li></ol></nav>
 <button type="button" class="toc-fab" id="tocFab" aria-controls="side" aria-expanded="false">ステップ一覧</button>
@@ -891,7 +905,6 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </section>
 <section class="ch v6" id="v6s3">
   <div class="ch-num">IPv6　ステップ 3</div>
-  <p class="v6-now">表示中 <code class="kbd" data-now="v6"></code><button type="button" class="zero-btn" data-to="v6In">変更する</button></p>
   <div class="fig">
     <div class="v6-cmp" id="v6Cmp" aria-live="polite"></div>
   </div>
@@ -1004,7 +1017,6 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </section>
 <section class="ch v6" id="v6s10">
   <div class="ch-num">IPv6　ステップ 10</div>
-  <p class="v6-now">表示中 <code class="kbd" data-now="r6"></code><button type="button" class="zero-btn" data-to="r6In">変更する</button></p>
   <div class="fig">
     <p class="fig-title" id="r6RulerTitle"></p>
     <div class="ruler-wrap" id="r6Ruler"></div>
@@ -1018,7 +1030,6 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </section>
 <section class="ch v6" id="v6s11">
   <div class="ch-num">IPv6　ステップ 11</div>
-  <p class="v6-now">表示中 <code class="kbd" data-now="r6"></code><button type="button" class="zero-btn" data-to="r6In">変更する</button></p>
   <div class="fig">
     <p class="fig-title" id="r6AndTitle"></p>
     <div class="r6-and" id="r6And"></div>
@@ -1264,19 +1275,20 @@ $('hostIn').value=st.hosts;$('growIn').value=st.grow;
 render();newQ();
 /* sidebar */
 (function(){const links=[...document.querySelectorAll('.side a')],side=$('side'),fab=$('tocFab'),scrim=$('sideScrim');
-  const setH=()=>document.documentElement.style.setProperty('--ctl-h',document.querySelector('.ctl').offsetHeight+'px');setH();addEventListener('resize',setH);
+  const ctl=()=>document.querySelector('.ctl.v'+st.ver);
+  const setH=()=>document.documentElement.style.setProperty('--ctl-h',ctl().offsetHeight+'px');setH();addEventListener('resize',setH);
+  if(window.ResizeObserver){const ro=new ResizeObserver(setH);document.querySelectorAll('.ctl').forEach(e=>ro.observe(e))}
   const close=()=>{side.classList.remove('open');scrim.hidden=true;fab.setAttribute('aria-expanded','false')};
   fab.onclick=()=>{const o=!side.classList.contains('open');side.classList.toggle('open',o);scrim.hidden=!o;fab.setAttribute('aria-expanded',String(o))};
   scrim.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.step).scrollIntoView({behavior:'smooth',block:'start'});close();}));
-  const mark=()=>{const secs=links.filter(a=>a.closest('ol').classList.contains('v'+st.ver)).map(a=>$(a.dataset.step));const y=(document.querySelector('.ctl').offsetHeight)+innerHeight*0.25;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}links.forEach(a=>{const on=a.dataset.step===cur.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})};
+  const mark=()=>{const secs=links.filter(a=>a.closest('ol').classList.contains('v'+st.ver)).map(a=>$(a.dataset.step));const y=ctl().offsetHeight+innerHeight*0.25;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}links.forEach(a=>{const on=a.dataset.step===cur.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})};
   addEventListener('scroll',mark,{passive:true});
   const setVer=v=>{st.ver=v;document.body.dataset.ver=v;document.querySelectorAll('.ver button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ver===v)));setH();mark()};
   document.querySelectorAll('.ver button').forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.ver;if(v===st.ver)return;setVer(v);save();
     // 隠れている間は一覧のスクロール位置を計算できないので、表示した側を描き直す
     if(v===4)render();else $('r6In').dispatchEvent(new Event('input'));
     window.scrollTo({top:0,behavior:'instant'});mark();close()}));
-  document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.to);i.focus({preventScroll:true});i.scrollIntoView({behavior:'smooth',block:'center'})}));
   setVer(st.ver);
 })();
 })();
@@ -1328,7 +1340,6 @@ function render(){
     if(e<=p)c='net';else if(s>=p)c='host';else{c='mix';st2=` style="--cut:${((p-s)/16*100).toFixed(2)}%"`}
     const bin=hex4(n).split('').map((h,k)=>{const b4=parseInt(h,16).toString(2).padStart(4,'0');return b4.split('').map((b,j)=>{const bi=s+k*4+j;return bi<p?`<i>${b}</i>`:`<u>${b}</u>`}).join('')}).join(' ');
     return `<div class="v6-g ${c}"${st2}><small>第${i+1}フィールド</small><b>${hex4(n)}</b><span class="v6-bin">${bin}</span></div>`}).join('');
-  document.querySelectorAll('[data-now="v6"]').forEach(e=>{e.textContent=compress(g)+'/'+p});
   const full=g.map(hex4).join(':');
   const s1=g.map(n=>n.toString(16)).join(':');
   const [b,l]=zeroRun(g);
@@ -1348,9 +1359,11 @@ function render(){
   const hb=128-p;
 
   const pNote=p<64?`この /${p} の中に、/64 の区画が 2<sup>${64-p}</sup>${64-p<=20?` = ${(2**(64-p)).toLocaleString('ja-JP')}`:''}個 入ります。`:p===64?'/64 の区画1つに、IPv4インターネット全体（2<sup>32</sup>）の約43億倍のアドレスがあります。':p<127?`<b>/${p} は /64 より小さい</b>ので、パソコンやスマホは SLAAC で自分のアドレスを作れません（<a href="#v6Why">理由</a>）。`:p===127?'/127 はルーター同士を1対1でつなぐリンク用で、アドレスは2個だけです。':'';
+  if(window.V6changed)V6changed('v6In',g,p);
   $('v6Note').innerHTML=`<b class="lbl">このアドレスは</b>${kind(g)}。IPv6には<b>ブロードキャストがない</b>ので、IPv4のように「− 2」はしません（先頭はルーター用に予約されることがある程度）。${pNote}`;
 }
 function setFromInput(){const r=parse($('v6In').value);const inp=$('v6In');
+  if(r.p===0)r.err='/の数字は1〜128にしてください';
   if(r.err){inp.setAttribute('aria-invalid','true');$('v6Err').textContent=r.err;return}
   inp.removeAttribute('aria-invalid');$('v6Err').textContent='';st.g=r.g;if(r.p!==null)st.p=r.p;render()}
 $('v6In').addEventListener('input',setFromInput);
@@ -1373,7 +1386,8 @@ const hx=n=>n.toString(16);
 const fullForm=g=>g.map(hex4).join(':');
 function render(){
   const g=st.g,p=st.p,q=Math.floor(p/16),r=p%16;
-  $('r6PVal').textContent='/'+p;document.querySelectorAll('[data-now="r6"]').forEach(e=>{e.textContent=compress(g)+'/'+p});$('r6P').value=p;
+  $('r6PVal').textContent='/'+p;$('r6P').value=p;
+  if(window.V6changed)V6changed('r6In',g,p);
   // division field
   const df=r?q:q-1,bs=r?2**(16-r):1,cnt=r?2**r:65536;
   const n=g[df],idx=Math.floor(n/bs),a=idx*bs,z=a+bs-1;
@@ -1649,6 +1663,36 @@ function render(){
 $('ntBinPlace').addEventListener('click',e=>{const b=e.target.closest('[data-ntb]');if(!b)return;const j=+b.dataset.ntb;v^=W[j];last=j;render()});
 document.querySelector('.nt-ctl').addEventListener('click',e=>{const b=e.target.closest('[data-nt]');if(!b)return;v=+b.dataset.nt;last=null;render()});
 render();
+})();
+</script>
+<script>
+/* IPv6の上のバー。バー・ステップ2・ステップ9の入力欄は、どれを変えても同じアドレスと/の数字になる */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),{parse,compress,toBig,fromBig}=window.V6,KEY6='subnet_studio_ipv6';
+let g,p,busy=false;
+const fill=id=>{const e=$(id),a=compress(g);e.value=a+'/'+p;e.dispatchEvent(new Event('input'));if(id==='v6In')e.value=a};
+function apply(src,g2,p2){
+  if(busy)return;busy=true;g=g2.slice();p=Math.max(1,Math.min(128,p2));
+  for(const id of ['v6In','r6In'])if(id!==src)fill(id);
+  if(src!=='b6In')$('b6In').value=compress(g);
+  $('b6In').removeAttribute('aria-invalid');$('b6Err').textContent='';
+  $('b6Val').textContent='/'+p;$('b6Range').value=p;$('b6Minus').disabled=p<=1;$('b6Plus').disabled=p>=128;
+  const hb=BigInt(128-p),net=fromBig((toBig(g)>>hb)<<hb);
+  $('b6Sum').innerHTML=`区画 <b>${compress(net)}/${p}</b>（2<sup>${128-p}</sup>個）${p<64?`・ /64 が <b>2<sup>${64-p}</sup>個</b>入る`:''}`;
+  try{localStorage.setItem(KEY6,compress(g)+'/'+p)}catch(e){}
+  busy=false;
+}
+window.V6changed=apply;
+$('b6In').addEventListener('input',e=>{const r=parse(e.target.value);if(r.p===0)r.err='/の数字は1〜128にしてください';
+  if(r.err){e.target.setAttribute('aria-invalid','true');$('b6Err').textContent=r.err;return}
+  apply('b6In',r.g,r.p===null?p:r.p)});
+document.querySelectorAll('[data-b6]').forEach(b=>b.addEventListener('click',()=>apply('',parse(b.dataset.b6).g,p)));
+$('b6Minus').onclick=()=>apply('',g,p-1);$('b6Plus').onclick=()=>apply('',g,p+1);
+$('b6Range').addEventListener('input',e=>apply('',g,+e.target.value));
+let r=null;try{r=parse(localStorage.getItem(KEY6)||'')}catch(e){}
+if(!r||r.err||!r.p)r=parse('2001:db8:abcd:12::1a/64');
+apply('',r.g,r.p);
 })();
 </script>
 </body>
