@@ -595,6 +595,8 @@ button.rung:hover{border-color:var(--fg)}
   .s6-in .fig-title{align-self:end}
   .s6-in .chips{align-self:start}
 }
+.base-row{display:flex;align-items:center;gap:8px;margin:8px 0 16px;font:600 26px/1.3 var(--serif);color:var(--accent)}
+.base-row .host-in{width:5em;color:var(--fg);font-family:var(--sans)}
 .grow-row{display:flex;align-items:center;gap:10px;font-size:20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
 .chips button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:15px}
@@ -789,8 +791,8 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 
 <section class="ch" id="s5">
   <div class="ch-num">ステップ 6</div>
-  <p class="fig-title">分割前のプレフィックス長を選ぶ（分割後は上のバーの/の数字）</p>
-  <div class="chips" id="s5Base"></div>
+  <label class="fig-title" for="baseIn" style="display:block">分割前のプレフィックス長を入力（分割後は上のバーの/の数字）</label>
+  <div class="base-row"><span aria-hidden="true">/</span><input id="baseIn" class="host-in" type="number" min="1" max="31" step="1" value="24" inputmode="numeric"></div>
   <div id="s5Body"></div>
 </section>
 
@@ -1106,12 +1108,12 @@ function r4(I){
   $('s4Range').innerHTML=I.p===32?`<div class="r-use"><div><small>使えるIP（この1台だけ）</small><b>${ipStr(sNet)}</b></div></div>`:I.p===31?`<div class="r-use"><div><small>使えるIP（1台目）</small><b>${ipStr(sNet)}</b></div><span class="r-mid">2個とも機器に使える</span><div style="text-align:right"><small>使えるIP（2台目）</small><b>${ipStr(sBc)}</b></div></div>`:`<div class="r-res"><small>ネットワークアドレス<br>（先頭・使えない）</small><b>${ipStr(sNet)}</b></div><div class="r-use"><div><small>最初の使えるIP</small><b>${ipStr(sNet+1)}</b></div><span class="r-mid">← ${comma(I.usable)}台 →</span><div style="text-align:right"><small>最後の使えるIP</small><b>${ipStr(sBc-1)}</b></div></div><div class="r-res"><small>ブロードキャスト<br>（末尾・使えない）</small><b>${ipStr(sBc)}</b></div>`;
 }
 
+const okBase=(b,p)=>Number.isInteger(b)&&b>=1&&b<p;
 function r5(I){
-  const bases=[8,16,24].filter(b=>b<I.p);
-  if(!bases.length){$('s5Base').innerHTML='';$('s5Body').innerHTML='<p class="note">/8 より大きな区画からの分割は、このページでは扱いません。/の数字を9以上にしてください。</p>';return;}
-  if(!bases.includes(st.base))st.base=bases[bases.length-1];
+  // 上のバーを動かして分割前が分割後以上になったら、手前のクラス境界（/24・/16・/8）に戻す
+  if(!okBase(st.base,I.p))st.base=[24,16,8].find(b=>b<I.p)||I.p-1;
+  if(Number($('baseIn').value)!==st.base)$('baseIn').value=st.base;
   const B=st.base,bw=I.p-B,count=2**bw,baseNet=(I.ip&maskInt(B))>>>0,idx=Math.floor((I.net-baseNet)/I.size);
-  $('s5Base').innerHTML=bases.map(b=>`<button type="button" data-base="${b}" aria-pressed="${b===B}">分割前 /${b}</button>`).join('');
   const drawn=Math.min(count,64),per=count/drawn,hit=Math.floor(idx/per);
   const segs=Array.from({length:drawn},(_,i)=>`<div class="seg${i===hit?' hit':''}"></div>`).join('');
   const rows=[...new Set([0,idx-1,idx,idx+1,count-1].filter(x=>x>=0&&x<count))].sort((a,b)=>a-b);
@@ -1206,7 +1208,6 @@ document.addEventListener('click',e=>{
   if(t.dataset.cut!==undefined){const box=t.closest('.octets').id;setP(+t.dataset.cut+1);const b=document.querySelector(`#${box} [data-cut="${t.dataset.cut}"]`);if(b)b.focus();return;}
   if(t.dataset.hb){setP(32-(+t.dataset.hb));return;}
   if(t.dataset.blk!==undefined){const i=+t.dataset.blk,inBl=!!t.closest('#s4Blocks');blkSel=i;r4(info(st.ip,st.p));if(inBl){const b=document.querySelector(`#s4Blocks [data-blk="${i}"]`);if(b)b.focus();}return;}
-  if(t.dataset.base){st.base=+t.dataset.base;r5(info(st.ip,st.p));return;}
   if(t.dataset.g){st.grow=+t.dataset.g;$('growIn').value=st.grow;r6();save();return;}
   if(t.dataset.h){st.hosts=+t.dataset.h;$('hostIn').value=st.hosts;r6();save();return;}
   if(t.id==='useP'){setP(+t.dataset.p);$('s3').scrollIntoView({behavior:'smooth'});return;}
@@ -1218,6 +1219,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='qIn'){check(false);}else if(e.target.dataset&&e.target.dataset.cp){setP(+e.target.dataset.cp);}}});
 $('growIn').addEventListener('input',e=>{st.grow=e.target.value===''?NaN:Number(e.target.value);r6();if(okGrow(st.grow))save();});
+$('baseIn').addEventListener('input',e=>{const b=e.target.value===''?NaN:Number(e.target.value);
+  if(okBase(b,st.p)){st.base=b;r5(info(st.ip,st.p));}
+  else $('s5Body').innerHTML=`<p class="note">分割前は、分割後の /${st.p} より小さい <b>1〜${st.p-1}</b> の数字を入れてください。</p>`;});
 $('hostIn').addEventListener('input',e=>{st.hosts=e.target.value===''?NaN:Number(e.target.value);r6();if(Number.isInteger(st.hosts))save();});
 $('themeBtn').onclick=()=>{const cur=st.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');st.theme=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=st.theme;save();};
 
