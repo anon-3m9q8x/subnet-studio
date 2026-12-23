@@ -1150,12 +1150,12 @@ function r6(){
   if(!Number.isInteger(base)||base<1){box.innerHTML='<p class="note">1以上の整数で台数を入れてください。</p>';return;}
   if(!okGrow(g)){box.innerHTML='<p class="note">追加する割合は0〜1000の数字（%）で入れてください。</p>';return;}
   // 端数は丸めずそのまま使う。fix は小数の計算誤差（例 110.00000000000001）を消すだけ
-  const fix=v=>+v.toFixed(6),num=v=>v.toLocaleString('ja-JP',{maximumFractionDigits:6}),add=fix(base*g/100),h=fix(base+add);
+  const fix=v=>+v.toFixed(6),num=v=>v.toLocaleString('ja-JP',{maximumFractionDigits:6}),h=fix(base*(100+g)/100);
   const need=fix(h+2);let n=2;while(2**n<need)n++;
   if(n>32-MINP){box.innerHTML='<p class="note">この台数は /8 より大きな区画が必要なので、このページでは扱いません。</p>';return;}
   const lo=Math.max(2,n-3),hi=Math.min(32-MINP,n+2),P=32-n;
   const rungs=Array.from({length:hi-lo+1},(_,i)=>{const b=lo+i,s=2**b,c=s<need?'short':b===n?'now':'';return `<div class="rung ${c}"><span>${sup(2,b)} ・ /${32-b}</span><b>${comma(s)}個</b><em>${s<need?'足りない':b===n?'ちょうど良い':'大きすぎる'}</em></div>`}).join('');
-  const grow=g>0?`<div class="formula" id="s6Grow"><span class="term"><small>追加する台数</small>${comma(base)} × ${g}% = ${num(add)}台</span><span class="arrow">→</span><span class="term"><small>追加後の台数</small>${comma(base)} + ${num(add)} = ${num(h)}台</span></div>`:'';
+  const grow=g>0?`<div class="formula" id="s6Grow"><span class="term"><small>追加後の台数（${num(g)}%追加）</small>${comma(base)} × ${num(fix(1+g/100))} = ${num(h)}台</span></div>`:'';
   box.innerHTML=`${grow}
   <div class="formula" id="s6Formula"><span class="term"><small>必要なアドレス</small>${num(h)} + 2 = ${num(need)}個</span><span class="arrow">→</span><span class="term"><small>入る最小の大きさ</small>${sup(2,n)} = ${comma(2**n)}個</span><span class="arrow">→</span><span class="term"><small>/の数字</small><span class="hl">32 − ${n} = /${P}</span></span></div>
   <div class="fig"><p class="fig-title">区画の大きさの候補</p><div class="ladder">${rungs}</div></div>
