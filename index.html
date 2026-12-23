@@ -96,6 +96,8 @@ main>.ch:first-child{padding-top:56px}
 .fig-title{font-size:14px;font-weight:700;margin:0 0 10px}
 .cap{font-size:13.5px;color:var(--muted);margin:10px 0 0;max-width:640px}
 .note{max-width:620px;background:var(--panel);border-left:2px solid var(--fg);padding:12px 16px;border-radius:0 6px 6px 0;font-size:15px;margin:22px 0}
+.why256{margin:14px 0 4px;font-size:14.5px}
+.why256 p{margin:6px 0 0}
 .note b.lbl{font-size:12.5px;letter-spacing:.08em;margin-right:8px}
 .formula{font-family:var(--serif);font-size:clamp(22px,3.4vw,36px);line-height:1.6;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:26px 0}
 .formula .arrow{color:var(--muted);font-family:var(--sans);font-size:.7em}
@@ -768,11 +770,6 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <p class="fig-title" id="s4RangeTitle">結果：この区画の範囲</p>
     <div class="range" id="s4Range"></div>
   </div>
-  <div class="fig">
-    <p class="fig-title">2進数で確かめる：ホスト部を全部0にするとネットワーク、全部1にするとブロードキャスト</p>
-    <div class="and" id="s4And"></div>
-    <p class="cap">コンピュータはIPアドレスとマスクを重ね、マスクが1の部分だけを残します（AND演算）。これはホスト部を全部0にするのと同じです。</p>
-  </div>
 </section>
 
 <section class="ch" id="s5">
@@ -1086,7 +1083,12 @@ function r4(I){
   const k=I.k,v=I.o[k],q=Math.floor(v/I.inc),nv=q*I.inc,right=k<3;
   const key=I.p+':'+I.net;if(key!==blkKey){blkSel=null;blkKey=key}
   const sq=blkSel===null?q:blkSel,sNet=I.net+(sq-q)*I.size,sBc=sNet+I.size-1;
-  $('s4Steps').innerHTML=`<li>境界線は第${k+1}オクテットにあります。このオクテットのマスクは ${I.mo[k]} なので、区画は<b>${I.inc}ずつ</b>区切られています。<span class="eq">256 − ${I.mo[k]} = ${I.inc}</span></li>
+  const m=I.mo[k],z=Math.log2(I.inc);
+  const why256=`<div class="note why256"><b>256はどこから来る？</b>
+    <p>1つのオクテットは8ビットです。8ビットで表せる数は ${sup(2,8)} = <b>256個</b>（0〜255）。最大の値は255ですが、0も1個と数えるので256個になります。</p>
+    <p>${z?`マスク ${m} を2進数にすると <b>${m.toString(2).padStart(8,'0')}</b>。右側の0が${z}個あり、この${z}ビットがホスト部です。この部分の最大の値は 255 − ${m} = ${I.inc-1} なので、このオクテットでは 0〜${I.inc-1} の<b>${I.inc}個</b>が1区画分になります。`:`マスク ${m} を2進数にすると <b>${m.toString(2)}</b>。8ビットすべてがネットワーク部なので、このオクテットの値は1ずつで次の区画に変わります。`}</p>
+    <p>255から引くと、あとで0の分の1を足す必要があります（255 − ${m} + 1 = ${I.inc}）。最初から0も数えた256を使えば、引き算1回で済みます。</p></div>`;
+  $('s4Steps').innerHTML=`<li>境界線は第${k+1}オクテットにあります。このオクテットのマスクは ${I.mo[k]} なので、区画は<b>${I.inc}ずつ</b>区切られています。<span class="eq">256 − ${I.mo[k]} = ${I.inc}</span>${why256}</li>
   <li>例のIPの第${k+1}オクテット ${v} を ${I.inc} で割り、あまりを捨てて ${I.inc} を掛け直します。これが区画の先頭です。<span class="eq">${v} ÷ ${I.inc} = ${q} あまり ${v%I.inc} → ${q} × ${I.inc} = <b>${nv}</b></span></li>
   <li>${right?'それより右のオクテットを、先頭は0、末尾は255にします。':''}末尾は「次の区画の先頭 − 1」です。<span class="eq">ネットワーク ${ipStr(I.net)} ／ ブロードキャスト ${ipStr(I.bc)}</span></li>`;
   const n=256/I.inc;
@@ -1104,8 +1106,6 @@ function r4(I){
   $('s4RangeTitle').innerHTML=`結果：${comma(sq+1)}番目の区画の範囲${sq===q?'（例のIPが入る区画）':` <button type="button" class="zero-btn" data-blk="${q}">例のIPの区画に戻す</button>`}`;
   $('s4Ruler').innerHTML=`<span class="marker" style="left:${mpos}%">例のIP：${v}</span><div class="ruler">${segs}</div>${ticks}`;
   $('s4Range').innerHTML=`<div class="r-res"><small>ネットワークアドレス<br>（先頭・使えない）</small><b>${ipStr(sNet)}</b></div><div class="r-use"><div><small>最初の使えるIP</small><b>${ipStr(sNet+1)}</b></div><span class="r-mid">← ${comma(I.usable)}台 →</span><div style="text-align:right"><small>最後の使えるIP</small><b>${ipStr(sBc-1)}</b></div></div><div class="r-res"><small>ブロードキャスト<br>（末尾・使えない）</small><b>${ipStr(sBc)}</b></div>`;
-  const row=(t,s,v2)=>`<div class="and-row"><div>${t}<small>${s}</small></div><div class="and-oct">${octs(v2).map((d,i)=>`<div><div class="bits small">${W.map((w,j)=>{const nn=i*8+j,bit=(v2>>>(31-nn))&1;return `<span class="bit ${nn<I.p?'net':'host'}${nn===I.p-1?' cut':''}">${bit}</span>`}).join('')}</div><div class="oct-dec">${d}</div></div>`).join('')}</div></div>`;
-  $('s4And').innerHTML=row('IPアドレス',ipStr(I.ip),I.ip)+row('サブネットマスク',I.mo.join('.'),I.m)+row('ネットワーク','ホスト部を全部0',I.net)+row('ブロードキャスト','ホスト部を全部1',I.bc);
 }
 
 function r5(I){
