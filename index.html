@@ -695,7 +695,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </div>
 
 <div class="layout wrap">
-<nav class="side" id="side" aria-label="ステップ一覧"><p class="side-h">ステップ</p><ol><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">3</span><span class="st">サブネットマスクからホスト台数を算出</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">4</span><span class="st">区画の範囲</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">5</span><span class="st">サブネット数</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">6</span><span class="st">台数から逆算</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s8" data-step="s8"><span class="sn">8</span><span class="st">IPv6</span></a></li><li><a href="#s9" data-step="s9"><span class="sn">9</span><span class="st">IPv6の範囲</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">10</span><span class="st">練習問題</span></a></li></ol></nav>
+<nav class="side" id="side" aria-label="ステップ一覧"><p class="side-h">ステップ</p><ol><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">3</span><span class="st">区画の範囲</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">4</span><span class="st">サブネットマスクからホスト台数を算出</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">5</span><span class="st">台数から逆算</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">6</span><span class="st">サブネット数（分割）</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s8" data-step="s8"><span class="sn">8</span><span class="st">IPv6</span></a></li><li><a href="#s9" data-step="s9"><span class="sn">9</span><span class="st">IPv6の範囲</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">10</span><span class="st">練習問題</span></a></li></ol></nav>
 <button type="button" class="toc-fab" id="tocFab" aria-controls="side" aria-expanded="false">ステップ一覧</button>
 <div class="side-scrim" id="sideScrim" hidden></div>
 <main>
@@ -721,7 +721,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
       <div class="c-lab"><span>最小値 0<small>全部0：00000000</small></span><span>最大値 255<small>全部1：11111111</small></span></div>
       <div class="c-brace">0 も 1個と数えるので、<b>総数は 255 + 1 = 256通り</b>（= 2<sup>8</sup>）</div>
     </div>
-    <div class="note"><b class="lbl">最大値と総数は1つずれる</b>数え始めが 1 ではなく 0 だからです。指で数えると「0, 1, 2 … 255」で256個。ステップ3の区画の大きさ（2<sup>n</sup>）や、ステップ4の「256 − マスク」は、この<b>総数</b>のほうを使っています。</div>
+    <div class="note"><b class="lbl">最大値と総数は1つずれる</b>数え始めが 1 ではなく 0 だからです。指で数えると「0, 1, 2 … 255」で256個。ステップ4の区画の大きさ（2<sup>n</sup>）や、ステップ3の「256 − マスク」は、この<b>総数</b>のほうを使っています。</div>
   </div>
 </section>
 
@@ -747,19 +747,9 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <div class="note" id="s2Note"></div>
 </section>
 
-<section class="ch" id="s3">
-  <div class="ch-num">ステップ 3</div>
-  <div class="formula" id="s3Formula"></div>
-  <div class="actions jump"><button type="button" class="btn" data-go="s6Formula" data-fb="s6">↓ ステップ6（台数から逆算）へ</button></div>
-  <div class="fig">
-    <p class="fig-title">ホスト部のビット数と区画の大きさ（押すと/の数字が変わります）</p>
-    <div class="ladder" id="s3Ladder"></div>
-  </div>
-  <div class="note"><b class="lbl">なぜ2個引くの？</b>先頭（ホスト部が全部0）は「区画そのものの名前」＝ネットワークアドレス、末尾（ホスト部が全部1）は「区画の全員に一斉送信する宛先」＝ブロードキャストアドレスとして予約されているからです。</div>
-</section>
-
+<!-- 並び順は 範囲(s4)→ホスト台数(s3)→逆算(s6)→分割(s5)。id は表示上のステップ番号と一致しない -->
 <section class="ch" id="s4">
-  <div class="ch-num">ステップ 4</div>
+  <div class="ch-num">ステップ 3</div>
   <ol class="calc-steps" id="s4Steps"></ol>
   <div class="fig">
     <p class="fig-title" id="s4RulerTitle"></p>
@@ -773,15 +763,19 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section class="ch" id="s5">
-  <div class="ch-num">ステップ 5</div>
-  <p class="fig-title">分割前のプレフィックス長を選ぶ（分割後は上のバーの/の数字）</p>
-  <div class="chips" id="s5Base"></div>
-  <div id="s5Body"></div>
+<section class="ch" id="s3">
+  <div class="ch-num">ステップ 4</div>
+  <div class="formula" id="s3Formula"></div>
+  <div class="actions jump"><button type="button" class="btn" data-go="s6Formula" data-fb="s6">↓ ステップ5（台数から逆算）へ</button></div>
+  <div class="fig">
+    <p class="fig-title">ホスト部のビット数と区画の大きさ（押すと/の数字が変わります）</p>
+    <div class="ladder" id="s3Ladder"></div>
+  </div>
+  <div class="note"><b class="lbl">なぜ2個引くの？</b>先頭（ホスト部が全部0）は「区画そのものの名前」＝ネットワークアドレス、末尾（ホスト部が全部1）は「区画の全員に一斉送信する宛先」＝ブロードキャストアドレスとして予約されているからです。</div>
 </section>
 
 <section class="ch" id="s6">
-  <div class="ch-num">ステップ 6</div>
+  <div class="ch-num">ステップ 5</div>
   <div class="fig">
     <div class="s6-in"><div>
     <label class="fig-title" for="hostIn" style="display:block">つなぎたい機器の台数（PC・スマホ・プリンター・ルーターなど）</label>
@@ -794,6 +788,13 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     </div></div>
   </div>
   <div id="s6Body"></div>
+</section>
+
+<section class="ch" id="s5">
+  <div class="ch-num">ステップ 6</div>
+  <p class="fig-title">分割前のプレフィックス長を選ぶ（分割後は上のバーの/の数字）</p>
+  <div class="chips" id="s5Base"></div>
+  <div id="s5Body"></div>
 </section>
 
 <section class="ch" id="s7">
@@ -1123,7 +1124,7 @@ function r5(I){
     <div class="octets">${octetGrid(I.ip,{p:I.p,borrowFrom:B})}</div>
     <div class="legend" style="margin-top:12px"><span><i class="lg-net"></i>分割前のネットワーク部 ${B}ビット</span><span><i class="lg-borrow"></i>借りたビット ${bw}ビット（分割後 − 分割前）</span><span><i class="lg-host"></i>ホスト部 ${I.hb}ビット</span></div></div>
   <div class="formula" id="s5Formula"><span class="term"><small>借りたビット（分割後 − 分割前）</small>${I.p} − ${B} = ${bw}ビット</span><span class="arrow">→</span><span class="term"><small>区画の数</small><span class="hl">${sup(2,bw)} = ${comma(count)}個</span></span><span class="arrow">／</span><span class="term"><small>1区画で使える台数</small>${sup(2,I.hb)} − 2 = ${comma(I.usable)}台</span></div>
-  <div class="actions jump"><button type="button" class="btn" data-go="s3Formula">↑ 1区画で使える台数の計算式（ステップ3）を見る</button></div>
+  <div class="actions jump"><button type="button" class="btn" data-go="s3Formula">↑ 1区画で使える台数の計算式（ステップ4）を見る</button></div>
   <div class="fig"><p class="fig-title">分割前 ${ipStr(baseNet)}/${B} を、分割後 /${I.p} の区画 ${comma(count)}個に分けたところ${per>1?`（1目盛り = ${comma(per)}区画）`:''}</p>
     <div class="ruler-wrap" style="padding-top:8px"><div class="ruler">${segs}</div><span class="tick" style="left:0;transform:none">${ipStr(baseNet)}</span><span class="tick" style="left:100%;transform:translateX(-100%)">${ipStr(baseNet+2**(32-B)-1)}</span></div>
     <p class="cap">青く囲んだところが、例のIP ${ipStr(I.ip)} が入る <b>${comma(idx+1)}番目</b>の区画です。</p></div>
@@ -1339,7 +1340,7 @@ function render(){
   let h='';
   if(r){
     const m=(0xffff<<(16-r))&0xffff;
-    h+=`<li>${p} ÷ 16 = ${q} あまり ${r} なので、境界線は<b>第${q+1}フィールドの上位${r}ビット目のあと</b>にあります。このフィールドのマスクは <b>${hex4(m)}</b>（10進数で ${cm(m)}）なので、区画は<b>${cm(bs)}ずつ</b>（16進数で ${hx(bs)} ずつ）区切られています。<span class="eq">65,536 − ${cm(m)} = ${cm(bs)}</span><small>IPv4のステップ4の「256 − マスク」と同じ考え方です。1フィールドは16ビットなので 256 ではなく 2<sup>16</sup> = 65,536（16進数で 10000）から引きます。16進数のまま書くと 10000 − ${hx(m)} = ${hx(bs)} です。</small></li>`;
+    h+=`<li>${p} ÷ 16 = ${q} あまり ${r} なので、境界線は<b>第${q+1}フィールドの上位${r}ビット目のあと</b>にあります。このフィールドのマスクは <b>${hex4(m)}</b>（10進数で ${cm(m)}）なので、区画は<b>${cm(bs)}ずつ</b>（16進数で ${hx(bs)} ずつ）区切られています。<span class="eq">65,536 − ${cm(m)} = ${cm(bs)}</span><small>IPv4のステップ3の「256 − マスク」と同じ考え方です。1フィールドは16ビットなので 256 ではなく 2<sup>16</sup> = 65,536（16進数で 10000）から引きます。16進数のまま書くと 10000 − ${hx(m)} = ${hx(bs)} です。</small></li>`;
     h+=`<li>例のアドレスの第${q+1}フィールド <b>${hex4(n)}</b>（10進数で ${cm(n)}）を ${cm(bs)} で割り、あまりを捨てて ${cm(bs)} を掛け直します。これが区画の先頭です。<span class="eq">${cm(n)} ÷ ${cm(bs)} = ${cm(idx)} あまり ${cm(n%bs)} → ${cm(idx)} × ${cm(bs)} = <b>${cm(a)}</b>（16進数で <b>${hex4(a)}</b>）</span>${r%4===0?`<small>${r}ビットは4の倍数なので、16進数の<b>上位${r/4}けたをそのまま残し、残り${4-r/4}けたを0</b>にしても同じ結果になります（${hex4(n)} → ${hex4(a)}）。</small>`:`<small>${r}ビットは4の倍数ではないので、16進数の1けたの途中に境界線があります。このときは10進数に直して割り算するか、下の2進数で確かめます。</small>`}</li>`;
     h+=`<li>このフィールドの末尾は「次の区画の先頭 − 1」です。それより右のフィールドは、先頭は<b>0000</b>、末尾は<b>ffff</b>にします。<span class="eq">${cm(a)} + ${cm(bs)} − 1 = ${cm(z)}（16進数で <b>${hex4(z)}</b>）</span><span class="eq">先頭：${fldMark(netG)}</span><span class="eq">末尾：${fldMark(lastG)}</span></li>`;
   }else if(p<128){
