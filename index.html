@@ -143,6 +143,30 @@ sup{font-size:.6em;line-height:0}
 .sum{font-size:13.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .sum b{color:var(--fg)}
 button.bit:hover{filter:brightness(.95)}
+/* ステップ1：オクテットの拡大 */
+[data-zoomcard]{cursor:zoom-in}
+.oct[data-zoomcard]:hover{border-color:var(--muted)}
+.oct-zoom{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:4px;padding:0;border:0;border-radius:4px;background:none;color:var(--accent);vertical-align:middle;cursor:zoom-in}
+html:has(.zoom[open]){overflow:hidden}
+.oct-head span{white-space:nowrap}
+@media(min-width:641px) and (max-width:760px){.octets{grid-template-columns:repeat(2,minmax(0,1fr))}.octets>.oct:nth-child(2)::after{display:none}}
+@media(max-width:380px),(min-width:761px) and (max-width:960px){.octets .oct-head b{font-size:20px}.octets .oct-head span{font-size:11px;letter-spacing:-.03em}.oct-zoom{margin-left:0;width:18px}}
+@media(max-width:640px){.oct-zoom{margin-left:0;width:20px}.octets .oct-head span{font-size:11.5px;letter-spacing:-.02em}}
+.zoom{margin:auto;width:min(960px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);overflow:auto}
+.zoom::backdrop{background:rgba(0,0,0,.5)}
+.zoom-in{position:relative;padding:clamp(56px,7vw,64px) clamp(12px,4vw,44px) clamp(22px,4vw,40px)}
+.zoom-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--fg);font-size:20px;cursor:pointer}
+.zoom-x:hover{background:var(--host)}
+.zoom .oct{border:0;padding:0;background:none;cursor:auto}
+.zoom .oct-head{margin-bottom:16px}
+.zoom .oct-head span{font-size:clamp(16px,2vw,20px)}
+.zoom .oct-head b{font-size:clamp(48px,8vw,80px);line-height:1.1}
+.zoom .bits,.zoom .weights{gap:clamp(4px,1vw,10px)}
+.zoom .bit{height:clamp(64px,11vw,112px);font-size:clamp(24px,4.4vw,44px);border-radius:8px}
+.zoom .weights{margin-top:10px}
+.zoom .weights span b{font-size:clamp(16px,2.6vw,26px)}
+.zoom .weights span small{font-size:clamp(14px,2.2vw,22px)}
+.zoom .sum{font-size:clamp(17px,2.6vw,26px);margin-top:18px;min-height:3.6em}
 
 .split{display:flex;height:52px;border-radius:6px;overflow:hidden;margin:6px 0}
 .split div{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;transition:flex-grow .25s}
@@ -1135,6 +1159,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </div>
 <footer class="wrap foot">Subnet Studio ・ IPv4・IPv6の学習用 ・ 計算はすべてこのページの中で行います</footer>
 
+<dialog class="zoom" id="zoomDlg"><div class="zoom-in"><button type="button" class="zoom-x" aria-label="閉じる">✕</button><div id="zoomBody"></div></div></dialog>
 <script>
 'use strict';
 (()=>{
@@ -1159,7 +1184,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 if(st.theme)document.documentElement.dataset.theme=st.theme;
 
 /* ---- bit grid builder ---- */
-function octetGrid(v,{p=null,click=null,weights=false,sum=false,borrowFrom=null}={}){
+function octetGrid(v,{p=null,click=null,weights=false,sum=false,borrowFrom=null,zoom=false}={}){
   const b=bitsOf(v),o=octs(v);
   return o.map((dec,i)=>{
     const cells=W.map((w,j)=>{const n=i*8+j,bit=b[n];let c;
@@ -1170,7 +1195,7 @@ function octetGrid(v,{p=null,click=null,weights=false,sum=false,borrowFrom=null}
       return `<${tag} class="bit ${c}${cut}"${attr}>${bit}</${tag}>`}).join('');
     const uj=[0,1,2,3,4,5,6,7].filter(j=>b[i*8+j]);
     const sumTxt=uj.length?`${uj.map(j=>sup(2,7-j)).join(' + ')} = ${uj.map(j=>W[j]).join(' + ')}`:'0';
-    return `<div class="oct"><div class="oct-head"><span>第${i+1}オクテット</span><b>${dec}</b></div><div class="bits">${cells}</div>${weights?`<div class="weights">${W.map((w,j)=>`<span class="${b[i*8+j]?'used':''}"><b>${sup(2,7-j)}</b><small>${w}</small></span>`).join('')}</div>`:''}${sum?`<div class="sum">${sumTxt} = <b>${dec}</b></div>`:''}</div>`}).join('');
+    return `<div class="oct"${zoom?` data-zoomcard="${i}"`:''}><div class="oct-head"><span>第${i+1}オクテット${zoom?`<button type="button" class="oct-zoom" data-zoom="${i}" aria-label="第${i+1}オクテットを拡大" title="拡大"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2H14v4.5M14 2 9 7M6.5 14H2V9.5M2 14l5-5"/></svg></button>`:''}</span><b>${dec}</b></div><div class="bits">${cells}</div>${weights?`<div class="weights">${W.map((w,j)=>`<span class="${b[i*8+j]?'used':''}"><b>${sup(2,7-j)}</b><small>${w}</small></span>`).join('')}</div>`:''}${sum?`<div class="sum">${sumTxt} = <b>${dec}</b></div>`:''}</div>`}).join('');
 }
 
 /* ---- render ---- */
@@ -1183,7 +1208,14 @@ function render(){
   r1(I);r2(I);r3(I);r4(I);r5(I);r6();r7(I);renderCheat();save();
 }
 
-function r1(I){$('s1Bits').innerHTML=octetGrid(I.ip,{click:'flip',weights:true,sum:true});}
+function r1(I){$('s1Bits').innerHTML=octetGrid(I.ip,{click:'flip',weights:true,sum:true,zoom:true});if(zoomI!==null)drawZoom();}
+// 拡大画面：ステップ1の同じカードを写して大きく表示する。中のマスも同じ data-flip で動く
+let zoomI=null;
+function drawZoom(){$('zoomBody').innerHTML=$('s1Bits').children[zoomI].outerHTML;$('zoomBody').querySelector('.oct-zoom').remove();}
+function openZoom(i){zoomI=i;drawZoom();$('zoomDlg').setAttribute('aria-label',`第${i+1}オクテットの拡大表示`);$('zoomDlg').showModal();}
+$('zoomDlg').addEventListener('close',()=>{const i=zoomI;zoomI=null;$('zoomBody').innerHTML='';const b=document.querySelector(`#s1Bits [data-zoom="${i}"]`);if(b)b.focus({preventScroll:true});});
+$('zoomDlg').addEventListener('click',e=>{if(e.target===$('zoomDlg')||e.target.closest('.zoom-x'))$('zoomDlg').close();});
+$('s1Bits').addEventListener('click',e=>{if(e.target.closest('[data-flip]'))return;const c=e.target.closest('[data-zoomcard]');if(c)openZoom(+c.dataset.zoomcard);});
 
 function r2(I){
   $('s2Bits').innerHTML=octetGrid(I.ip,{p:I.p,click:'cut'});
@@ -1342,7 +1374,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,tr[data-cp]');if(!t)return;
   if(t.dataset.ip){st.ip=ipToInt(t.dataset.ip);$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value=t.dataset.ip;render();return;}
   if(t.dataset.go){const el=$(t.dataset.go)||$(t.dataset.fb||'s5');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return;}
-  if(t.dataset.flip!==undefined){st.ip=(st.ip^(2**(31-(+t.dataset.flip))))>>>0;render();const b=document.querySelector(`[data-flip="${t.dataset.flip}"]`);if(b)b.focus();return;}
+  if(t.dataset.flip!==undefined){st.ip=(st.ip^(2**(31-(+t.dataset.flip))))>>>0;const box=t.closest('#zoomBody')?'zoomBody':'s1Bits';render();const b=document.querySelector(`#${box} [data-flip="${t.dataset.flip}"]`);if(b)b.focus();return;}
   // 押したビットの0と1が入れ替わる位置へ境界線を動かす（マスクは1が左に連続するため、間のビットも一緒に変わる）
   if(t.dataset.flipbit!==undefined){const n=+t.dataset.flipbit,i=[...document.querySelectorAll('#s7Bits [data-flipbit]')].indexOf(t);setP(n<st.p?n:n+1);const b=document.querySelectorAll('#s7Bits [data-flipbit]')[i];if(b)b.focus();return;}
   if(t.dataset.cut!==undefined){const box=t.closest('.octets').id;setP(+t.dataset.cut+1);const b=document.querySelector(`#${box} [data-cut="${t.dataset.cut}"]`);if(b)b.focus();return;}
