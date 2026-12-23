@@ -638,6 +638,9 @@ code.v6 .dc{color:var(--accent);font-weight:700}
 .rung.short{opacity:.6}
 .rung.short em{color:var(--ng)}
 button.rung:hover{border-color:var(--fg)}
+.rung.pick{outline:2px solid var(--accent);outline-offset:2px;opacity:1}
+.mk-big{color:var(--muted)}
+.fit>.on{color:var(--accent)}
 
 /* dots */
 .count-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:15px}
@@ -1288,6 +1291,8 @@ function r7(I){
   <div class="use-grid">${card('インターフェース','<span>機器</span><i>→</i><span class="n">IPアドレス＋区画の大きさ</span>',`ip address ${ipStr(I.p>30?I.net:I.net+1)} ${MK}`)}${card('スタティックルート','<span>ルーター</span><i>→</i><span>次のルーター</span><i>→</i><span class="n">宛先の区画</span>',`ip route ${N} ${MK} 次のルーターのIP`)}${I.p>30?'':card('DHCP','<span>DHCPサーバー</span><i>→</i><span class="n">配る区画</span><i>→</i><span>PC</span>',`network ${N} ${MK}`)}</div>`;
 }
 const okGrow=g=>Number.isFinite(g)&&g>=0&&g<=1000;
+// fitSel：候補のカードで選んだ大きさ（ビット数）。台数が変わったら、ちょうど良い大きさに戻す
+let fitSel=null,fitKey='';
 function r6(){
   const base=st.hosts,g=st.grow,box=$('s6Body');
   document.querySelectorAll('#growChips button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===g)));
@@ -1297,14 +1302,18 @@ function r6(){
   const fix=v=>+v.toFixed(6),num=v=>v.toLocaleString('ja-JP',{maximumFractionDigits:6}),h=fix(base*(100+g)/100);
   const need=fix(h+2);let n=2;while(2**n<need)n++;
   if(n>32-MINP){box.innerHTML='<p class="note">この台数は /8 より大きな区画が必要なので、このページでは扱いません。</p>';return;}
-  const lo=Math.max(2,n-3),hi=Math.min(32-MINP,n+2),P=32-n;
-  const rungs=Array.from({length:hi-lo+1},(_,i)=>{const b=lo+i,s=2**b,c=s<need?'short':b===n?'now':'';return `<div class="rung ${c}"><span>${sup(2,b)} ・ /${32-b}</span><b>${comma(s)}個</b><em>${s<need?'足りない':b===n?'ちょうど良い':'大きすぎる'}</em></div>`}).join('');
+  if(fitKey!==String(need)){fitKey=String(need);fitSel=null}
+  const lo=Math.max(2,n-3),hi=Math.min(32-MINP,n+2),P=32-n,sel=fitSel===null?n:fitSel;
+  const rungs=Array.from({length:hi-lo+1},(_,i)=>{const b=lo+i,s=2**b,c=s<need?'short':b===n?'now':'';return `<button type="button" class="rung ${c}${b===sel?' pick':''}" data-fit="${b}" aria-pressed="${b===sel}"><span>${sup(2,b)} ・ /${32-b}</span><b>${comma(s)}個</b><em>${s<need?'足りない':b===n?'ちょうど良い':'大きすぎる'}</em></button>`}).join('');
+  // 選んだ大きさと、ちょうど良い大きさを並べる（ちょうど良いものを選んだときは、1つ小さいものと比べる）
+  const pair=sel===n?(n>2?[n-1,n]:[n]):[sel,n].sort((a,b)=>a-b),D=2**pair[pair.length-1];
+  const fitRow=b=>{const z=2**b,w=v=>v/D*100,ng=z<need;return `<span class="${b===sel?'on':''}">/${32-b}</span><div class="mb">${ng?`<span class="n" style="flex:0 0 ${w(z)}%">${w(z)<25?'':`${comma(z)}個 まで`}</span><span class="e" style="flex:0 0 ${w(need-z)}%"></span>`:`<span class="v" style="flex:0 0 ${w(need)}%">${w(need)<20?'':`${num(need)}個`}</span>${z>need?`<span class="h" style="flex:0 0 ${w(z-need)}%"></span>`:''}`}</div><span></span><b class="${ng?'mk-ng':b===n?'mk-ok':'mk-big'}">${ng?`✕ ${num(fix(need-z))}個 はみ出す`:b===n?`○ 入る（空き ${num(fix(z-need))}個）`:`△ 入るが、空きが多い（${num(fix(z-need))}個）`}</b>`};
   const grow=g>0?`<div class="formula" id="s6Grow"><span class="term"><small>追加後の台数（${num(g)}%追加）</small>${comma(base)} × ${num(fix(1+g/100))} = ${num(h)}台</span><span class="arrow">→</span><span class="term"><small>足し算で確認（元の台数 + 増える台数）</small>${comma(base)} + ${num(fix(h-base))} = ${num(h)}台</span></div>`:'';
   box.innerHTML=`${grow}
   <div class="formula" id="s6Formula"><span class="term"><small>必要なアドレス</small>${num(h)} + 2 = ${num(need)}個</span><span class="arrow">→</span><span class="term"><small>入る最小の大きさ</small>${sup(2,n)} = ${comma(2**n)}個</span><span class="arrow">→</span><span class="term"><small>/の数字</small><span class="hl">32 − ${n} = /${P}</span></span></div>
-  <div class="fig"><p class="fig-title">区画の大きさの候補</p><div class="ladder">${rungs}</div></div>
-  <div class="fig"><p class="fig-title">${num(need)}個が入るか</p><div class="fit">${n>2?`<span>/${P+1}</span><div class="mb"><span class="n" style="flex:0 0 50%">${comma(2**(n-1))}個 まで</span><span class="e" style="flex:0 0 ${(need-2**(n-1))/2**n*100}%"></span></div><span></span><b class="mk-ng">✕ ${num(fix(need-2**(n-1)))}個 はみ出す</b>`:''}<span>/${P}</span><div class="mb"><span class="v" style="flex:0 0 ${need/2**n*100}%">${num(need)}個</span><span class="h"></span></div><span></span><b class="mk-ok">○ 入る（空き ${num(fix(2**n-need))}個）</b></div></div>
-  <div class="actions"><button type="button" class="btn primary" id="useP" data-p="${P}">/${P} で上の図を見る</button></div>`;
+  <div class="fig"><p class="fig-title">区画の大きさの候補（押すと、下の図と/の数字が変わります）</p><div class="ladder">${rungs}</div></div>
+  <div class="fig"><p class="fig-title">${num(need)}個が入るか</p><div class="fit" id="s6Fit">${pair.map(fitRow).join('')}</div></div>
+  <div class="actions"><button type="button" class="btn primary" id="useP" data-p="${32-sel}">/${32-sel} で上の図を見る</button></div>`;
 }
 
 function renderCheat(){const rows=[];for(let p=20;p<=32;p++){const s=2**(32-p);rows.push(`<tr class="click${p===st.p?' me':''}" data-cp="${p}" tabindex="0"><td><b>/${p}</b></td><td>${octs(maskInt(p)).join('.')}</td><td>${32-p}ビット</td><td>${comma(s)}</td><td>${comma(usableOf(p))}</td></tr>`)}$('cheat').innerHTML=rows.join('');}
@@ -1355,6 +1364,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.blk!==undefined){const i=+t.dataset.blk,inBl=!!t.closest('#s4Blocks');blkSel=i;r4(info(st.ip,st.p));if(inBl){const b=document.querySelector(`#s4Blocks [data-blk="${i}"]`);if(b)b.focus();}return;}
   if(t.dataset.g){st.grow=+t.dataset.g;$('growIn').value=st.grow;r6();save();return;}
   if(t.dataset.h){st.hosts=+t.dataset.h;$('hostIn').value=st.hosts;r6();save();return;}
+  // 上のステップの高さが変わっても、押したカードが画面の同じ位置に残るようにする
+  if(t.dataset.fit){const y=t.getBoundingClientRect().top;fitSel=+t.dataset.fit;setP(32-fitSel);r6();const b=document.querySelector(`#s6Body [data-fit="${fitSel}"]`);b.focus({preventScroll:true});scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'});return;}
   if(t.id==='useP'){setP(+t.dataset.p);$('s3').scrollIntoView({behavior:'smooth'});return;}
   if(t.dataset.cp){setP(+t.dataset.cp);return;}
   if(t.id==='qCheck'){check(false);return;}
