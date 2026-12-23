@@ -1097,10 +1097,11 @@ function r3(I){
   const lo=Math.max(0,I.hb-4),hi=Math.min(32-MINP,I.hb+2);
   $('s3Ladder').innerHTML=Array.from({length:hi-lo+1},(_,i)=>{const n=lo+i;return `<button type="button" class="rung${n===I.hb?' now':''}" data-hb="${n}"><span>ホスト部 ${n}ビット ・ /${32-n}</span><b>${comma(2**n)}個</b><em>使える ${comma(usableOf(32-n))}台</em></button>`}).join('');
 }
-let blkSel=null,blkKey='';
+// blkAll：区画が多いとき（17個以上）に、省略せず全部並べているか
+let blkSel=null,blkKey='',blkAll=false;
 function r4(I){
   const k=I.k,v=I.o[k],q=Math.floor(v/I.inc),nv=q*I.inc,right=k<3;
-  const key=I.p+':'+I.net;if(key!==blkKey){blkSel=null;blkKey=key}
+  const key=I.p+':'+I.net;if(key!==blkKey){blkSel=null;blkAll=false;blkKey=key}
   const sq=blkSel===null?q:blkSel,sNet=I.net+(sq-q)*I.size,sBc=sNet+I.size-1;
   const m=I.mo[k];
   const why256=`<div class="why256" role="img" aria-label="8ビットの重みを全部足すと255で、これが数値の最大。0〜255の総数は256個。256からマスク${m}を引いた${I.inc}が1区画分">
@@ -1119,9 +1120,14 @@ function r4(I){
   <li>${right?'それより右のオクテットを、先頭は0、末尾は255にします。':''}末尾は「次の区画の先頭 − 1」です。<span class="eq">${I.p>30?`先頭 ${ipStr(I.net)} ／ 末尾 ${ipStr(I.bc)}`:`ネットワーク ${ipStr(I.net)} ／ ブロードキャスト ${ipStr(I.bc)}`}</span></li>`;
   const n=256/I.inc;
   $('s4RulerTitle').textContent=`第${k+1}オクテット（0〜255）を ${I.inc} ずつ区切った ${comma(n)}個の区画`;
-  $('s4BlkCap').textContent=`区切りごとの範囲（第${k+1}オクテットの値）。青い枠が例のIP ${v} の入る区画です。区画を押すと、その範囲を下の結果に表示します。`;
-  const bl=$('s4Blocks');bl.classList.toggle('w',I.inc<4);
-  bl.innerHTML=Array.from({length:n},(_,i)=>{const a=i*I.inc,b=a+I.inc-1;return `<button type="button" class="blk${i===q?' hit':''}${i===sq?' sel':''}" data-blk="${i}" aria-pressed="${i===sq}"${i===q?' id="s4BlkHit"':''}><small>${i+1}番目${i===q?'・例のIP':''}</small><b>${I.inc===1?a:`${a}〜${b}`}</b></button>`}).join('');
+  const many=n>16,short=many&&!blkAll;
+  $('s4BlkCap').innerHTML=`区切りごとの範囲（第${k+1}オクテットの値）。青い枠が例のIP ${v} の入る区画です。区画を押すと、その範囲を下の結果に表示します。${many?` <button type="button" class="zero-btn" data-blkall="${short?1:0}">${short?`${comma(n)}個すべて表示`:'例のIPの前後だけ表示'}</button>`:''}`;
+  const bl=$('s4Blocks');bl.classList.toggle('w',I.inc<4&&!short);
+  const cell=i=>{const a=i*I.inc,b=a+I.inc-1;return `<button type="button" class="blk${i===q?' hit':''}${i===sq?' sel':''}" data-blk="${i}" aria-pressed="${i===sq}"${i===q?' id="s4BlkHit"':''}><small>${i+1}番目${i===q?'・例のIP':''}</small><b>${I.inc===1?a:`${a}〜${b}`}</b></button>`};
+  if(short){
+    const ids=[...new Set([0,1,q-2,q-1,q,q+1,q+2,sq-1,sq,sq+1,n-1])].filter(x=>x>=0&&x<n).sort((x,y)=>x-y);
+    let prev=-1;bl.innerHTML=ids.map(i=>{const d=i-prev-1,g=d===1?cell(i-1):d>1?`<button type="button" class="blk gap" data-blkall="1" aria-label="省略した${d}個を含めて、すべて表示">⋯<small>${d}個 省略</small></button>`:'';prev=i;return g+cell(i)}).join('');
+  }else bl.innerHTML=Array.from({length:n},(_,i)=>cell(i)).join('');
   const hb=$('s4BlkHit');if(hb&&blkSel===null)bl.scrollTop=Math.max(0,hb.offsetTop-bl.offsetTop-bl.clientHeight/2);
   $('s4RangeTitle').innerHTML=`結果：${comma(sq+1)}番目の区画の範囲${sq===q?'（例のIPが入る区画）':` <button type="button" class="zero-btn" data-blk="${q}">例のIPの区画に戻す</button>`}`;
   $('s4Range').classList.toggle('one',I.p>30);
@@ -1230,6 +1236,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.flipbit!==undefined){const n=+t.dataset.flipbit,i=[...document.querySelectorAll('#s7Bits [data-flipbit]')].indexOf(t);setP(n<st.p?n:n+1);const b=document.querySelectorAll('#s7Bits [data-flipbit]')[i];if(b)b.focus();return;}
   if(t.dataset.cut!==undefined){const box=t.closest('.octets').id;setP(+t.dataset.cut+1);const b=document.querySelector(`#${box} [data-cut="${t.dataset.cut}"]`);if(b)b.focus();return;}
   if(t.dataset.hb){setP(32-(+t.dataset.hb));return;}
+  if(t.dataset.blkall!==undefined){blkAll=t.dataset.blkall==='1';r4(info(st.ip,st.p));const b=document.querySelector('#s4BlkCap [data-blkall]');if(b)b.focus();return;}
   if(t.dataset.blk!==undefined){const i=+t.dataset.blk,inBl=!!t.closest('#s4Blocks');blkSel=i;r4(info(st.ip,st.p));if(inBl){const b=document.querySelector(`#s4Blocks [data-blk="${i}"]`);if(b)b.focus();}return;}
   if(t.dataset.g){st.grow=+t.dataset.g;$('growIn').value=st.grow;r6();save();return;}
   if(t.dataset.h){st.hosts=+t.dataset.h;$('hostIn').value=st.hosts;r6();save();return;}
