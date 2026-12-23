@@ -660,15 +660,6 @@ button.rung:hover{border-color:var(--fg)}
 .t-net,.t-res{color:var(--accent)}.t-host{color:var(--host-fg)}
 .sw-use{background:var(--host)}
 
-/* ruler */
-.ruler-wrap{position:relative;padding-top:46px;padding-bottom:30px}
-.ruler{display:flex;height:48px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg{flex:1 1 0;min-width:0;border-right:1px solid var(--line)}
-.seg:last-child{border-right:0}
-.seg.hit{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
-.seg.sel{background:var(--accent)}
-.tick{position:absolute;bottom:0;transform:translateX(-50%);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tick.strong{color:var(--accent);font-weight:700}
 .calc-steps{list-style:none;counter-reset:c;padding:0;margin:20px 0;display:grid;gap:14px;max-width:680px}
 .calc-steps li{counter-increment:c;position:relative;padding-left:40px;font-size:16px}
 .calc-steps li::before{content:counter(c);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:13px}
@@ -821,7 +812,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </div>
 
 <div class="layout wrap">
-<nav class="side" id="side" aria-label="ステップ一覧"><div class="ver ver-side" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div><ol class="v4"><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">3</span><span class="st">区画の範囲</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">4</span><span class="st">サブネットマスクからホスト台数を算出</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">5</span><span class="st">台数から逆算</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">6</span><span class="st">サブネット数（分割）</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">8</span><span class="st">練習問題</span></a></li></ol><ol class="v6"><li><a href="#v6s1" data-step="v6s1"><span class="sn">1</span><span class="st">IPv4との違い</span></a></li><li><a href="#v6s2" data-step="v6s2"><span class="sn">2</span><span class="st">アドレスを8つに区切る</span></a></li><li><a href="#v6s3" data-step="v6s3"><span class="sn">3</span><span class="st">省略のルール</span></a></li><li><a href="#v6s4" data-step="v6s4"><span class="sn">4</span><span class="st">なぜ /64 なのか</span></a></li><li><a href="#v6s5" data-step="v6s5"><span class="sn">5</span><span class="st">/48 から /64 を作る</span></a></li><li><a href="#v6s6" data-step="v6s6"><span class="sn">6</span><span class="st">/の数字の使い分け</span></a></li><li><a href="#v6s7" data-step="v6s7"><span class="sn">7</span><span class="st">EUI-64</span></a></li><li><a href="#v6s8" data-step="v6s8"><span class="sn">8</span><span class="st">アドレスの種類</span></a></li><li><a href="#v6s9" data-step="v6s9"><span class="sn">9</span><span class="st">範囲の計算（4で割る）</span></a></li><li><a href="#v6s10" data-step="v6s10"><span class="sn">10</span><span class="st">区画の範囲の結果</span></a></li><li><a href="#v6s11" data-step="v6s11"><span class="sn">11</span><span class="st">練習問題</span></a></li></ol></nav>
+<nav class="side" id="side" aria-label="ステップ一覧"><div class="ver ver-side" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div><ol class="v4"><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">3</span><span class="st">区画の範囲</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">4</span><span class="st">ホスト台数を算出</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">5</span><span class="st">台数から逆算</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">6</span><span class="st">サブネット数（分割）</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">8</span><span class="st">練習問題</span></a></li></ol><ol class="v6"><li><a href="#v6s1" data-step="v6s1"><span class="sn">1</span><span class="st">IPv4との違い</span></a></li><li><a href="#v6s2" data-step="v6s2"><span class="sn">2</span><span class="st">アドレスを8つに区切る</span></a></li><li><a href="#v6s3" data-step="v6s3"><span class="sn">3</span><span class="st">省略のルール</span></a></li><li><a href="#v6s4" data-step="v6s4"><span class="sn">4</span><span class="st">なぜ /64 なのか</span></a></li><li><a href="#v6s5" data-step="v6s5"><span class="sn">5</span><span class="st">/48 から /64 を作る</span></a></li><li><a href="#v6s6" data-step="v6s6"><span class="sn">6</span><span class="st">/の数字の使い分け</span></a></li><li><a href="#v6s7" data-step="v6s7"><span class="sn">7</span><span class="st">EUI-64</span></a></li><li><a href="#v6s8" data-step="v6s8"><span class="sn">8</span><span class="st">アドレスの種類</span></a></li><li><a href="#v6s9" data-step="v6s9"><span class="sn">9</span><span class="st">範囲の計算（4で割る）</span></a></li><li><a href="#v6s10" data-step="v6s10"><span class="sn">10</span><span class="st">区画の範囲の結果</span></a></li><li><a href="#v6s11" data-step="v6s11"><span class="sn">11</span><span class="st">練習問題</span></a></li></ol></nav>
 <button type="button" class="toc-fab" id="tocFab" aria-controls="side" aria-expanded="false">ステップ一覧</button>
 <div class="side-scrim" id="sideScrim" hidden></div>
 <main>
@@ -1259,8 +1250,6 @@ function r5(I){
   if(!okBase(st.base,I.p))st.base=[24,16,8].find(b=>b<I.p)||I.p-1;
   if(Number($('baseIn').value)!==st.base)$('baseIn').value=st.base;
   const B=st.base,bw=I.p-B,count=2**bw,baseNet=(I.ip&maskInt(B))>>>0,idx=Math.floor((I.net-baseNet)/I.size);
-  const drawn=Math.min(count,64),per=count/drawn,hit=Math.floor(idx/per);
-  const segs=Array.from({length:drawn},(_,i)=>`<div class="seg${i===hit?' hit':''}"></div>`).join('');
   const rows=[...new Set([0,idx-1,idx,idx+1,count-1].filter(x=>x>=0&&x<count))].sort((a,b)=>a-b);
   let tr='',prev=-1;for(const r of rows){if(r>prev+1)tr+=`<tr class="gap"><td colspan="4">⋮</td></tr>`;const s=baseNet+r*I.size;tr+=`<tr class="${r===idx?'me':''}"><td>${comma(r+1)}番目${r===idx?'（例のIP）':''}</td><td>${ipStr(s)}/${I.p}</td><td>${I.p===32?ipStr(s):I.p===31?`${ipStr(s)} 〜 ${ipStr(s+1)}`:`${ipStr(s+1)} 〜 ${ipStr(s+I.size-2)}`}</td><td>${I.p>30?'なし':ipStr(s+I.size-1)}</td></tr>`;prev=r}
   $('s5Body').innerHTML=`
@@ -1270,10 +1259,7 @@ function r5(I){
     <div class="legend" style="margin-top:12px"><span><i class="lg-net"></i>分割前のネットワーク部 ${B}ビット</span><span><i class="lg-borrow"></i>借りたビット ${bw}ビット（分割後 − 分割前）</span><span><i class="lg-host"></i>ホスト部 ${I.hb}ビット</span></div></div>
   <div class="formula" id="s5Formula"><span class="term"><small>借りたビット（分割後 − 分割前）</small>${I.p} − ${B} = ${bw}ビット</span><span class="arrow">→</span><span class="term"><small>区画の数</small><span class="hl">${sup(2,bw)} = ${comma(count)}個</span></span><span class="arrow">／</span><span class="term"><small>1区画で使える台数</small>${sup(2,I.hb)}${I.p>30?'':' − 2'} = ${comma(I.usable)}台</span></div>
   <div class="actions jump"><button type="button" class="btn" data-go="s3Formula">↑ 1区画で使える台数の計算式（ステップ4）を見る</button></div>
-  <div class="fig"><p class="fig-title">分割前 ${ipStr(baseNet)}/${B} を、分割後 /${I.p} の区画 ${comma(count)}個に分けたところ${per>1?`（1目盛り = ${comma(per)}区画）`:''}</p>
-    <div class="ruler-wrap" style="padding-top:8px"><div class="ruler">${segs}</div><span class="tick" style="left:0;transform:none">${ipStr(baseNet)}</span><span class="tick" style="left:100%;transform:translateX(-100%)">${ipStr(baseNet+2**(32-B)-1)}</span></div>
-    <div class="legend" style="margin-top:8px"><span class="t-net"><i class="lg-net"></i>例のIPの区画（${comma(idx+1)}番目）</span></div></div>
-  <div class="tbl-wrap"><table><thead><tr><th>何番目</th><th>区画（ネットワーク）</th><th>使えるIPの範囲</th><th>ブロードキャスト</th></tr></thead><tbody>${tr}</tbody></table></div>`;
+  <div class="tbl-wrap" style="margin-top:32px"><table><thead><tr><th>何番目</th><th>区画（ネットワーク）</th><th>使えるIPの範囲</th><th>ブロードキャスト</th></tr></thead><tbody>${tr}</tbody></table></div>`;
 }
 
 function r7(I){
