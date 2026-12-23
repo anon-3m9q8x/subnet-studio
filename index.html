@@ -534,20 +534,6 @@ code.v6 .dc{color:var(--accent);font-weight:700}
 button.rung:hover{border-color:var(--fg)}
 
 /* dots */
-.dots{display:grid;gap:4px;margin-top:8px}
-.dot{aspect-ratio:1;border-radius:3px;background:var(--host);border:0;padding:0;min-width:0}
-.dot.res{background:var(--accent-soft);border:1.5px dashed var(--accent)}
-.dot.me{background:var(--fg)}
-.dot.sel{outline:2px solid var(--fg);outline-offset:1px}
-.dot{display:grid;place-items:center;font:inherit}
-.dot span{font-size:11px;line-height:1;font-variant-numeric:tabular-nums;color:var(--host-fg);pointer-events:none}
-.dot.me span{color:var(--bg);font-weight:700}
-.dot.res span{color:var(--accent);font-weight:700}
-@media(max-width:640px){.dots.lbl{grid-template-columns:repeat(8,minmax(0,1fr))!important;max-width:none!important}.dots.lbl .dot span{font-size:10.5px}}
-.dot.part{border:1.5px dashed var(--accent)}
-@media(max-width:640px){.dot span{font-size:9.5px}.dots.many .dot span{display:none}.dots.m8{grid-template-columns:repeat(8,minmax(0,1fr))!important;max-width:none!important}.dots.m8 .dot span{font-size:12px}}
-.dot-read{font-size:15px;min-height:1.8em;margin-top:12px;font-variant-numeric:tabular-nums}
-.dot-read b{font-weight:700}
 .count-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:15px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--panel);font-variant-numeric:tabular-nums}
 .chip.res{background:none;border:1.5px dashed var(--muted)}
@@ -560,7 +546,6 @@ button.rung:hover{border-color:var(--fg)}
 .count-line .chip.res{color:var(--accent);font-weight:700}
 .count-line .chip.use{color:var(--host-fg);font-weight:700}
 .sw-me{background:var(--fg)}
-.dot-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .rd{display:inline-flex;align-items:center;gap:8px;font-weight:500}
 .rd-me{color:var(--fg)}.rd-use{color:var(--host-fg)}.rd-res{color:var(--accent)}
 .t-net,.t-res{color:var(--accent)}.t-host{color:var(--host-fg)}
@@ -762,18 +747,11 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 
 <section class="ch" id="s3">
   <div class="ch-num">ステップ 3</div>
-  <h2>サブネットマスクからホスト台数を算出</h2>
   <div class="formula" id="s3Formula"></div>
   <div class="actions jump"><button type="button" class="btn" data-go="s6Formula" data-fb="s6">↓ ステップ6（台数から逆算）へ</button></div>
   <div class="fig">
     <p class="fig-title">ホスト部のビット数と区画の大きさ（押すと/の数字が変わります）</p>
     <div class="ladder" id="s3Ladder"></div>
-  </div>
-  <div class="fig">
-    <p class="fig-title" id="s3DotTitle"></p>
-    <div class="dots" id="s3Dots"></div>
-    <div class="dot-read" id="s3Read" aria-live="polite"></div>
-    <div class="count-line" id="s3Count"></div>
   </div>
   <div class="note"><b class="lbl">なぜ2個引くの？</b>先頭（ホスト部が全部0）は「区画そのものの名前」＝ネットワークアドレス、末尾（ホスト部が全部1）は「区画の全員に一斉送信する宛先」＝ブロードキャストアドレスとして予約されているからです。</div>
 </section>
@@ -1083,22 +1061,11 @@ function r2(I){
 function routerSVG(loop){return `<svg class="rt${loop?' rt-wide':''}" viewBox="0 0 ${loop?116:100} 80" aria-hidden="true"><ellipse class="rt-shadow" cx="50" cy="68" rx="38" ry="6"/><path class="rt-body" d="M10 24V52A40 13 0 0 0 90 52V24"/><path class="rt-band" d="M10 40A40 13 0 0 0 90 40"/><ellipse class="rt-top" cx="50" cy="24" rx="40" ry="13"/><g class="rt-ar"><line x1="18" y1="24" x2="33" y2="24"/><polygon points="40,24 32,19.5 32,28.5"/><line x1="82" y1="24" x2="67" y2="24"/><polygon points="60,24 68,19.5 68,28.5"/><line x1="50" y1="22" x2="50" y2="17"/><polygon points="50,11 45.5,17.5 54.5,17.5"/><line x1="50" y1="26" x2="50" y2="31"/><polygon points="50,37 45.5,30.5 54.5,30.5"/></g><circle class="rt-led on" cx="22" cy="55" r="2.4"/><circle class="rt-led" cx="30" cy="57.5" r="2.4"/><rect class="rt-port" x="62" y="53" width="9" height="6" rx="1"/><rect class="rt-port" x="74" y="50" width="9" height="6" rx="1"/>${loop?'<path class="rt-loop" d="M90 34C112 34 112 58 92 58"/><polygon class="rt-loop-h" points="89,58 97,53.5 97,62.5"/>':''}</svg>`}
 function routerNode(name,intf,ip,loop){return `<div class="rnode">${routerSVG(loop)}<b>${name}</b><span class="intf">${intf}</span><span class="rip">${ip}</span></div>`}
 function lastOct(v,p){return `<div class="oct"><div class="oct-head"><span>第4オクテット（第1〜3はすべてネットワーク部）</span><b>${v&255}</b></div><div class="bits">${W.map((w,j)=>{const n=24+j,bit=(v>>>(31-n))&1;return `<span class="bit ${n<p?'net':'host'}${n===p-1?' cut':''}">${bit}</span>`}).join('')}</div></div>`}
-let dotSel=null;
 function r3(I){
   $('s3Formula').innerHTML=`<span class="term"><small>ホスト部</small>32 − ${I.p} = ${I.hb}ビット</span><span class="arrow">→</span><span class="term"><small>区画の大きさ</small>${sup(2,I.hb)} = ${comma(I.size)}個</span><span class="arrow">→</span><span class="term"><small>使える台数</small><span class="hl">${comma(I.size)} − 2 = ${comma(I.usable)}台</span></span>`;
   const lo=Math.max(2,I.hb-4),hi=Math.min(32-MINP,I.hb+2);
   $('s3Ladder').innerHTML=Array.from({length:hi-lo+1},(_,i)=>{const n=lo+i;return `<button type="button" class="rung${n===I.hb?' now':''}" data-hb="${n}"><span>ホスト部 ${n}ビット ・ /${32-n}</span><b>${comma(2**n)}個</b><em>使える ${comma(2**n-2)}台</em></button>`}).join('');
-  const cells=Math.min(I.size,256),per=I.size/cells,cols=Math.min(cells,16);
-  const meIdx=Math.floor((I.ip-I.net)/per);
-  $('s3DotTitle').innerHTML=per===1?`区画 ${ipStr(I.net)}/${I.p} のホスト部の値（0〜${comma(I.size-1)}）を、1マス1個で表示（マスを押すと2進数もわかります）`:`区画 ${ipStr(I.net)}/${I.p} のホスト部の値（0〜${comma(I.size-1)}）を256マスで表示（1マス = ${comma(per)}個${I.p>=20?'。マスの数字は、そのマスの先頭のホスト部の値':''}）`;
-  const box=$('s3Dots');const lab=per>1&&I.p>=20;box.classList.toggle('many',cells>64&&!lab);box.classList.toggle('lbl',lab);box.classList.toggle('m8',cols===16&&cells<=64);box.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;box.style.maxWidth=Math.min(680,cols*48)+'px';
-  if(dotSel!==null&&dotSel>=cells)dotSel=null;
-  box.innerHTML=Array.from({length:cells},(_,i)=>{const res=per===1&&(i===0||i===cells-1);return `<button type="button" class="dot${res?' res':''}${lab&&(i===0||i===cells-1)?' part':''}${i===meIdx?' me':''}${i===dotSel?' sel':''}" data-dot="${i}" aria-label="${dotLabel(I,i,per,true)}">${per===1?`<span>${i}</span>`:lab?`<span>${comma(i*per)}</span>`:''}</button>`}).join('');
-  $('s3Read').innerHTML=dotSel===null?`<span class="rd rd-me"><i class="sw sw-me"></i>黒いマス：例のIPのホスト部 <b>${comma(I.ip-I.net)}</b>${per===1?`（${hbin(I.ip-I.net,I.hb)}）`:' を含むマス'}</span><span class="rd rd-use"><i class="sw sw-use"></i>グレーのマス：機器に使えるアドレス</span>${per===1?'<span class="rd rd-res"><i class="sw sw-res"></i>青い点線のマス：ネットワークとブロードキャスト（機器に使えない）</span>':''}${per>1&&I.p>=20?'<span class="rd rd-res"><i class="sw sw-res"></i>青い点線の枠：ネットワーク（先頭のマス）とブロードキャスト（末尾のマス）を含むマス</span>':''}`:dotLabel(I,dotSel,per,false);
-  $('s3Count').innerHTML=`<span class="chip res"><i class="sw sw-res"></i>ネットワーク 1</span>＋<span class="chip use"><i class="sw sw-use"></i>使える ${comma(I.usable)}</span>＋<span class="chip res"><i class="sw sw-res"></i>ブロードキャスト 1</span>＝<span class="chip tot">${comma(I.size)}個</span>${per===1||I.p>=20?'':`<span class="cap" style="width:100%;margin:0">↑ この図は1マスに複数のアドレスをまとめているので、点線のマスは表示していません。</span>`}`;
 }
-function hbin(v,hb){return v.toString(2).padStart(hb,'0')}
-function dotLabel(I,i,per,plain){if(per===1){const a=I.net+i;const kind=i===0?'ネットワークアドレス（ホスト部が全部0・機器には使えない）':i===I.size-1?'ブロードキャストアドレス（ホスト部が全部1・機器には使えない）':'機器に使えるアドレス';const me=a===I.ip?'・例のIP':'';const cl=a===I.ip?'me':(i===0||i===I.size-1)?'res':'use';const t=`ホスト部 ${i}（2進数 ${hbin(i,I.hb)}）`;return plain?`${t} ${kind}${me}`:`<span class="rd rd-${cl}"><i class="sw sw-${cl}"></i><b>${t}</b> … ${kind}${me}</span>`}const st0=i*per,en=st0+per-1;const t=`ホスト部 ${comma(st0)}〜${comma(en)}`;return plain?t:`<b>${t}</b>（${comma(per)}個）`}
 let blkSel=null,blkKey='';
 function r4(I){
   const k=I.k,v=I.o[k],q=Math.floor(v/I.inc),nv=q*I.inc,right=k<3;
@@ -1222,19 +1189,18 @@ function drawQ(state){
 function check(give){const raw=give?'':$('qIn').value;const v=norm(raw);let ok=false;if(!give){if(Q.ans.startsWith('/'))ok=v===Q.ans||'/'+v===Q.ans;else ok=v===Q.ans;}score.n++;if(ok)score.ok++;drawQ({ok,raw});}
 
 /* ---- events ---- */
-function setP(p){st.p=Math.max(MINP,Math.min(MAXP,p));dotSel=null;render();}
+function setP(p){st.p=Math.max(MINP,Math.min(MAXP,p));render();}
 $('pfxMinus').onclick=()=>setP(st.p-1);$('pfxPlus').onclick=()=>setP(st.p+1);$('pfxRange').oninput=e=>setP(+e.target.value);
-$('ipIn').addEventListener('input',e=>{const v=ipToInt(e.target.value);if(v===null){e.target.setAttribute('aria-invalid','true');$('ipErr').textContent='0〜255の数字を4つ「.」で区切って入力してください（例：192.168.10.77）。';return;}e.target.removeAttribute('aria-invalid');$('ipErr').textContent='';st.ip=v;dotSel=null;render();});
+$('ipIn').addEventListener('input',e=>{const v=ipToInt(e.target.value);if(v===null){e.target.setAttribute('aria-invalid','true');$('ipErr').textContent='0〜255の数字を4つ「.」で区切って入力してください（例：192.168.10.77）。';return;}e.target.removeAttribute('aria-invalid');$('ipErr').textContent='';st.ip=v;render();});
 $('ipIn').addEventListener('blur',()=>{if(ipToInt($('ipIn').value)!==null)$('ipIn').value=ipStr(st.ip)});
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,tr[data-cp]');if(!t)return;
-  if(t.dataset.ip){st.ip=ipToInt(t.dataset.ip);$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value=t.dataset.ip;dotSel=null;render();return;}
+  if(t.dataset.ip){st.ip=ipToInt(t.dataset.ip);$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value=t.dataset.ip;render();return;}
   if(t.dataset.go){const el=$(t.dataset.go)||$(t.dataset.fb||'s5');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return;}
   if(t.dataset.flip!==undefined){st.ip=(st.ip^(2**(31-(+t.dataset.flip))))>>>0;render();const b=document.querySelector(`[data-flip="${t.dataset.flip}"]`);if(b)b.focus();return;}
   if(t.dataset.cut!==undefined){setP(+t.dataset.cut+1);const b=document.querySelector(`[data-cut="${t.dataset.cut}"]`);if(b)b.focus();return;}
   if(t.dataset.hb){setP(32-(+t.dataset.hb));return;}
   if(t.dataset.blk!==undefined){const i=+t.dataset.blk,inBl=!!t.closest('#s4Blocks');blkSel=i;r4(info(st.ip,st.p));if(inBl){const b=document.querySelector(`#s4Blocks [data-blk="${i}"]`);if(b)b.focus();}return;}
-  if(t.dataset.dot!==undefined){dotSel=+t.dataset.dot;r3(info(st.ip,st.p));const b=document.querySelector(`[data-dot="${dotSel}"]`);if(b)b.focus();return;}
   if(t.dataset.base){st.base=+t.dataset.base;r5(info(st.ip,st.p));return;}
   if(t.dataset.g){st.grow=+t.dataset.g;$('growIn').value=st.grow;r6();save();return;}
   if(t.dataset.h){st.hosts=+t.dataset.h;$('hostIn').value=st.hosts;r6();save();return;}
@@ -1243,14 +1209,14 @@ document.addEventListener('click',e=>{
   if(t.id==='qCheck'){check(false);return;}
   if(t.id==='qGive'){check(true);return;}
   if(t.id==='qNext'){newQ();$('qIn').focus();return;}
-  if(t.id==='qShow'){st.ip=Q.ip;st.p=Q.p;if(Q.base)st.base=Q.base;dotSel=null;render();$(Q.type==='wild'||Q.type==='wild2p'?'s7':Q.type==='count'?'s5':Q.type==='hosts'||Q.type==='prefix'?'s3':Q.type==='mask'?'s2':'s4').scrollIntoView({behavior:'smooth'});return;}
+  if(t.id==='qShow'){st.ip=Q.ip;st.p=Q.p;if(Q.base)st.base=Q.base;render();$(Q.type==='wild'||Q.type==='wild2p'?'s7':Q.type==='count'?'s5':Q.type==='hosts'||Q.type==='prefix'?'s3':Q.type==='mask'?'s2':'s4').scrollIntoView({behavior:'smooth'});return;}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='qIn'){check(false);}else if(e.target.dataset&&e.target.dataset.cp){setP(+e.target.dataset.cp);}}});
 $('growIn').addEventListener('input',e=>{st.grow=e.target.value===''?NaN:Number(e.target.value);r6();if(okGrow(st.grow))save();});
 $('hostIn').addEventListener('input',e=>{st.hosts=e.target.value===''?NaN:Number(e.target.value);r6();if(Number.isInteger(st.hosts))save();});
 $('themeBtn').onclick=()=>{const cur=st.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');st.theme=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=st.theme;save();};
 
-$('ipZero').onclick=()=>{st.ip=0;$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value='0.0.0.0';dotSel=null;render();};
+$('ipZero').onclick=()=>{st.ip=0;$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value='0.0.0.0';render();};
 $('hostIn').value=st.hosts;$('growIn').value=st.grow;
 render();newQ();
 /* sidebar */
