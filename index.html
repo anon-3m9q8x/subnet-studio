@@ -80,8 +80,7 @@ sup{font-size:.6em;line-height:0}
 .lg-res{border:1.5px dashed var(--accent);background:var(--accent-soft)}
 
 /* chapters */
-.ch{padding-block:88px 8px}
-main>.ch:first-child{padding-top:56px}
+.ch{padding-block:14px 8px;scroll-margin-top:-17px} /* 移動したとき、区切り線が上のバーの線に重なる */
 .ch+.ch{border-top:1px solid var(--line);margin-top:72px}
 .ch-num{font-size:13px;letter-spacing:.14em;color:var(--muted)}
 .ch h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.6vw,40px);line-height:1.4;margin:8px 0 16px;max-width:20em;word-break:auto-phrase;text-wrap:balance}
@@ -323,8 +322,10 @@ body[data-ver="4"] .v6,body[data-ver="6"] .v4{display:none!important}
 .ver-side button{flex:1;padding:6px 8px}
 /* 切り替え後に先頭へ来る IPv6 ステップ1は、上の区切り線と余白を付けない */
 .ch+#v6s1{border-top:0;margin-top:0}
-#s1.ch,#v6s1.ch{padding-top:24px}
+#s1.ch,#v6s1.ch{padding-top:14px}
 
+/* 最後のステップが短くても、見出しが上のバーの線にそろう所までスクロールできるようにする */
+#s10,#v6s11{min-height:calc(100vh - var(--ctl-h,130px))}
 /* layout + sidebar */
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:1360px}
 .layout>main{min-width:0}
@@ -671,7 +672,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   .octets>.oct:not(:last-child)::after{right:-17px}
   .and-oct>div:not(:last-child)::after{right:-16px}
   .oct{padding:6px 6px 10px}
-  .ch{padding-block:64px 4px}.ch+.ch{margin-top:48px}
+  .ch{padding-block:12px 4px}.ch+.ch{margin-top:48px}
   .and-row{grid-template-columns:1fr;gap:6px}
   .range{grid-template-columns:1fr}
   .r-use .r-mid{display:none}
