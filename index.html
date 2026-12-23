@@ -43,11 +43,6 @@ sup{font-size:.6em;line-height:0}
 .wrap{max-width:1360px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
 /* header + hero */
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
-.brand{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.04em}
-.brand span{color:var(--accent)}
-.brand small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
-.icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:none}
 .hero{padding-block:13vh 7vh}
 .eyebrow{font-size:13px;letter-spacing:.12em;color:var(--muted)}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,6vw,62px);line-height:1.3;letter-spacing:-.01em;margin:14px 0 24px;max-width:14em;word-break:auto-phrase;text-wrap:balance}
@@ -314,19 +309,21 @@ body[data-ver="4"] .v6,body[data-ver="6"] .v4{display:none!important}
 .ver{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .ver button{min-height:44px;padding:6px 20px;border:0;border-radius:999px;background:none;font-size:15px;font-weight:700;color:var(--muted)}
 .ver button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
-.ver-top{margin-left:auto}
+/* 横のステップ一覧が隠れる幅でだけ、切り替えを上に出す */
+.ver-bar{display:none;padding-block:12px}
+@media(max-width:1000px){.ver-bar{display:block}.ver-top{display:flex}.ver-top button{flex:1}}
 .ver-side{display:flex;margin-bottom:16px}
 .ver-side button{flex:1;padding:6px 8px}
-@media(max-width:640px){.top{flex-wrap:wrap}.ver-top{order:3;width:100%;display:flex}.ver-top button{flex:1}}
 /* 切り替え後に先頭へ来る IPv6 ステップ1は、上の区切り線と余白を付けない */
 .ch+#v6s1{border-top:0;margin-top:0}
+#s1.ch,#v6s1.ch{padding-top:24px}
 .v6-now{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0;font-size:14px;color:var(--muted)}
 .v6-now code{color:var(--fg)}
 
 /* layout + sidebar */
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:1360px}
 .layout>main{min-width:0}
-.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--ctl-h,130px) + 24px);align-self:start;padding-top:72px;max-height:calc(100vh - var(--ctl-h,130px) - 24px);overflow:auto}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--ctl-h,130px));align-self:start;padding-top:16px;max-height:calc(100vh - var(--ctl-h,130px));overflow:auto}
 .side-h{font-size:12.5px;letter-spacing:.14em;color:var(--muted);margin:0 0 10px}
 .side ol{list-style:none;margin:0;padding:0;position:relative}
 .side ol::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:1px;background:var(--line)}
@@ -680,13 +677,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </head>
 <body data-ver="4">
 
-<div class="wrap">
-  <header class="top">
-    <div class="brand">SUBNET <span>STUDIO</span><small>IPアドレスの区画と台数を、図で学ぶ</small></div>
-    <div class="ver ver-top" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div>
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="明るい表示と暗い表示を切り替える">◐</button>
-  </header>
-</div>
+<div class="wrap ver-bar"><div class="ver ver-top" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div></div>
 
 <div class="ctl v4" role="region" aria-label="例のIPアドレスと/の数字">
   <div class="wrap ctl-in">
@@ -1255,7 +1246,6 @@ $('baseIn').addEventListener('input',e=>{const b=e.target.value===''?NaN:Number(
   if(okBase(b,st.p)){st.base=b;r5(info(st.ip,st.p));}
   else $('s5Body').innerHTML=`<p class="note">分割前は、分割後の /${st.p} より小さい <b>1〜${st.p-1}</b> の数字を入れてください。</p>`;});
 $('hostIn').addEventListener('input',e=>{st.hosts=e.target.value===''?NaN:Number(e.target.value);r6();if(Number.isInteger(st.hosts))save();});
-$('themeBtn').onclick=()=>{const cur=st.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');st.theme=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=st.theme;save();};
 
 $('ipZero').onclick=()=>{st.ip=0;$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value='0.0.0.0';render();};
 $('hostIn').value=st.hosts;$('growIn').value=st.grow;
