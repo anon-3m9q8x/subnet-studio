@@ -176,7 +176,6 @@ button.bit:hover{filter:brightness(.95)}
 .link span{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
 .blk-cap{margin:22px 0 8px;font-size:13.5px;color:var(--muted)}
 .blk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:340px;overflow:auto;padding:2px}
-.blk-list.w{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
 .blk{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:6px;padding:5px 4px;font-variant-numeric:tabular-nums;line-height:1.35;background:var(--panel,transparent)}
 .blk small{font-size:11px;color:var(--muted)}
 .blk b{font-weight:500;font-size:14.5px;white-space:nowrap}
@@ -225,8 +224,6 @@ button.blk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .q4-tbl td,.q4-tbl th{text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .q4-tbl td.on{background:var(--accent-soft);color:var(--accent);font-weight:700;outline:2px solid var(--accent);outline-offset:-2px}
 .q4-tbl tr.me th{color:var(--accent)}
-.q4-alt{margin-top:28px}
-.q4-alt .calc-steps{margin-top:8px}
 @media(max-width:640px){.q4-d{width:19px;height:28px;font-size:14px}}
 @media(max-width:640px){.range.r6-range{grid-template-columns:1fr}.r6-row{grid-template-columns:1fr;gap:4px}.r6-f{grid-template-columns:repeat(4,minmax(0,1fr))}.r6-bits .bits{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:860px){.special{grid-template-columns:1fr}}
@@ -1011,9 +1008,6 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <div class="tbl-wrap"><table class="q4-tbl" id="q4Tbl"></table></div>
     <p class="cap">元のけたの値が入っている組を選ぶと、その組の左端が先頭、右端が末尾です。IPv4の「256 − マスク」の区切りを、1けた（0〜f の16通り）の中でやっているのと同じです。</p>
   </div>
-  <details class="gloss q4-alt"><summary>別の方法：16ビット（フィールド）単位で、10進数の割り算で計算する</summary>
-  <ol class="calc-steps v6-calc r6-steps" id="r6Steps"></ol>
-  </details>
 </section>
 <section class="ch v6" id="v6s10">
   <div class="ch-num">IPv6　ステップ 10</div>
@@ -1111,11 +1105,10 @@ function r3(I){
   const lo=Math.max(0,I.hb-4),hi=Math.min(32-MINP,I.hb+2);
   $('s3Ladder').innerHTML=Array.from({length:hi-lo+1},(_,i)=>{const n=lo+i;return `<button type="button" class="rung${n===I.hb?' now':''}" data-hb="${n}"><span>ホスト部 ${n}ビット ・ /${32-n}</span><b>${comma(2**n)}個</b><em>使える ${comma(usableOf(32-n))}台</em></button>`}).join('');
 }
-// blkAll：区画が多いとき（17個以上）に、省略せず全部並べているか
-let blkSel=null,blkKey='',blkAll=false;
+let blkSel=null,blkKey='';
 function r4(I){
   const k=I.k,v=I.o[k],q=Math.floor(v/I.inc),nv=q*I.inc,right=k<3;
-  const key=I.p+':'+I.net;if(key!==blkKey){blkSel=null;blkAll=false;blkKey=key}
+  const key=I.p+':'+I.net;if(key!==blkKey){blkSel=null;blkKey=key}
   const sq=blkSel===null?q:blkSel,sNet=I.net+(sq-q)*I.size,sBc=sNet+I.size-1;
   const m=I.mo[k];
   const why256=`<div class="why256" role="img" aria-label="8ビットの重みを全部足すと255で、これが数値の最大。0〜255の総数は256個。256からマスク${m}を引いた${I.inc}が1区画分">
@@ -1134,15 +1127,15 @@ function r4(I){
   <li>${right?'それより右のオクテットを、先頭は0、末尾は255にします。':''}末尾は「次の区画の先頭 − 1」です。<span class="eq">${I.p>30?`先頭 ${ipStr(I.net)} ／ 末尾 ${ipStr(I.bc)}`:`ネットワーク ${ipStr(I.net)} ／ ブロードキャスト ${ipStr(I.bc)}`}</span></li>`;
   const n=256/I.inc;
   $('s4RulerTitle').textContent=`第${k+1}オクテット（0〜255）を ${I.inc} ずつ区切った ${comma(n)}個の区画`;
-  const many=n>16,short=many&&!blkAll;
-  $('s4BlkCap').innerHTML=`区切りごとの範囲（第${k+1}オクテットの値）。青い枠が例のIP ${v} の入る区画です。区画を押すと、その範囲を下の結果に表示します。${many?` <button type="button" class="zero-btn" data-blkall="${short?1:0}">${short?`${comma(n)}個すべて表示`:'例のIPの前後だけ表示'}</button>`:''}`;
-  const bl=$('s4Blocks');bl.classList.toggle('w',I.inc<4&&!short);
+  const short=n>16; // 区画が多いときは、例のIPの前後だけ並べる
+  $('s4BlkCap').textContent=`区切りごとの範囲（第${k+1}オクテットの値）。青い枠が例のIP ${v} の入る区画です。区画を押すと、その範囲を下の結果に表示します。`;
+  const bl=$('s4Blocks');
   const cell=i=>{const a=i*I.inc,b=a+I.inc-1;return `<button type="button" class="blk${i===q?' hit':''}${i===sq?' sel':''}" data-blk="${i}" aria-pressed="${i===sq}"${i===q?' id="s4BlkHit"':''}><small>${i+1}番目${i===q?'・例のIP':''}</small><b>${I.inc===1?a:`${a}〜${b}`}</b></button>`};
   if(short){
     // 256個に分かれるとき（/24・/32 など）は、例のIPの前後1つと、選んだ区画だけ
     const only=I.inc===1;
     const ids=[...new Set(only?[q-1,q,q+1,sq]:[0,1,q-2,q-1,q,q+1,q+2,sq-1,sq,sq+1,n-1])].filter(x=>x>=0&&x<n).sort((x,y)=>x-y);
-    let prev=only?ids[0]-1:-1;bl.innerHTML=ids.map(i=>{const d=i-prev-1,g=d===1?cell(i-1):d>1?`<button type="button" class="blk gap" data-blkall="1" aria-label="省略した${d}個を含めて、すべて表示">⋯<small>${d}個 省略</small></button>`:'';prev=i;return g+cell(i)}).join('');
+    let prev=only?ids[0]-1:-1;bl.innerHTML=ids.map(i=>{const d=i-prev-1,g=d===1?cell(i-1):d>1?`<div class="blk gap" aria-hidden="true">⋯<small>${d}個 省略</small></div>`:'';prev=i;return g+cell(i)}).join('');
   }else bl.innerHTML=Array.from({length:n},(_,i)=>cell(i)).join('');
   const hb=$('s4BlkHit');if(hb&&blkSel===null)bl.scrollTop=Math.max(0,hb.offsetTop-bl.offsetTop-bl.clientHeight/2);
   $('s4RangeTitle').innerHTML=`結果：${comma(sq+1)}番目の区画の範囲${sq===q?'（例のIPが入る区画）':` <button type="button" class="zero-btn" data-blk="${q}">例のIPの区画に戻す</button>`}`;
@@ -1252,7 +1245,6 @@ document.addEventListener('click',e=>{
   if(t.dataset.flipbit!==undefined){const n=+t.dataset.flipbit,i=[...document.querySelectorAll('#s7Bits [data-flipbit]')].indexOf(t);setP(n<st.p?n:n+1);const b=document.querySelectorAll('#s7Bits [data-flipbit]')[i];if(b)b.focus();return;}
   if(t.dataset.cut!==undefined){const box=t.closest('.octets').id;setP(+t.dataset.cut+1);const b=document.querySelector(`#${box} [data-cut="${t.dataset.cut}"]`);if(b)b.focus();return;}
   if(t.dataset.hb){setP(32-(+t.dataset.hb));return;}
-  if(t.dataset.blkall!==undefined){blkAll=t.dataset.blkall==='1';r4(info(st.ip,st.p));const b=document.querySelector('#s4BlkCap [data-blkall]');if(b)b.focus();return;}
   if(t.dataset.blk!==undefined){const i=+t.dataset.blk,inBl=!!t.closest('#s4Blocks');blkSel=i;r4(info(st.ip,st.p));if(inBl){const b=document.querySelector(`#s4Blocks [data-blk="${i}"]`);if(b)b.focus();}return;}
   if(t.dataset.g){st.grow=+t.dataset.g;$('growIn').value=st.grow;r6();save();return;}
   if(t.dataset.h){st.hosts=+t.dataset.h;$('hostIn').value=st.hosts;r6();save();return;}
@@ -1393,22 +1385,6 @@ function render(){
   const n=g[df],idx=Math.floor(n/bs),a=idx*bs,z=a+bs-1;
   const netG=g.map((v,i)=>i<df?v:i===df?a:0),lastG=g.map((v,i)=>i<df?v:i===df?z:0xffff);
   const hostBits=128-p;
-  const fldMark=(arr,hi)=>arr.map((v,i)=>i<df||(i===df&&!r)?`<i>${hex4(v)}</i>`:i===df?`<span class="hl">${hex4(v)}</span>`:`<u>${hex4(v)}</u>`).join(':');
-  let h='';
-  if(r){
-    const m=(0xffff<<(16-r))&0xffff;
-    h+=`<li>${p} ÷ 16 = ${q} あまり ${r} なので、境界線は<b>第${q+1}フィールドの上位${r}ビット目のあと</b>にあります。このフィールドのマスクは <b>${hex4(m)}</b>（10進数で ${cm(m)}）なので、区画は<b>${cm(bs)}ずつ</b>（16進数で ${hx(bs)} ずつ）区切られています。<span class="eq">65,536 − ${cm(m)} = ${cm(bs)}</span><small>IPv4のステップ3の「256 − マスク」と同じ考え方です。1フィールドは16ビットなので 256 ではなく 2<sup>16</sup> = 65,536（16進数で 10000）から引きます。16進数のまま書くと 10000 − ${hx(m)} = ${hx(bs)} です。</small></li>`;
-    h+=`<li>例のアドレスの第${q+1}フィールド <b>${hex4(n)}</b>（10進数で ${cm(n)}）を ${cm(bs)} で割り、あまりを捨てて ${cm(bs)} を掛け直します。これが区画の先頭です。<span class="eq">${cm(n)} ÷ ${cm(bs)} = ${cm(idx)} あまり ${cm(n%bs)} → ${cm(idx)} × ${cm(bs)} = <b>${cm(a)}</b>（16進数で <b>${hex4(a)}</b>）</span>${r%4===0?`<small>${r}ビットは4の倍数なので、16進数の<b>上位${r/4}けたをそのまま残し、残り${4-r/4}けたを0</b>にしても同じ結果になります（${hex4(n)} → ${hex4(a)}）。</small>`:`<small>${r}ビットは4の倍数ではないので、16進数の1けたの途中に境界線があります。このときは10進数に直して割り算するか、下の2進数で確かめます。</small>`}</li>`;
-    h+=`<li>このフィールドの末尾は「次の区画の先頭 − 1」です。それより右のフィールドは、先頭は<b>0000</b>、末尾は<b>ffff</b>にします。<span class="eq">${cm(a)} + ${cm(bs)} − 1 = ${cm(z)}（16進数で <b>${hex4(z)}</b>）</span><span class="eq">先頭：${fldMark(netG)}</span><span class="eq">末尾：${fldMark(lastG)}</span></li>`;
-  }else if(p<128){
-    h+=`<li>${p} ÷ 16 = ${q} あまり 0 なので、境界線は<b>第${q}フィールドと第${q+1}フィールドの切れ目</b>にあります。割り算はいりません。<span class="eq">${q}フィールド × 16ビット = ${p}ビット</span></li>`;
-    h+=`<li>第${q}フィールドまでをそのまま書き写します。第${q}フィールドの値が1つ違えば別の区画です（1増やすと次の区画）。<span class="eq">${g.slice(0,q).map(v=>`<i>${hex4(v)}</i>`).join(':')}</span></li>`;
-    h+=`<li>残りのフィールドを、先頭は全部<b>0000</b>、末尾は全部<b>ffff</b>にします。<span class="eq">先頭：${fldMark(netG)}</span><span class="eq">末尾：${fldMark(lastG)}</span></li>`;
-  }else{
-    h+=`<li>/128 は128ビットすべてがネットワーク部です。区画には<b>このアドレス1個だけ</b>が入るので、先頭と末尾は同じです。<span class="eq"><i>${fullForm(g)}</i></span></li>`;
-  }
-  h+=`<li>省略して書くと、区画は次のとおりです。<span class="eq"><b>${compress(netG)}/${p}</b></span><small>先頭 ${compress(netG)} 〜 末尾 ${compress(lastG)}。アドレスの数は 2<sup>${hostBits}</sup> 個です。</small></li>`;
-  $('r6Steps').innerHTML=h;
   renderQ4(g,p);
   // ruler
   $('r6RulerTitle').textContent=r?`第${df+1}フィールド（0000〜ffff）を ${hx(bs)} ずつ（10進数で ${cm(bs)} ずつ）区切った ${cm(cnt)}個の区画`:`第${df+1}フィールド（0000〜ffff）の値1つが1区画（${cm(cnt)}個の区画）`;
