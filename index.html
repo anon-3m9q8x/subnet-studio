@@ -558,8 +558,6 @@ button.rung:hover{border-color:var(--fg)}
 .seg:last-child{border-right:0}
 .seg.hit{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
 .seg.sel{background:var(--accent)}
-.marker{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
-.marker::after{content:"";display:block;width:2px;height:16px;background:var(--accent);margin:2px auto 0}
 .tick{position:absolute;bottom:0;transform:translateX(-50%);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tick.strong{color:var(--accent);font-weight:700}
 .calc-steps{list-style:none;counter-reset:c;padding:0;margin:20px 0;display:grid;gap:14px;max-width:680px}
@@ -643,6 +641,7 @@ details.gloss summary{justify-content:space-between;gap:16px;list-style:none}
 details.gloss summary::-webkit-details-marker{display:none}
 details.gloss summary::after{content:"＋ 開く";flex:none;font-size:13.5px;font-weight:500;color:var(--accent)}
 details.gloss[open] summary::after{content:"− 閉じる"}
+.r6-more[open]{padding-bottom:20px}
 dl.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0 0 16px}
 dl.gl div{border-top:1px solid var(--line);padding:10px 0}
 dl.gl dt{font-weight:700;font-size:15px}
@@ -706,7 +705,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </div>
 
 <div class="layout wrap">
-<nav class="side" id="side" aria-label="ステップ一覧"><div class="ver ver-side" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div><ol class="v4"><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">3</span><span class="st">区画の範囲</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">4</span><span class="st">サブネットマスクからホスト台数を算出</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">5</span><span class="st">台数から逆算</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">6</span><span class="st">サブネット数（分割）</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">8</span><span class="st">練習問題</span></a></li></ol><ol class="v6"><li><a href="#v6s1" data-step="v6s1"><span class="sn">1</span><span class="st">IPv4との違い</span></a></li><li><a href="#v6s2" data-step="v6s2"><span class="sn">2</span><span class="st">アドレスを8つに区切る</span></a></li><li><a href="#v6s3" data-step="v6s3"><span class="sn">3</span><span class="st">省略のルール</span></a></li><li><a href="#v6s4" data-step="v6s4"><span class="sn">4</span><span class="st">なぜ /64 なのか</span></a></li><li><a href="#v6s5" data-step="v6s5"><span class="sn">5</span><span class="st">/48 から /64 を作る</span></a></li><li><a href="#v6s6" data-step="v6s6"><span class="sn">6</span><span class="st">/の数字の使い分け</span></a></li><li><a href="#v6s7" data-step="v6s7"><span class="sn">7</span><span class="st">EUI-64</span></a></li><li><a href="#v6s8" data-step="v6s8"><span class="sn">8</span><span class="st">アドレスの種類</span></a></li><li><a href="#v6s9" data-step="v6s9"><span class="sn">9</span><span class="st">範囲の計算（4で割る）</span></a></li><li><a href="#v6s10" data-step="v6s10"><span class="sn">10</span><span class="st">区画の範囲の結果</span></a></li><li><a href="#v6s11" data-step="v6s11"><span class="sn">11</span><span class="st">2進数で確かめる</span></a></li></ol></nav>
+<nav class="side" id="side" aria-label="ステップ一覧"><div class="ver ver-side" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div><ol class="v4"><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">3</span><span class="st">区画の範囲</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">4</span><span class="st">サブネットマスクからホスト台数を算出</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">5</span><span class="st">台数から逆算</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">6</span><span class="st">サブネット数（分割）</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">8</span><span class="st">練習問題</span></a></li></ol><ol class="v6"><li><a href="#v6s1" data-step="v6s1"><span class="sn">1</span><span class="st">IPv4との違い</span></a></li><li><a href="#v6s2" data-step="v6s2"><span class="sn">2</span><span class="st">アドレスを8つに区切る</span></a></li><li><a href="#v6s3" data-step="v6s3"><span class="sn">3</span><span class="st">省略のルール</span></a></li><li><a href="#v6s4" data-step="v6s4"><span class="sn">4</span><span class="st">なぜ /64 なのか</span></a></li><li><a href="#v6s5" data-step="v6s5"><span class="sn">5</span><span class="st">/48 から /64 を作る</span></a></li><li><a href="#v6s6" data-step="v6s6"><span class="sn">6</span><span class="st">/の数字の使い分け</span></a></li><li><a href="#v6s7" data-step="v6s7"><span class="sn">7</span><span class="st">EUI-64</span></a></li><li><a href="#v6s8" data-step="v6s8"><span class="sn">8</span><span class="st">アドレスの種類</span></a></li><li><a href="#v6s9" data-step="v6s9"><span class="sn">9</span><span class="st">範囲の計算（4で割る）</span></a></li><li><a href="#v6s10" data-step="v6s10"><span class="sn">10</span><span class="st">区画の範囲の結果</span></a></li></ol></nav>
 <button type="button" class="toc-fab" id="tocFab" aria-controls="side" aria-expanded="false">ステップ一覧</button>
 <div class="side-scrim" id="sideScrim" hidden></div>
 <main>
@@ -1013,7 +1012,6 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <div class="ch-num">IPv6　ステップ 10</div>
   <div class="fig">
     <p class="fig-title" id="r6RulerTitle"></p>
-    <div class="ruler-wrap" id="r6Ruler"></div>
     <p class="blk-cap" id="r6BlkCap"></p>
     <div class="blk-list v6b" id="r6Blocks"></div>
   </div>
@@ -1021,14 +1019,11 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <p class="fig-title">結果：この区画の範囲</p>
     <div class="range r6-range" id="r6Range"></div>
   </div>
-</section>
-<section class="ch v6" id="v6s11">
-  <div class="ch-num">IPv6　ステップ 11</div>
-  <div class="fig">
-    <p class="fig-title" id="r6AndTitle"></p>
+  <details class="gloss r6-more" id="r6More"><summary>補足：2進数で確かめる</summary>
+    <p class="fig-title">ネットワーク部より右のビットを全部0にすると先頭、全部1にすると末尾</p>
     <div class="r6-and" id="r6And"></div>
     <p class="cap" id="r6AndCap"></p>
-  </div>
+  </details>
 </section>
 
 
@@ -1386,16 +1381,7 @@ function render(){
   const netG=g.map((v,i)=>i<df?v:i===df?a:0),lastG=g.map((v,i)=>i<df?v:i===df?z:0xffff);
   const hostBits=128-p;
   renderQ4(g,p);
-  // ruler
   $('r6RulerTitle').textContent=r?`第${df+1}フィールド（0000〜ffff）を ${hx(bs)} ずつ（10進数で ${cm(bs)} ずつ）区切った ${cm(cnt)}個の区画`:`第${df+1}フィールド（0000〜ffff）の値1つが1区画（${cm(cnt)}個の区画）`;
-  const drawn=Math.min(cnt,64),per=cnt/drawn,hit=Math.floor(idx/per);
-  const segs=Array.from({length:drawn},(_,i)=>`<div class="seg${i===hit?' hit':''}"></div>`).join('');
-  const pct=x=>(x/65536*100)+'%';let ticks='';
-  if(cnt<=8){for(let i=0;i<=cnt;i++){const x=i*bs;const strong=i===idx||i===idx+1;const al=i===0?';transform:none':i===cnt?';transform:translateX(-100%)':'';ticks+=`<span class="tick${strong?' strong':''}" style="left:${pct(x)}${al}">${i===cnt?'10000':hex4(x)}</span>`}}
-  else{const lp=a/65536*100;const al=lp<12?';transform:none':lp>80?';transform:translateX(-100%)':'';ticks=`<span class="tick strong" style="left:${pct(a)}${al}">${bs===1?hex4(a):`${hex4(a)}〜${hex4(z)}`}</span>`+(lp>=20?`<span class="tick" style="left:0;transform:none">0000</span>`:'')+(lp<=70?`<span class="tick" style="left:100%;transform:translateX(-100%)">ffff</span>`:'')}
-  const mpos=Math.min(94,Math.max(6,(n+.5)/65536*100));
-  const mal=mpos<16?';transform:none':mpos>84?';transform:translateX(-100%)':'';
-  $('r6Ruler').innerHTML=`<span class="marker" style="left:${mpos}%${mal}">例のアドレス：${hex4(n)}</span><div class="ruler">${segs}</div>${ticks}`;
   // block list
   let ids;
   if(cnt<=64)ids=Array.from({length:cnt},(_,i)=>i);
@@ -1421,7 +1407,6 @@ function render(){
     const bitRow=(t,v)=>`<div class="r6-row r6-bits"><div>${t}<small>${hex4(v)}</small></div><div class="bits small">${Array.from({length:16},(_,j)=>{const bit=(v>>(15-j))&1;return `<span class="bit ${j<r?'net':'host'}${j===r-1?' cut':''}">${bit}</span>`}).join('')}</div></div>`;
     and+=`<p class="r6-sub">境界線のある第${q+1}フィールドを2進数で見る（上位${r}ビットがネットワーク部）</p>`+bitRow('アドレス',n)+bitRow('マスク',maskG[q])+bitRow('先頭（残りを0）',a)+bitRow('末尾（残りを1）',z);
   }
-  $('r6AndTitle').textContent='2進数で確かめる：ネットワーク部より右のビットを全部0にすると先頭、全部1にすると末尾';
   $('r6And').innerHTML=and;
   $('r6AndCap').innerHTML=`青＝ネットワーク部、灰色＝それより右のビット${r?'、枠付き＝境界線のあるフィールド':''}。IPv4と同じく、アドレスとマスクを重ねてマスクが1の部分だけを残す（AND演算）と先頭になります。IPv6ではマスクを書かず、/${p} のように/の数字だけで表します。`;
 }
