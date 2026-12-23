@@ -567,6 +567,7 @@ button.rung:hover{border-color:var(--fg)}
 
 /* range bar */
 .range{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);gap:4px;margin:16px 0}
+.range.one{grid-template-columns:1fr}
 .range>div{border-radius:6px;padding:12px;min-width:0}
 .range small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
 .range b{display:block;font-family:var(--serif);font-weight:600;font-size:19px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
@@ -683,7 +684,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <div class="wrap ctl-in">
     <div><label for="ipIn">例のIPアドレス</label><div class="ip-row"><input id="ipIn" class="ip-in" value="192.168.10.77" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="例のIPアドレス"><button type="button" id="ipZero" class="zero-btn" aria-label="例のIPアドレスを0.0.0.0にする">0.0.0.0<em class="lg-x"> にする</em></button><button type="button" class="zero-btn" data-ip="192.168.10.0" aria-label="例のIPアドレスを192.168.10.0にする">192.168.10.0<em class="lg-x"> にする</em></button></div></div>
     <div><label for="pfxRange">/の数字（プレフィックス長）</label>
-      <div class="pfx"><button type="button" class="step-btn" id="pfxMinus" aria-label="/の数字を1減らす">−</button><span class="pfx-val" id="pfxVal">/26</span><button type="button" class="step-btn" id="pfxPlus" aria-label="/の数字を1増やす">＋</button><input type="range" id="pfxRange" min="8" max="30" value="26" aria-label="/の数字"></div></div>
+      <div class="pfx"><button type="button" class="step-btn" id="pfxMinus" aria-label="/の数字を1減らす">−</button><span class="pfx-val" id="pfxVal">/26</span><button type="button" class="step-btn" id="pfxPlus" aria-label="/の数字を1増やす">＋</button><input type="range" id="pfxRange" min="8" max="32" value="26" aria-label="/の数字"></div></div>
     <div class="ctl-sum" id="ctlSum" aria-live="polite"></div>
     <p class="ctl-err" id="ipErr" role="alert"></p>
     <div class="legend"><span class="t-net"><i class="lg-net"></i>ネットワーク部<em class="lg-x">（区画の番号）</em></span><span class="t-host"><i class="lg-host"></i>ホスト部<em class="lg-x">（区画の中の番号）</em></span><span class="t-res"><i class="lg-res"></i><em class="lg-x">機器には</em>使えないアドレス</span></div>
@@ -724,12 +725,12 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 <section class="ch" id="s2">
   <div class="ch-num">ステップ 2</div>
   <div class="fig">
-    <p class="fig-title">特別な区画：/31 と /32（例のIPで表示）</p>
-    <div class="special" id="s2Special"></div>
-  </div>
-  <div class="fig">
     <p class="fig-title">例のIPアドレスに境界線を引く（マスを押すと、そこに境界線が移ります）</p>
     <div class="octets" id="s2Bits"></div>
+  </div>
+  <div class="fig">
+    <p class="fig-title">特別な区画：/31 と /32（例のIPで表示）</p>
+    <div class="special" id="s2Special"></div>
   </div>
   <div class="fig">
     <p class="fig-title">32ビットの内訳</p>
@@ -1003,7 +1004,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 (()=>{
 const $=id=>document.getElementById(id);
 const W=[128,64,32,16,8,4,2,1];
-const MINP=8,MAXP=30,KEY='subnet_studio_v3';
+const MINP=8,MAXP=32,KEY='subnet_studio_v3';
 const comma=n=>Number(n).toLocaleString('ja-JP');
 const sup=(b,e)=>`${b}<sup>${e}</sup>`;
 function toHalf(s){return String(s).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[．。]/g,'.').replace(/／/g,'/')}
@@ -1012,7 +1013,9 @@ const ipStr=v=>[v>>>24,(v>>>16)&255,(v>>>8)&255,v&255].join('.');
 const octs=v=>[v>>>24,(v>>>16)&255,(v>>>8)&255,v&255];
 const maskInt=p=>p===0?0:(0xFFFFFFFF<<(32-p))>>>0;
 const bitsOf=v=>Array.from({length:32},(_,i)=>(v>>>(31-i))&1);
-function info(ip,p){const m=maskInt(p),net=(ip&m)>>>0,size=2**(32-p),bc=net+size-1,hb=32-p,k=Math.floor((p-1)/8),mo=octs(m),inc=256-mo[k];return {ip,p,m,net,size,bc,hb,usable:size-2,k,mo,inc,o:octs(ip),no:octs(net),bo:octs(bc)}}
+// 使える台数。/31 は2個とも、/32 はその1個だけ使える（ネットワークとブロードキャストを予約しない）
+const usableOf=p=>p===32?1:p===31?2:2**(32-p)-2;
+function info(ip,p){const m=maskInt(p),net=(ip&m)>>>0,size=2**(32-p),bc=net+size-1,hb=32-p,k=Math.floor((p-1)/8),mo=octs(m),inc=256-mo[k];return {ip,p,m,net,size,bc,hb,usable:usableOf(p),k,mo,inc,o:octs(ip),no:octs(net),bo:octs(bc)}}
 
 const st={ip:ipToInt('192.168.10.77'),p:26,hosts:50,grow:0,base:null,theme:null};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){if(Number.isInteger(s.ip)&&s.ip>=0&&s.ip<=4294967295)st.ip=s.ip;if(Number.isInteger(s.p)&&s.p>=MINP&&s.p<=MAXP)st.p=s.p;if(Number.isInteger(s.hosts)&&s.hosts>=1)st.hosts=s.hosts;if(Number.isFinite(s.grow)&&s.grow>=0&&s.grow<=1000)st.grow=s.grow;if(s.theme==='light'||s.theme==='dark')st.theme=s.theme;}}catch(e){}
@@ -1048,7 +1051,7 @@ function r1(I){$('s1Bits').innerHTML=octetGrid(I.ip,{click:'flip',weights:true,s
 
 function r2(I){
   $('s2Bits').innerHTML=octetGrid(I.ip,{p:I.p,click:'cut'});
-  $('s2Split').innerHTML=`<div class="s-net" style="flex-grow:${I.p}">ネットワーク部 ${I.p}ビット</div><div class="s-host" style="flex-grow:${I.hb};flex-basis:${I.hb<6?'112px':'0'}">ホスト部 ${I.hb}ビット</div>`;
+  $('s2Split').innerHTML=`<div class="s-net" style="flex-grow:${I.p}">ネットワーク部 ${I.p}ビット</div>${I.hb?`<div class="s-host" style="flex-grow:${I.hb};flex-basis:${I.hb<6?'112px':'0'}">ホスト部 ${I.hb}ビット</div>`:''}`;
   $('s2Mask').innerHTML=octetGrid(I.m,{p:I.p,click:'cut',sum:true});
   const mb=I.mo[I.k],used=W.slice(0,I.p-I.k*8);
   $('s2MaskCap').innerHTML=`マスク = <b class="num">${I.mo.join('.')}</b>。境界線がある第${I.k+1}オクテットは、1が${used.length}個なので ${used.join(' + ')} = ${mb} です。全部1のオクテットは255、全部0のオクテットは0になります。`;
@@ -1061,9 +1064,9 @@ function routerSVG(loop){return `<svg class="rt${loop?' rt-wide':''}" viewBox="0
 function routerNode(name,intf,ip,loop){return `<div class="rnode">${routerSVG(loop)}<b>${name}</b><span class="intf">${intf}</span><span class="rip">${ip}</span></div>`}
 function lastOct(v,p){return `<div class="oct"><div class="oct-head"><span>第4オクテット（第1〜3はすべてネットワーク部）</span><b>${v&255}</b></div><div class="bits">${W.map((w,j)=>{const n=24+j,bit=(v>>>(31-n))&1;return `<span class="bit ${n<p?'net':'host'}${n===p-1?' cut':''}">${bit}</span>`}).join('')}</div></div>`}
 function r3(I){
-  $('s3Formula').innerHTML=`<span class="term"><small>ホスト部</small>32 − ${I.p} = ${I.hb}ビット</span><span class="arrow">→</span><span class="term"><small>区画の大きさ</small>${sup(2,I.hb)} = ${comma(I.size)}個</span><span class="arrow">→</span><span class="term"><small>使える台数</small><span class="hl">${comma(I.size)} − 2 = ${comma(I.usable)}台</span></span>`;
-  const lo=Math.max(2,I.hb-4),hi=Math.min(32-MINP,I.hb+2);
-  $('s3Ladder').innerHTML=Array.from({length:hi-lo+1},(_,i)=>{const n=lo+i;return `<button type="button" class="rung${n===I.hb?' now':''}" data-hb="${n}"><span>ホスト部 ${n}ビット ・ /${32-n}</span><b>${comma(2**n)}個</b><em>使える ${comma(2**n-2)}台</em></button>`}).join('');
+  $('s3Formula').innerHTML=`<span class="term"><small>ホスト部</small>32 − ${I.p} = ${I.hb}ビット</span><span class="arrow">→</span><span class="term"><small>区画の大きさ</small>${sup(2,I.hb)} = ${comma(I.size)}個</span><span class="arrow">→</span><span class="term"><small>使える台数${I.p>30?`（/${I.p} は2を引かない）`:''}</small><span class="hl">${I.p>30?'':`${comma(I.size)} − 2 = `}${comma(I.usable)}台</span></span>`;
+  const lo=Math.max(0,I.hb-4),hi=Math.min(32-MINP,I.hb+2);
+  $('s3Ladder').innerHTML=Array.from({length:hi-lo+1},(_,i)=>{const n=lo+i;return `<button type="button" class="rung${n===I.hb?' now':''}" data-hb="${n}"><span>ホスト部 ${n}ビット ・ /${32-n}</span><b>${comma(2**n)}個</b><em>使える ${comma(usableOf(32-n))}台</em></button>`}).join('');
 }
 let blkSel=null,blkKey='';
 function r4(I){
@@ -1084,14 +1087,14 @@ function r4(I){
     <div class="w-eq"><span><b>256</b><small>総数</small></span><i>−</i><span class="net"><b>${m}</b><small>マスク</small></span><i>=</i><span class="host"><b>${I.inc}</b><small>1区画分</small></span></div></div>`;
   $('s4Steps').innerHTML=`<li>境界線は第${k+1}オクテットにあります。このオクテットのマスクは ${I.mo[k]} なので、区画は<b>${I.inc}ずつ</b>区切られています。${why256}</li>
   <li>例のIPの第${k+1}オクテット ${v} を ${I.inc} で割り、あまりを捨てて ${I.inc} を掛け直します。これが区画の先頭です。<span class="eq">${v} ÷ ${I.inc} = ${q} あまり ${v%I.inc} → ${q} × ${I.inc} = <b>${nv}</b></span></li>
-  <li>${right?'それより右のオクテットを、先頭は0、末尾は255にします。':''}末尾は「次の区画の先頭 − 1」です。<span class="eq">ネットワーク ${ipStr(I.net)} ／ ブロードキャスト ${ipStr(I.bc)}</span></li>`;
+  <li>${right?'それより右のオクテットを、先頭は0、末尾は255にします。':''}末尾は「次の区画の先頭 − 1」です。<span class="eq">${I.p>30?`先頭 ${ipStr(I.net)} ／ 末尾 ${ipStr(I.bc)}`:`ネットワーク ${ipStr(I.net)} ／ ブロードキャスト ${ipStr(I.bc)}`}</span></li>`;
   const n=256/I.inc;
   $('s4RulerTitle').textContent=`第${k+1}オクテット（0〜255）を ${I.inc} ずつ区切った ${comma(n)}個の区画`;
   const segs=Array.from({length:n},(_,i)=>`<div class="seg${i===q?' hit':''}${i===sq&&sq!==q?' sel':''}"></div>`).join('');
   const pct=x=>(x/256*100)+'%';
   let ticks='';
   if(n<=8){for(let i=0;i<=n;i++){const x=i*I.inc;const strong=i===q||i===q+1;const al=i===0?';transform:none':i===n?';transform:translateX(-100%)':'';ticks+=`<span class="tick${strong?' strong':''}" style="left:${pct(x)}${al}">${x}</span>`}}
-  else{const lp=nv/256*100;const al=lp<12?';transform:none':lp>80?';transform:translateX(-100%)':'';ticks=`<span class="tick strong" style="left:${pct(nv)}${al}">${nv}〜${nv+I.inc-1}</span>`+(lp>=20?`<span class="tick" style="left:0;transform:none">0</span>`:'')+(lp<=70?`<span class="tick" style="left:100%;transform:translateX(-100%)">255</span>`:'');}
+  else{const lp=nv/256*100;const al=lp<12?';transform:none':lp>80?';transform:translateX(-100%)':'';ticks=`<span class="tick strong" style="left:${pct(nv)}${al}">${I.inc===1?nv:`${nv}〜${nv+I.inc-1}`}</span>`+(lp>=20?`<span class="tick" style="left:0;transform:none">0</span>`:'')+(lp<=70?`<span class="tick" style="left:100%;transform:translateX(-100%)">255</span>`:'');}
   const mpos=Math.min(94,Math.max(6,(v+.5)/256*100));
   $('s4BlkCap').textContent=`区切りごとの範囲（第${k+1}オクテットの値）。青い枠が例のIP ${v} の入る区画です。区画を押すと、その範囲を下の結果に表示します。`;
   const bl=$('s4Blocks');bl.classList.toggle('w',I.inc<4);
@@ -1099,7 +1102,8 @@ function r4(I){
   const hb=$('s4BlkHit');if(hb&&blkSel===null)bl.scrollTop=Math.max(0,hb.offsetTop-bl.offsetTop-bl.clientHeight/2);
   $('s4RangeTitle').innerHTML=`結果：${comma(sq+1)}番目の区画の範囲${sq===q?'（例のIPが入る区画）':` <button type="button" class="zero-btn" data-blk="${q}">例のIPの区画に戻す</button>`}`;
   $('s4Ruler').innerHTML=`<span class="marker" style="left:${mpos}%">例のIP：${v}</span><div class="ruler">${segs}</div>${ticks}`;
-  $('s4Range').innerHTML=`<div class="r-res"><small>ネットワークアドレス<br>（先頭・使えない）</small><b>${ipStr(sNet)}</b></div><div class="r-use"><div><small>最初の使えるIP</small><b>${ipStr(sNet+1)}</b></div><span class="r-mid">← ${comma(I.usable)}台 →</span><div style="text-align:right"><small>最後の使えるIP</small><b>${ipStr(sBc-1)}</b></div></div><div class="r-res"><small>ブロードキャスト<br>（末尾・使えない）</small><b>${ipStr(sBc)}</b></div>`;
+  $('s4Range').classList.toggle('one',I.p>30);
+  $('s4Range').innerHTML=I.p===32?`<div class="r-use"><div><small>使えるIP（この1台だけ）</small><b>${ipStr(sNet)}</b></div></div>`:I.p===31?`<div class="r-use"><div><small>使えるIP（1台目）</small><b>${ipStr(sNet)}</b></div><span class="r-mid">2個とも機器に使える</span><div style="text-align:right"><small>使えるIP（2台目）</small><b>${ipStr(sBc)}</b></div></div>`:`<div class="r-res"><small>ネットワークアドレス<br>（先頭・使えない）</small><b>${ipStr(sNet)}</b></div><div class="r-use"><div><small>最初の使えるIP</small><b>${ipStr(sNet+1)}</b></div><span class="r-mid">← ${comma(I.usable)}台 →</span><div style="text-align:right"><small>最後の使えるIP</small><b>${ipStr(sBc-1)}</b></div></div><div class="r-res"><small>ブロードキャスト<br>（末尾・使えない）</small><b>${ipStr(sBc)}</b></div>`;
 }
 
 function r5(I){
@@ -1111,13 +1115,13 @@ function r5(I){
   const drawn=Math.min(count,64),per=count/drawn,hit=Math.floor(idx/per);
   const segs=Array.from({length:drawn},(_,i)=>`<div class="seg${i===hit?' hit':''}"></div>`).join('');
   const rows=[...new Set([0,idx-1,idx,idx+1,count-1].filter(x=>x>=0&&x<count))].sort((a,b)=>a-b);
-  let tr='',prev=-1;for(const r of rows){if(r>prev+1)tr+=`<tr class="gap"><td colspan="4">⋮</td></tr>`;const s=baseNet+r*I.size;tr+=`<tr class="${r===idx?'me':''}"><td>${comma(r+1)}番目${r===idx?'（例のIP）':''}</td><td>${ipStr(s)}/${I.p}</td><td>${ipStr(s+1)} 〜 ${ipStr(s+I.size-2)}</td><td>${ipStr(s+I.size-1)}</td></tr>`;prev=r}
+  let tr='',prev=-1;for(const r of rows){if(r>prev+1)tr+=`<tr class="gap"><td colspan="4">⋮</td></tr>`;const s=baseNet+r*I.size;tr+=`<tr class="${r===idx?'me':''}"><td>${comma(r+1)}番目${r===idx?'（例のIP）':''}</td><td>${ipStr(s)}/${I.p}</td><td>${I.p===32?ipStr(s):I.p===31?`${ipStr(s)} 〜 ${ipStr(s+1)}`:`${ipStr(s+1)} 〜 ${ipStr(s+I.size-2)}`}</td><td>${I.p>30?'なし':ipStr(s+I.size-1)}</td></tr>`;prev=r}
   $('s5Body').innerHTML=`
   <div class="ba"><div class="ba-box"><small>分割前のプレフィックス長</small><b>/${B}</b><span>${comma(2**(32-B))}個 × 1区画</span></div><div class="ba-arrow"><span class="ba-g">→</span><small>${bw}ビット借りる</small></div><div class="ba-box now"><small>分割後のプレフィックス長</small><b>/${I.p}</b><span>${comma(I.size)}個 × ${comma(count)}区画</span></div></div>
   <div class="fig"><p class="fig-title">境界線が、分割前 /${B} から分割後 /${I.p} へ ${bw}ビット右へ動く（斜線が借りたビット）</p>
     <div class="octets">${octetGrid(I.ip,{p:I.p,borrowFrom:B})}</div>
     <div class="legend" style="margin-top:12px"><span><i class="lg-net"></i>分割前のネットワーク部 ${B}ビット</span><span><i class="lg-borrow"></i>借りたビット ${bw}ビット（分割後 − 分割前）</span><span><i class="lg-host"></i>ホスト部 ${I.hb}ビット</span></div></div>
-  <div class="formula" id="s5Formula"><span class="term"><small>借りたビット（分割後 − 分割前）</small>${I.p} − ${B} = ${bw}ビット</span><span class="arrow">→</span><span class="term"><small>区画の数</small><span class="hl">${sup(2,bw)} = ${comma(count)}個</span></span><span class="arrow">／</span><span class="term"><small>1区画で使える台数</small>${sup(2,I.hb)} − 2 = ${comma(I.usable)}台</span></div>
+  <div class="formula" id="s5Formula"><span class="term"><small>借りたビット（分割後 − 分割前）</small>${I.p} − ${B} = ${bw}ビット</span><span class="arrow">→</span><span class="term"><small>区画の数</small><span class="hl">${sup(2,bw)} = ${comma(count)}個</span></span><span class="arrow">／</span><span class="term"><small>1区画で使える台数</small>${sup(2,I.hb)}${I.p>30?'':' − 2'} = ${comma(I.usable)}台</span></div>
   <div class="actions jump"><button type="button" class="btn" data-go="s3Formula">↑ 1区画で使える台数の計算式（ステップ4）を見る</button></div>
   <div class="fig"><p class="fig-title">分割前 ${ipStr(baseNet)}/${B} を、分割後 /${I.p} の区画 ${comma(count)}個に分けたところ${per>1?`（1目盛り = ${comma(per)}区画）`:''}</p>
     <div class="ruler-wrap" style="padding-top:8px"><div class="ruler">${segs}</div><span class="tick" style="left:0;transform:none">${ipStr(baseNet)}</span><span class="tick" style="left:100%;transform:translateX(-100%)">${ipStr(baseNet+2**(32-B)-1)}</span></div>
@@ -1135,7 +1139,7 @@ function r7(I){
   const N=ipStr(I.net),WC=`<b class="w">${wo.join('.')}</b>`,MK=`<b class="m">${I.mo.join('.')}</b>`;
   const card=(tag,what,cmd)=>`<div class="use-card"><span class="cli-tag">${tag}</span><p class="use-what">${what}</p><code class="cmd">${cmd}</code></div>`;
   $('s7Cli').innerHTML=`<div class="use-grid">${card('ACL（標準アクセスリスト）','通信を許可・拒否する<b>送信元</b>の範囲を指定する',`access-list 10 permit ${N} ${WC}`)}${card('ACL（拡張アクセスリスト）','<b>送信元と宛先</b>の範囲を指定する',`access-list 110 permit ip ${N} ${WC} any`)}${card('OSPF','OSPFを動かす<b>インターフェースの範囲</b>を指定する',`router ospf 1<br>&nbsp;network ${N} ${WC} area 0`)}${card('EIGRP','EIGRPを動かす<b>インターフェースの範囲</b>を指定する',`router eigrp 100<br>&nbsp;network ${N} ${WC}`)}</div>
-  <div class="vs"><div class="vs-w"><p class="vs-h">ワイルドカードマスクを使う</p><p class="vs-s">「どのアドレスに<b>当てはまるか</b>」を選ぶとき</p><ul><li>アクセスリスト（ACL）</li><li>OSPF・EIGRP の network コマンド</li></ul></div><div class="vs-m"><p class="vs-h">サブネットマスクを使う</p><p class="vs-s">「区画の<b>大きさ</b>」を設定するとき</p><ul><li>インターフェースのIP設定<code class="cmd">ip address ${ipStr(I.net+1)} ${MK}</code></li><li>スタティックルート<code class="cmd">ip route ${N} ${MK} 次のルーターのIP</code></li><li>DHCPのアドレスプール<code class="cmd">network ${N} ${MK}</code></li></ul></div></div>
+  <div class="vs"><div class="vs-w"><p class="vs-h">ワイルドカードマスクを使う</p><p class="vs-s">「どのアドレスに<b>当てはまるか</b>」を選ぶとき</p><ul><li>アクセスリスト（ACL）</li><li>OSPF・EIGRP の network コマンド</li></ul></div><div class="vs-m"><p class="vs-h">サブネットマスクを使う</p><p class="vs-s">「区画の<b>大きさ</b>」を設定するとき</p><ul><li>インターフェースのIP設定<code class="cmd">ip address ${ipStr(I.p>30?I.net:I.net+1)} ${MK}</code></li><li>スタティックルート<code class="cmd">ip route ${N} ${MK} 次のルーターのIP</code></li>${I.p>30?'':`<li>DHCPのアドレスプール<code class="cmd">network ${N} ${MK}</code></li>`}</ul></div></div>
   <p class="cap">同じ区画でも、コマンドによって ${wo.join('.')}（ワイルドカード）と ${I.mo.join('.')}（サブネットマスク）を使い分けます。</p>`;
 }
 const okGrow=g=>Number.isFinite(g)&&g>=0&&g<=1000;
@@ -1158,7 +1162,7 @@ function r6(){
   <div class="actions"><button type="button" class="btn primary" id="useP" data-p="${P}">/${P} で上の図を見る</button></div>`;
 }
 
-function renderCheat(){const rows=[];for(let p=20;p<=30;p++){const s=2**(32-p);rows.push(`<tr class="click${p===st.p?' me':''}" data-cp="${p}" tabindex="0"><td><b>/${p}</b></td><td>${octs(maskInt(p)).join('.')}</td><td>${32-p}ビット</td><td>${comma(s)}</td><td>${comma(s-2)}</td></tr>`)}$('cheat').innerHTML=rows.join('');}
+function renderCheat(){const rows=[];for(let p=20;p<=32;p++){const s=2**(32-p);rows.push(`<tr class="click${p===st.p?' me':''}" data-cp="${p}" tabindex="0"><td><b>/${p}</b></td><td>${octs(maskInt(p)).join('.')}</td><td>${32-p}ビット</td><td>${comma(s)}</td><td>${comma(usableOf(p))}</td></tr>`)}$('cheat').innerHTML=rows.join('');}
 
 /* ---- quiz ---- */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
