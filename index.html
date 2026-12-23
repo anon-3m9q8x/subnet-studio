@@ -96,8 +96,29 @@ main>.ch:first-child{padding-top:56px}
 .fig-title{font-size:14px;font-weight:700;margin:0 0 10px}
 .cap{font-size:13.5px;color:var(--muted);margin:10px 0 0;max-width:640px}
 .note{max-width:620px;background:var(--panel);border-left:2px solid var(--fg);padding:12px 16px;border-radius:0 6px 6px 0;font-size:15px;margin:22px 0}
-.why256{margin:14px 0 4px;font-size:14.5px}
-.why256 p{margin:6px 0 0}
+/* 256の図：8ビットの重み＋0の分の1マス。青＝マスク、グレー＝残り（1区画分） */
+.why256{margin:12px 0 4px;max-width:560px}
+.why256 .w-h{font-size:14px;font-weight:700;margin:0 0 6px}
+.w-g{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px 4px;text-align:center;font-variant-numeric:tabular-nums}
+.w-c{border-radius:5px;padding:8px 0 6px;line-height:1.3}
+.w-c b{display:block;font:600 clamp(14px,3.6vw,20px)/1.3 var(--serif)}
+.w-c small{font-size:clamp(10px,2.4vw,11.5px);white-space:nowrap}
+.w-c.net{background:var(--accent-soft);color:var(--accent)}
+.w-c.host{background:var(--host);color:var(--host-fg)}
+.w-c.plus{outline:2px solid var(--fg);outline-offset:-2px;color:var(--fg)}
+.w-br{position:relative;font-size:15px;line-height:1.4;white-space:nowrap}
+.w-br::before{content:"";display:block;height:7px;border:2px solid currentColor;border-top:0;margin-bottom:3px}
+.w-br.w-top{display:flex;flex-direction:column-reverse}
+.w-br.w-top::before{border-top:2px solid;border-bottom:0;margin:3px 0 0}
+.w-br b{display:flex;justify-content:center}
+.w-br.one b{justify-content:flex-start}
+.w-br.net,.w-eq .net{color:var(--accent)}
+.w-br.host{color:var(--host-fg)}
+.w-eq{display:flex;align-items:flex-start;gap:14px;margin-top:14px;font-variant-numeric:tabular-nums}
+.w-eq span{text-align:center}
+.w-eq b,.w-eq i{font:600 26px/1.3 var(--serif)}
+.w-eq b{display:block}
+.w-eq small{display:block;font-size:12px;color:var(--muted)}
 .note b.lbl{font-size:12.5px;letter-spacing:.08em;margin-right:8px}
 .formula{font-family:var(--serif);font-size:clamp(22px,3.4vw,36px);line-height:1.6;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:26px 0}
 .formula .arrow{color:var(--muted);font-family:var(--sans);font-size:.7em}
@@ -1083,12 +1104,17 @@ function r4(I){
   const k=I.k,v=I.o[k],q=Math.floor(v/I.inc),nv=q*I.inc,right=k<3;
   const key=I.p+':'+I.net;if(key!==blkKey){blkSel=null;blkKey=key}
   const sq=blkSel===null?q:blkSel,sNet=I.net+(sq-q)*I.size,sBc=sNet+I.size-1;
-  const m=I.mo[k],z=Math.log2(I.inc);
-  const why256=`<div class="note why256"><b>256はどこから来る？</b>
-    <p>1つのオクテットは8ビットです。8ビットで表せる数は ${sup(2,8)} = <b>256個</b>（0〜255）。最大の値は255ですが、0も1個と数えるので256個になります。</p>
-    <p>${z?`マスク ${m} を2進数にすると <b>${m.toString(2).padStart(8,'0')}</b>。右側の0が${z}個あり、この${z}ビットがホスト部です。この部分の最大の値は 255 − ${m} = ${I.inc-1} なので、このオクテットでは 0〜${I.inc-1} の<b>${I.inc}個</b>が1区画分になります。`:`マスク ${m} を2進数にすると <b>${m.toString(2)}</b>。8ビットすべてがネットワーク部なので、このオクテットの値は1ずつで次の区画に変わります。`}</p>
-    <p>255から引くと、あとで0の分の1を足す必要があります（255 − ${m} + 1 = ${I.inc}）。最初から0も数えた256を使えば、引き算1回で済みます。</p></div>`;
-  $('s4Steps').innerHTML=`<li>境界線は第${k+1}オクテットにあります。このオクテットのマスクは ${I.mo[k]} なので、区画は<b>${I.inc}ずつ</b>区切られています。<span class="eq">256 − ${I.mo[k]} = ${I.inc}</span>${why256}</li>
+  const m=I.mo[k],z=Math.log2(I.inc),nb=8-z;
+  const why256=`<div class="why256" role="img" aria-label="8ビットの重みの合計255に、0の分の1を足すと256。そのうちマスクが${m}、残りの${I.inc}が1区画分">
+    <p class="w-h">256はどこから来る？</p>
+    <div class="w-g">
+      <div class="w-br w-top" style="grid-column:1/-1"><b>全部で 256個（0〜255）</b></div>
+      ${W.map((w,x)=>`<div class="w-c ${x<nb?'net':'host'}"><b>${w}</b><small>${x<nb?1:0}</small></div>`).join('')}<div class="w-c host plus"><b>+1</b><small>0の分</small></div>
+      <div class="w-br net${nb===1?' one':''}" style="grid-column:1/${nb+1}"><b>マスク ${m}</b></div>
+      <div class="w-br host" style="grid-column:${nb+1}/-1"><b>${z?'残り ':''}${I.inc}</b></div>
+    </div>
+    <div class="w-eq"><span><b>256</b><small>全部</small></span><i>−</i><span class="net"><b>${m}</b><small>マスク</small></span><i>=</i><span class="host"><b>${I.inc}</b><small>1区画分</small></span></div></div>`;
+  $('s4Steps').innerHTML=`<li>境界線は第${k+1}オクテットにあります。このオクテットのマスクは ${I.mo[k]} なので、区画は<b>${I.inc}ずつ</b>区切られています。${why256}</li>
   <li>例のIPの第${k+1}オクテット ${v} を ${I.inc} で割り、あまりを捨てて ${I.inc} を掛け直します。これが区画の先頭です。<span class="eq">${v} ÷ ${I.inc} = ${q} あまり ${v%I.inc} → ${q} × ${I.inc} = <b>${nv}</b></span></li>
   <li>${right?'それより右のオクテットを、先頭は0、末尾は255にします。':''}末尾は「次の区画の先頭 − 1」です。<span class="eq">ネットワーク ${ipStr(I.net)} ／ ブロードキャスト ${ipStr(I.bc)}</span></li>`;
   const n=256/I.inc;
