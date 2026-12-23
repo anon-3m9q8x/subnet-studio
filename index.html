@@ -309,6 +309,20 @@ button.blk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes flash{0%,30%{background:var(--accent-soft);box-shadow:0 0 0 10px var(--accent-soft)}100%{background:transparent;box-shadow:0 0 0 10px transparent}}
 .flash{animation:flash 1.8s ease-out;border-radius:6px}
 
+/* IPv4 / IPv6 の切り替え */
+body[data-ver="4"] .v6,body[data-ver="6"] .v4{display:none!important}
+.ver{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.ver button{min-height:44px;padding:6px 20px;border:0;border-radius:999px;background:none;font-size:15px;font-weight:700;color:var(--muted)}
+.ver button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.ver-top{margin-left:auto}
+.ver-side{display:flex;margin-bottom:16px}
+.ver-side button{flex:1;padding:6px 8px}
+@media(max-width:640px){.top{flex-wrap:wrap}.ver-top{order:3;width:100%;display:flex}.ver-top button{flex:1}}
+/* 切り替え後に先頭へ来る IPv6 ステップ1は、上の区切り線と余白を付けない */
+.ch+#v6s1{border-top:0;margin-top:0}
+.v6-now{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.v6-now code{color:var(--fg)}
+
 /* layout + sidebar */
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:1360px}
 .layout>main{min-width:0}
@@ -664,16 +678,17 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body data-ver="4">
 
 <div class="wrap">
   <header class="top">
     <div class="brand">SUBNET <span>STUDIO</span><small>IPアドレスの区画と台数を、図で学ぶ</small></div>
+    <div class="ver ver-top" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="明るい表示と暗い表示を切り替える">◐</button>
   </header>
 </div>
 
-<div class="ctl" role="region" aria-label="例のIPアドレスと/の数字">
+<div class="ctl v4" role="region" aria-label="例のIPアドレスと/の数字">
   <div class="wrap ctl-in">
     <div><label for="ipIn">例のIPアドレス</label><div class="ip-row"><input id="ipIn" class="ip-in" value="192.168.10.77" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="例のIPアドレス"><button type="button" id="ipZero" class="zero-btn" aria-label="例のIPアドレスを0.0.0.0にする">0.0.0.0<em class="lg-x"> にする</em></button><button type="button" class="zero-btn" data-ip="192.168.10.0" aria-label="例のIPアドレスを192.168.10.0にする">192.168.10.0<em class="lg-x"> にする</em></button></div></div>
     <div><label for="pfxRange">/の数字（プレフィックス長）</label>
@@ -685,13 +700,13 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </div>
 
 <div class="layout wrap">
-<nav class="side" id="side" aria-label="ステップ一覧"><p class="side-h">ステップ</p><ol><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">3</span><span class="st">区画の範囲</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">4</span><span class="st">サブネットマスクからホスト台数を算出</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">5</span><span class="st">台数から逆算</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">6</span><span class="st">サブネット数（分割）</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s8" data-step="s8"><span class="sn">8</span><span class="st">IPv6</span></a></li><li><a href="#s9" data-step="s9"><span class="sn">9</span><span class="st">IPv6の範囲</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">10</span><span class="st">練習問題</span></a></li></ol></nav>
+<nav class="side" id="side" aria-label="ステップ一覧"><div class="ver ver-side" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div><ol class="v4"><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">3</span><span class="st">区画の範囲</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">4</span><span class="st">サブネットマスクからホスト台数を算出</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">5</span><span class="st">台数から逆算</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">6</span><span class="st">サブネット数（分割）</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">8</span><span class="st">練習問題</span></a></li></ol><ol class="v6"><li><a href="#v6s1" data-step="v6s1"><span class="sn">1</span><span class="st">IPv4との違い</span></a></li><li><a href="#v6s2" data-step="v6s2"><span class="sn">2</span><span class="st">アドレスを8つに区切る</span></a></li><li><a href="#v6s3" data-step="v6s3"><span class="sn">3</span><span class="st">省略のルール</span></a></li><li><a href="#v6s4" data-step="v6s4"><span class="sn">4</span><span class="st">なぜ /64 なのか</span></a></li><li><a href="#v6s5" data-step="v6s5"><span class="sn">5</span><span class="st">/48 から /64 を作る</span></a></li><li><a href="#v6s6" data-step="v6s6"><span class="sn">6</span><span class="st">/の数字の使い分け</span></a></li><li><a href="#v6s7" data-step="v6s7"><span class="sn">7</span><span class="st">EUI-64</span></a></li><li><a href="#v6s8" data-step="v6s8"><span class="sn">8</span><span class="st">アドレスの種類</span></a></li><li><a href="#v6s9" data-step="v6s9"><span class="sn">9</span><span class="st">範囲の計算（4で割る）</span></a></li><li><a href="#v6s10" data-step="v6s10"><span class="sn">10</span><span class="st">区画の範囲の結果</span></a></li><li><a href="#v6s11" data-step="v6s11"><span class="sn">11</span><span class="st">2進数で確かめる</span></a></li></ol></nav>
 <button type="button" class="toc-fab" id="tocFab" aria-controls="side" aria-expanded="false">ステップ一覧</button>
 <div class="side-scrim" id="sideScrim" hidden></div>
 <main>
 
-<section class="ch" id="s1">
-  <div class="ch-num">ステップ 1</div>
+<section class="ch v4" id="s1">
+  <div class="ch-num">IPv4　ステップ 1</div>
   <div class="fig nt">
     <p class="fig-title">はじめに：同じ数を「10進数」と「2進数」の2通りで書ける</p>
     <p class="cap" style="margin:0 0 10px">右の2進数のマスを押すと、0と1が切り替わり、左の10進数も一緒に変わります。</p>
@@ -715,8 +730,8 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section class="ch" id="s2">
-  <div class="ch-num">ステップ 2</div>
+<section class="ch v4" id="s2">
+  <div class="ch-num">IPv4　ステップ 2</div>
   <div class="fig">
     <p class="fig-title">例のIPアドレスに境界線を引く（マスを押すと、そこに境界線が移ります）</p>
     <div class="octets" id="s2Bits"></div>
@@ -738,8 +753,8 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </section>
 
 <!-- 並び順は 範囲(s4)→ホスト台数(s3)→逆算(s6)→分割(s5)。id は表示上のステップ番号と一致しない -->
-<section class="ch" id="s4">
-  <div class="ch-num">ステップ 3</div>
+<section class="ch v4" id="s4">
+  <div class="ch-num">IPv4　ステップ 3</div>
   <ol class="calc-steps" id="s4Steps"></ol>
   <div class="fig">
     <p class="fig-title" id="s4RulerTitle"></p>
@@ -752,8 +767,8 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section class="ch" id="s3">
-  <div class="ch-num">ステップ 4</div>
+<section class="ch v4" id="s3">
+  <div class="ch-num">IPv4　ステップ 4</div>
   <div class="formula" id="s3Formula"></div>
   <div class="actions jump"><button type="button" class="btn" data-go="s6Formula" data-fb="s6">↓ ステップ5（台数から逆算）へ</button></div>
   <div class="fig">
@@ -763,8 +778,8 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <div class="note"><b class="lbl">なぜ2個引くの？</b>先頭（ホスト部が全部0）は「区画そのものの名前」＝ネットワークアドレス、末尾（ホスト部が全部1）は「区画の全員に一斉送信する宛先」＝ブロードキャストアドレスとして予約されているからです。</div>
 </section>
 
-<section class="ch" id="s6">
-  <div class="ch-num">ステップ 5</div>
+<section class="ch v4" id="s6">
+  <div class="ch-num">IPv4　ステップ 5</div>
   <div class="fig">
     <div class="s6-in"><div>
     <label class="fig-title" for="hostIn" style="display:block">つなぎたい機器の台数（PC・スマホ・プリンター・ルーターなど）</label>
@@ -779,15 +794,15 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <div id="s6Body"></div>
 </section>
 
-<section class="ch" id="s5">
-  <div class="ch-num">ステップ 6</div>
+<section class="ch v4" id="s5">
+  <div class="ch-num">IPv4　ステップ 6</div>
   <label class="fig-title" for="baseIn" style="display:block">分割前のプレフィックス長を入力（分割後は上のバーの/の数字）</label>
   <div class="base-row"><span aria-hidden="true">/</span><input id="baseIn" class="host-in" type="number" min="1" max="31" step="1" value="24" inputmode="numeric"></div>
   <div id="s5Body"></div>
 </section>
 
-<section class="ch" id="s7">
-  <div class="ch-num">ステップ 7</div>
+<section class="ch v4" id="s7">
+  <div class="ch-num">IPv4　ステップ 7</div>
   <div class="fig">
     <p class="fig-title">ワイルドカードマスク：サブネットマスクの0と1を、すべて反対にしたもの（マスを押すと、0と1が切り替わります）</p>
     <div class="and" id="s7Bits"></div>
@@ -819,8 +834,28 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <div class="note"><b class="lbl">ポイント</b>サブネットマスクとワイルドカードマスクを足すと、どのオクテットも必ず255になります。</div>
 </section>
 
-<section class="ch" id="s8">
-  <div class="ch-num">ステップ 8</div>
+<section class="ch v4" id="s10">
+  <div class="ch-num">IPv4　ステップ 8</div>
+  <div class="quiz" id="quiz"></div>
+  <div class="fig">
+    <p class="fig-title">早見表（行を押すと、その/の数字を上のバーに入れます）</p>
+    <div class="tbl-wrap"><table><thead><tr><th>/の数字</th><th>サブネットマスク</th><th>ホスト部</th><th>区画の大きさ</th><th>使える台数</th></tr></thead><tbody id="cheat"></tbody></table></div>
+  </div>
+  <details class="gloss"><summary>用語ミニ辞典</summary><dl class="gl">
+    <div><dt>IPアドレス</dt><dd>ネットワーク上の機器の住所。0〜255の数字4つで表す32ビットの値。</dd></div>
+    <div><dt>ビット / オクテット</dt><dd>0か1の1けたがビット。8ビットのまとまりがオクテット（0〜255）。</dd></div>
+    <div><dt>サブネット（区画）</dt><dd>大きなネットワークを分けた1つのまとまり。</dd></div>
+    <div><dt>プレフィックス長（/26など）</dt><dd>ネットワーク部が左から何ビットかを表す数字。大きいほど区画は小さい。</dd></div>
+    <div><dt>サブネットマスク</dt><dd>プレフィックス長を、1と0の並びとして4つの数字で書いたもの。</dd></div>
+    <div><dt>ネットワークアドレス</dt><dd>区画の先頭。ホスト部が全部0。区画の名前で、機器には使えない。</dd></div>
+    <div><dt>ブロードキャストアドレス</dt><dd>区画の末尾。ホスト部が全部1。全員への一斉送信用で、機器には使えない。</dd></div>
+    <div><dt>ホスト数</dt><dd>区画の中で機器に割り当てられるアドレスの数。2<sup>ホスト部のビット数</sup> − 2。</dd></div>
+  </dl></details>
+</section>
+
+<!-- ここから IPv6。IPv4 とは表示を切り替える（body の data-ver） -->
+<section class="ch v6" id="v6s1">
+  <div class="ch-num">IPv6　ステップ 1</div>
   <div class="fig">
     <p class="fig-title">IPv4は32ビット、IPv6は128ビット（4倍の長さ）</p>
     <div class="v6-len">
@@ -832,18 +867,19 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
       <tr><td>アドレスの総数</td><td>2<sup>32</sup> ≒ 43億</td><td>2<sup>128</sup> ≒ 3.4 × 10<sup>38</sup>（340澗）</td></tr>
       <tr><td>書き方</td><td>10進数 × 4つを「.」で区切る</td><td><b>16進数</b> × 8つを「:」で区切る</td></tr>
       <tr><td>1つの区切り</td><td>8ビット（オクテット、0〜255）</td><td>16ビット（フィールド、0000〜ffff）</td></tr>
-      <tr><td>区画の表し方</td><td>/26 または 255.255.255.192</td><td><b>/64 のような「/の数字」（プレフィックス長）だけ</b>で書く。サブネットマスク表記は使わない <a href="#v6Why">→ くわしく</a></td></tr>
+      <tr><td>区画の表し方</td><td>/26 または 255.255.255.192</td><td><b>/64 のような「/の数字」（プレフィックス長）だけ</b>で書く。サブネットマスク表記は使わない <a href="#v6s6">→ くわしく</a></td></tr>
       <tr><td>ふつうの区画の大きさ</td><td>/24 など、台数に合わせて決める</td><td>ほぼ必ず <b>/64</b>。台数が10台でも1万台でも同じ <a href="#v6Why">→ なぜ /64？</a></td></tr>
       <tr><td>使えない番号</td><td>ネットワーク・ブロードキャストの2個</td><td><b>ブロードキャストはない</b>（一斉送信はマルチキャストで行う）</td></tr>
     </tbody></table></div>
   </div>
-
+</section>
+<section class="ch v6" id="v6s2">
+  <div class="ch-num">IPv6　ステップ 2</div>
   <div class="fig">
     <label class="fig-title" for="v6In" style="display:block">IPv6アドレスを入れてみる（省略した書き方でもOK。末尾に /64 などを付けると、その/の数字になります）</label>
     <input id="v6In" class="ip-in v6-in" type="text" value="2001:db8:abcd:12::1a" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="v6Err">
     <p class="cap v6-err" id="v6Err" aria-live="polite"></p>
     <div class="chips" id="v6Ex"><button type="button" data-v6="2001:db8:abcd:12::1a">2001:db8:abcd:12::1a</button><button type="button" data-v6="fe80::1">fe80::1</button><button type="button" data-v6="::1">::1</button><button type="button" data-v6="2001:0db8:0000:0000:0001:0000:0000:0001">0を省略していない例</button><button type="button" data-v6="2001:db8::1:0:0:1">同じアドレスを省略した例</button></div>
-    <div class="v6-cmp" id="v6Cmp" aria-live="polite"></div>
     <p class="fig-title">/の数字</p>
     <div class="chips" id="v6Pfx"></div>
   </div>
@@ -855,28 +891,40 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   </div>
 
   <div class="fig">
+    <div class="note" id="v6Note"></div>
+    <div class="actions jump"><button type="button" class="btn" id="v6ToRange">↓ このアドレスと/の数字で、区画の範囲を計算する（ステップ9）</button></div>
+  </div>
+</section>
+<section class="ch v6" id="v6s3">
+  <div class="ch-num">IPv6　ステップ 3</div>
+  <p class="v6-now">表示中 <code class="kbd" data-now="v6"></code><button type="button" class="zero-btn" data-to="v6In">変更する</button></p>
+  <div class="fig">
+    <div class="v6-cmp" id="v6Cmp" aria-live="polite"></div>
+  </div>
+  <div class="fig">
     <p class="fig-title">省略のルール（入れたアドレスで表示）</p>
     <ol class="calc-steps" id="v6Steps"></ol>
     <div class="note"><b class="lbl">「::」は1回だけ</b>2回使うと、それぞれ何フィールド分の0なのか分からなくなるからです。0のフィールドが2か所で続くときは<b>長いほう</b>（同じ長さなら<b>左側</b>）を「::」にします。0が1フィールドだけのときは「::」にせず「0」と書きます。</div>
   </div>
-
-  <div class="fig">
-    <div class="note" id="v6Note"></div>
-    <div class="actions jump"><button type="button" class="btn" id="v6ToRange">↓ このアドレスと/の数字で、区画の範囲を計算する（ステップ9）</button></div>
-  </div>
-
+</section>
+<section class="ch v6" id="v6s4">
+  <div class="ch-num">IPv6　ステップ 4</div>
   <div class="fig" id="v6Why">
     <p class="fig-title">なぜ IPv6 の区画は、ほぼ必ず /64 なのか</p>
     <div class="split v6-split"><div class="s-net" style="flex-grow:48">サイトのプレフィックス /48</div><div class="s-net v6-sub" style="flex-grow:16">サブネットID 16ビット</div><div class="s-host" style="flex-grow:64">インターフェースID 64ビット</div></div>
     <p class="cap">IPv6アドレスの128ビットは、<b>前半64ビット＝どの区画か（ネットワーク部）</b>、<b>後半64ビット＝区画の中のどの機器か（インターフェースID）</b>と、ちょうど半分ずつに分けて使うように決められています。IPv4では「必要な台数 + 2 を満たす、いちばん小さい区画」を計算して /26 や /27 を選びましたが、IPv6では台数を数えずに <b>/64</b> にします。理由は次の4つです。</p>
     <div class="v6-why">
       <div><span class="no">1</span><b>自動設定（SLAAC）が64ビットのインターフェースIDを前提にしている</b><p>パソコンやスマホは、ルーターから前半（プレフィックス）を受け取り、後半64ビットを<b>自分で作って</b>アドレスを完成させます（SLAAC）。規格（RFC 4291）では、ふつうのユニキャストアドレスのインターフェースIDは<b>64ビット</b>と決まっています。そのため、ルーターが /80 などを配っても「80 + 64 = 144 ≠ 128」となり、<b>機器は自分でアドレスを作れません</b>。/64 より小さく切ると、LANの機器がIPv6を使えなくなるのです。</p></div>
-      <div><span class="no">2</span><b>EUI-64 も、ランダムな番号も「64ビット」で作る</b><p>下の EUI-64 は、48ビットのMACアドレスに <code class="kbd">fffe</code> の16ビットを足して<b>ちょうど64ビット</b>にする方法です。今のパソコンやスマホが使うランダムなインターフェースID（一時アドレス）も64ビットです。2<sup>64</sup> ≒ 1,800京通りもあるので、適当に選んでも<b>ほかの機器とまず重なりません</b>。この「重ならない」安心感も、64ビットあるからこそです。</p></div>
+      <div><span class="no">2</span><b>EUI-64 も、ランダムな番号も「64ビット」で作る</b><p>ステップ7の EUI-64 は、48ビットのMACアドレスに <code class="kbd">fffe</code> の16ビットを足して<b>ちょうど64ビット</b>にする方法です。今のパソコンやスマホが使うランダムなインターフェースID（一時アドレス）も64ビットです。2<sup>64</sup> ≒ 1,800京通りもあるので、適当に選んでも<b>ほかの機器とまず重なりません</b>。この「重ならない」安心感も、64ビットあるからこそです。</p></div>
       <div><span class="no">3</span><b>アドレスが余るほどあるので、節約しなくてよい</b><p>IPv4では43億個しかないので、1個でも無駄にしないように区画を細かく計算しました。IPv6では <b>/64 の区画1つに 2<sup>64</sup> 個</b>、つまりIPv4インターネット全体の約43億倍です。10台のLANでも /64 を使うのは「もったいない」ように見えますが、/48 をもらえば /64 の区画を <b>65,536個</b>作れるので、区画の数にも困りません。台数が増えても<b>区画を作り直す必要がない</b>のも利点です。</p></div>
       <div><span class="no">4</span><b>境界がフィールドの切れ目にあるので、見ただけで区画が分かる</b><p>/64 は16ビット × 4 なので、ネットワーク部はちょうど<b>前から4つのフィールド</b>です。2進数に直さなくても、<code class="kbd">2001:db8:abcd:12::1a/64</code> の区画は <code class="kbd">2001:db8:abcd:12::/64</code> と、<b>後ろ4つを0にするだけ</b>で求まります。設計も、トラブルのときの確認も簡単になります。</p></div>
     </div>
-
-    <p class="fig-title" style="margin-top:26px">/48 から /64 の区画を作る（サブネットIDを数えるだけ）</p>
+  </div>
+</section>
+<section class="ch v6" id="v6s5">
+  <div class="ch-num">IPv6　ステップ 5</div>
+  <div class="fig">
+    <p class="fig-title">/48 から /64 の区画を作る（サブネットIDを数えるだけ）</p>
     <p class="cap">/48 をもらったら、<b>第4フィールド（16ビットのサブネットID）</b>を 0 から順に変えるだけで /64 の区画になります。IPv4のようなブロックサイズの計算はいりません。</p>
     <div class="tbl-wrap"><table class="v6-sub-tbl"><thead><tr><th>区画</th><th>プレフィックス</th><th>使いみちの例</th></tr></thead><tbody>
       <tr><td>1つ目</td><td><code class="kbd">2001:db8:abcd:<b>0</b>::/64</code></td><td>サーバー用</td></tr>
@@ -886,8 +934,12 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
       <tr><td>65,536個目</td><td><code class="kbd">2001:db8:abcd:<b>ffff</b>::/64</code></td><td></td></tr>
     </tbody></table></div>
     <p class="cap">家庭向けに /56 をもらった場合は、第4フィールドの<b>下2けた</b>（00〜ff）だけを変えられるので、2<sup>8</sup> = <b>256個</b>の /64 区画になります（例：<code class="kbd">2001:db8:abcd:1200::/56</code> → <code class="kbd">…:1200::/64</code> 〜 <code class="kbd">…:12ff::/64</code>）。</p>
-
-    <p class="fig-title" style="margin-top:26px">/64 以外の「/の数字」が使われる場面</p>
+  </div>
+</section>
+<section class="ch v6" id="v6s6">
+  <div class="ch-num">IPv6　ステップ 6</div>
+  <div class="fig">
+    <p class="fig-title">/64 以外の「/の数字」が使われる場面</p>
     <div class="tbl-wrap"><table><thead><tr><th>/の数字</th><th>使われる場面</th><th>/64 の区画がいくつ入るか</th></tr></thead><tbody>
       <tr><td><b>/32</b></td><td>プロバイダー（ISP）が受け取る大きな範囲</td><td>2<sup>32</sup> ≒ 43億個</td></tr>
       <tr><td><b>/48</b></td><td>会社や拠点1つに割り当てる範囲</td><td>2<sup>16</sup> = 65,536個</td></tr>
@@ -900,7 +952,9 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 
     <div class="note"><b class="lbl">サブネットマスク表記がない理由</b>IPv6のマスクを書くと <code class="kbd">ffff:ffff:ffff:ffff:0:0:0:0</code> のように長く、読みにくいうえに間違えやすくなります。そこでIPv6では、<b>プレフィックス長（/の数字）だけ</b>で区画を表すと決めています。Ciscoの設定でも、IPv4は <code class="kbd">ip address 192.168.1.1 255.255.255.0</code> とマスクで書きますが、IPv6は <code class="kbd">ipv6 address 2001:db8:1:1::1/64</code> のように必ず /の数字で書きます。</div>
   </div>
-
+</section>
+<section class="ch v6" id="v6s7">
+  <div class="ch-num">IPv6　ステップ 7</div>
   <div class="fig">
     <p class="fig-title">EUI-64：MACアドレスから、インターフェースID（下位64ビット）を自動で作る方法</p>
     <label class="cap" for="euiIn" style="display:block;margin:0 0 6px">MACアドレス（48ビット。「:」「-」区切りでも、区切りなしでもOK）</label>
@@ -912,7 +966,9 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <div class="note"><b class="lbl">7ビット目を反転する理由</b>MACアドレスの7ビット目（U/Lビット）は、0なら「メーカーが割り当てた世界で1つの番号」、1なら「手で決めた番号」という意味です。IPv6ではこれを反対にして、世界で1つの番号なら<b>1</b>になるようにしています。そうすると、手で決める短い番号（::1 など）は0のままで書けるからです。</div>
     <p class="cap">EUI-64で作ったアドレスはMACアドレスがそのまま分かるため、どこへ行っても同じ機器だと追跡されるおそれがあります。そのため今のパソコンやスマホは、<b>ランダムなインターフェースID</b>（一時アドレスなど）を使うのがふつうです。ルーターのインターフェースでは <code class="kbd">ipv6 address 2001:db8:1::/64 eui-64</code> のように、今でもよく使われます。</p>
   </div>
-
+</section>
+<section class="ch v6" id="v6s8">
+  <div class="ch-num">IPv6　ステップ 8</div>
   <div class="fig">
     <p class="fig-title">主なアドレスの種類（先頭の数字で見分ける）：種類を押すと、そのアドレスがどこまで届くかをアニメーションで見られます</p>
     <div class="chips" id="atTabs" role="tablist" aria-label="アドレスの種類"></div>
@@ -924,9 +980,8 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <p class="cap">2001:db8::/32 は説明・資料用に予約されたアドレスで、実際のネットワークでは使われません（この図の例でも使っています）。</p>
   </div>
 </section>
-
-<section class="ch" id="s9">
-  <div class="ch-num">ステップ 9</div>
+<section class="ch v6" id="v6s9">
+  <div class="ch-num">IPv6　ステップ 9</div>
   <div class="fig r6-in">
     <label class="fig-title" for="r6In" style="display:block">IPv6アドレスと/の数字を入れる（省略した書き方でもOK）</label>
     <input id="r6In" class="ip-in v6-in" type="text" value="2001:db8:abcd:1234::1a/52" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="r6Err">
@@ -952,6 +1007,10 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <details class="gloss q4-alt"><summary>別の方法：16ビット（フィールド）単位で、10進数の割り算で計算する</summary>
   <ol class="calc-steps v6-calc r6-steps" id="r6Steps"></ol>
   </details>
+</section>
+<section class="ch v6" id="v6s10">
+  <div class="ch-num">IPv6　ステップ 10</div>
+  <p class="v6-now">表示中 <code class="kbd" data-now="r6"></code><button type="button" class="zero-btn" data-to="r6In">変更する</button></p>
   <div class="fig">
     <p class="fig-title" id="r6RulerTitle"></p>
     <div class="ruler-wrap" id="r6Ruler"></div>
@@ -962,6 +1021,10 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <p class="fig-title">結果：この区画の範囲</p>
     <div class="range r6-range" id="r6Range"></div>
   </div>
+</section>
+<section class="ch v6" id="v6s11">
+  <div class="ch-num">IPv6　ステップ 11</div>
+  <p class="v6-now">表示中 <code class="kbd" data-now="r6"></code><button type="button" class="zero-btn" data-to="r6In">変更する</button></p>
   <div class="fig">
     <p class="fig-title" id="r6AndTitle"></p>
     <div class="r6-and" id="r6And"></div>
@@ -969,27 +1032,10 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section class="ch" id="s10">
-  <div class="ch-num">ステップ 10</div>
-  <div class="quiz" id="quiz"></div>
-  <div class="fig">
-    <p class="fig-title">早見表（行を押すと、その/の数字を上のバーに入れます）</p>
-    <div class="tbl-wrap"><table><thead><tr><th>/の数字</th><th>サブネットマスク</th><th>ホスト部</th><th>区画の大きさ</th><th>使える台数</th></tr></thead><tbody id="cheat"></tbody></table></div>
-  </div>
-  <details class="gloss"><summary>用語ミニ辞典</summary><dl class="gl">
-    <div><dt>IPアドレス</dt><dd>ネットワーク上の機器の住所。0〜255の数字4つで表す32ビットの値。</dd></div>
-    <div><dt>ビット / オクテット</dt><dd>0か1の1けたがビット。8ビットのまとまりがオクテット（0〜255）。</dd></div>
-    <div><dt>サブネット（区画）</dt><dd>大きなネットワークを分けた1つのまとまり。</dd></div>
-    <div><dt>プレフィックス長（/26など）</dt><dd>ネットワーク部が左から何ビットかを表す数字。大きいほど区画は小さい。</dd></div>
-    <div><dt>サブネットマスク</dt><dd>プレフィックス長を、1と0の並びとして4つの数字で書いたもの。</dd></div>
-    <div><dt>ネットワークアドレス</dt><dd>区画の先頭。ホスト部が全部0。区画の名前で、機器には使えない。</dd></div>
-    <div><dt>ブロードキャストアドレス</dt><dd>区画の末尾。ホスト部が全部1。全員への一斉送信用で、機器には使えない。</dd></div>
-    <div><dt>ホスト数</dt><dd>区画の中で機器に割り当てられるアドレスの数。2<sup>ホスト部のビット数</sup> − 2。</dd></div>
-  </dl></details>
-</section>
+
 </main>
 </div>
-<footer class="wrap foot">Subnet Studio ・ IPv4・IPv6の学習用 ・ 計算はすべてこのページの中で行います（/31・/32 などの特殊な区画は扱いません）</footer>
+<footer class="wrap foot">Subnet Studio ・ IPv4・IPv6の学習用 ・ 計算はすべてこのページの中で行います</footer>
 
 <script>
 'use strict';
@@ -1009,8 +1055,8 @@ const bitsOf=v=>Array.from({length:32},(_,i)=>(v>>>(31-i))&1);
 const usableOf=p=>p===32?1:p===31?2:2**(32-p)-2;
 function info(ip,p){const m=maskInt(p),net=(ip&m)>>>0,size=2**(32-p),bc=net+size-1,hb=32-p,k=Math.floor((p-1)/8),mo=octs(m),inc=256-mo[k];return {ip,p,m,net,size,bc,hb,usable:usableOf(p),k,mo,inc,o:octs(ip),no:octs(net),bo:octs(bc)}}
 
-const st={ip:ipToInt('192.168.10.77'),p:26,hosts:50,grow:0,base:null,theme:null};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){if(Number.isInteger(s.ip)&&s.ip>=0&&s.ip<=4294967295)st.ip=s.ip;if(Number.isInteger(s.p)&&s.p>=MINP&&s.p<=MAXP)st.p=s.p;if(Number.isInteger(s.hosts)&&s.hosts>=1)st.hosts=s.hosts;if(Number.isFinite(s.grow)&&s.grow>=0&&s.grow<=1000)st.grow=s.grow;if(s.theme==='light'||s.theme==='dark')st.theme=s.theme;}}catch(e){}
+const st={ip:ipToInt('192.168.10.77'),p:26,hosts:50,grow:0,base:null,theme:null,ver:4};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){if(Number.isInteger(s.ip)&&s.ip>=0&&s.ip<=4294967295)st.ip=s.ip;if(Number.isInteger(s.p)&&s.p>=MINP&&s.p<=MAXP)st.p=s.p;if(Number.isInteger(s.hosts)&&s.hosts>=1)st.hosts=s.hosts;if(Number.isFinite(s.grow)&&s.grow>=0&&s.grow<=1000)st.grow=s.grow;if(s.ver===6)st.ver=6;if(s.theme==='light'||s.theme==='dark')st.theme=s.theme;}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 if(st.theme)document.documentElement.dataset.theme=st.theme;
 
@@ -1221,9 +1267,15 @@ render();newQ();
   fab.onclick=()=>{const o=!side.classList.contains('open');side.classList.toggle('open',o);scrim.hidden=!o;fab.setAttribute('aria-expanded',String(o))};
   scrim.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.step).scrollIntoView({behavior:'smooth',block:'start'});close();}));
-  const secs=links.map(a=>$(a.dataset.step));
-  const mark=()=>{const y=(document.querySelector('.ctl').offsetHeight)+innerHeight*0.25;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}links.forEach(a=>{const on=a.dataset.step===cur.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})};
-  addEventListener('scroll',mark,{passive:true});mark();
+  const mark=()=>{const secs=links.filter(a=>a.closest('ol').classList.contains('v'+st.ver)).map(a=>$(a.dataset.step));const y=(document.querySelector('.ctl').offsetHeight)+innerHeight*0.25;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}links.forEach(a=>{const on=a.dataset.step===cur.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})};
+  addEventListener('scroll',mark,{passive:true});
+  const setVer=v=>{st.ver=v;document.body.dataset.ver=v;document.querySelectorAll('.ver button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ver===v)));setH();mark()};
+  document.querySelectorAll('.ver button').forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.ver;if(v===st.ver)return;setVer(v);save();
+    // 隠れている間は一覧のスクロール位置を計算できないので、表示した側を描き直す
+    if(v===4)render();else $('r6In').dispatchEvent(new Event('input'));
+    window.scrollTo({top:0,behavior:'instant'});mark();close()}));
+  document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.to);i.focus({preventScroll:true});i.scrollIntoView({behavior:'smooth',block:'center'})}));
+  setVer(st.ver);
 })();
 })();
 </script>
@@ -1274,6 +1326,7 @@ function render(){
     if(e<=p)c='net';else if(s>=p)c='host';else{c='mix';st2=` style="--cut:${((p-s)/16*100).toFixed(2)}%"`}
     const bin=hex4(n).split('').map((h,k)=>{const b4=parseInt(h,16).toString(2).padStart(4,'0');return b4.split('').map((b,j)=>{const bi=s+k*4+j;return bi<p?`<i>${b}</i>`:`<u>${b}</u>`}).join('')}).join(' ');
     return `<div class="v6-g ${c}"${st2}><small>第${i+1}フィールド</small><b>${hex4(n)}</b><span class="v6-bin">${bin}</span></div>`}).join('');
+  document.querySelectorAll('[data-now="v6"]').forEach(e=>{e.textContent=compress(g)+'/'+p});
   const full=g.map(hex4).join(':');
   const s1=g.map(n=>n.toString(16)).join(':');
   const [b,l]=zeroRun(g);
@@ -1300,7 +1353,7 @@ function setFromInput(){const r=parse($('v6In').value);const inp=$('v6In');
   inp.removeAttribute('aria-invalid');$('v6Err').textContent='';st.g=r.g;if(r.p!==null)st.p=r.p;render()}
 $('v6In').addEventListener('input',setFromInput);
 $('v6Ex').addEventListener('click',e=>{const b=e.target.closest('[data-v6]');if(!b)return;$('v6In').value=b.dataset.v6;setFromInput()});
-$('v6ToRange').addEventListener('click',()=>{const inp=$('r6In');if(!inp)return;inp.value=compress(st.g)+'/'+st.p;inp.dispatchEvent(new Event('input'));const t=$('s9');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+$('v6ToRange').addEventListener('click',()=>{const inp=$('r6In');if(!inp)return;inp.value=compress(st.g)+'/'+st.p;inp.dispatchEvent(new Event('input'));const t=$('v6s9');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 window.V6={parse,compress,hex4,toBig,fromBig};
 $('v6Pfx').addEventListener('click',e=>{const b=e.target.closest('[data-v6p]');if(!b)return;st.p=+b.dataset.v6p;const raw=$('v6In').value.replace(/\s*[\/／]\s*\d*\s*$/,'');$('v6In').value=raw;render()});
 render();
@@ -1318,7 +1371,7 @@ const hx=n=>n.toString(16);
 const fullForm=g=>g.map(hex4).join(':');
 function render(){
   const g=st.g,p=st.p,q=Math.floor(p/16),r=p%16;
-  $('r6PVal').textContent='/'+p;$('r6P').value=p;
+  $('r6PVal').textContent='/'+p;document.querySelectorAll('[data-now="r6"]').forEach(e=>{e.textContent=compress(g)+'/'+p});$('r6P').value=p;
   // division field
   const df=r?q:q-1,bs=r?2**(16-r):1,cnt=r?2**r:65536;
   const n=g[df],idx=Math.floor(n/bs),a=idx*bs,z=a+bs-1;
