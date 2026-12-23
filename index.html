@@ -579,6 +579,15 @@ button.rung:hover{border-color:var(--fg)}
 .and-oct .oct-dec{font-size:12.5px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* subnet split */
+.s6-in{display:grid;gap:8px 40px}
+.s6-in .host-in{justify-self:start}
+@media (min-width:700px){
+  /* 見出し・入力欄・ボタンの3行を左右でそろえる */
+  .s6-in{grid-template-columns:repeat(2,minmax(0,auto));justify-content:start;row-gap:0}
+  .s6-in>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+  .s6-in .fig-title{align-self:end}
+  .s6-in .chips{align-self:start}
+}
 .grow-row{display:flex;align-items:center;gap:10px;font-size:20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
 .chips button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:15px}
@@ -775,12 +784,15 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 <section class="ch" id="s6">
   <div class="ch-num">ステップ 6</div>
   <div class="fig">
+    <div class="s6-in"><div>
     <label class="fig-title" for="hostIn" style="display:block">つなぎたい機器の台数（PC・スマホ・プリンター・ルーターなど）</label>
     <input id="hostIn" class="host-in" type="number" min="1" max="16777214" value="50" inputmode="numeric">
     <div class="chips" style="margin-top:12px"><button type="button" data-h="10">10台</button><button type="button" data-h="50">50台</button><button type="button" data-h="120">120台</button><button type="button" data-h="500">500台</button></div>
-    <label class="fig-title" for="growIn" style="display:block;margin-top:20px">何%追加する？（将来増える分の余裕。0なら追加なし）</label>
+    </div><div>
+    <label class="fig-title" for="growIn" style="display:block">何%追加する？（将来増える分の余裕。0なら追加なし）</label>
     <div class="grow-row"><input id="growIn" class="host-in" type="number" min="0" max="1000" step="any" value="0" inputmode="decimal"><span>%</span></div>
     <div class="chips" id="growChips" style="margin-top:12px"><button type="button" data-g="0">追加なし</button><button type="button" data-g="10">+10%</button><button type="button" data-g="20">+20%</button><button type="button" data-g="30">+30%</button><button type="button" data-g="50">+50%</button></div>
+    </div></div>
   </div>
   <div id="s6Body"></div>
 </section>
