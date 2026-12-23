@@ -736,7 +736,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <div class="split" id="s2Split"></div>
   </div>
   <div class="fig">
-    <p class="fig-title">サブネットマスク：境界線の左を全部1、右を全部0にしたもの</p>
+    <p class="fig-title">サブネットマスク：境界線の左を全部1、右を全部0にしたもの（こちらのマスも押せます）</p>
     <div class="octets" id="s2Mask"></div>
     <p class="cap" id="s2MaskCap"></p>
   </div>
@@ -1049,7 +1049,7 @@ function r1(I){$('s1Bits').innerHTML=octetGrid(I.ip,{click:'flip',weights:true,s
 function r2(I){
   $('s2Bits').innerHTML=octetGrid(I.ip,{p:I.p,click:'cut'});
   $('s2Split').innerHTML=`<div class="s-net" style="flex-grow:${I.p}">ネットワーク部 ${I.p}ビット</div><div class="s-host" style="flex-grow:${I.hb};flex-basis:${I.hb<6?'112px':'0'}">ホスト部 ${I.hb}ビット</div>`;
-  $('s2Mask').innerHTML=octetGrid(I.m,{p:I.p,sum:true});
+  $('s2Mask').innerHTML=octetGrid(I.m,{p:I.p,click:'cut',sum:true});
   const mb=I.mo[I.k],used=W.slice(0,I.p-I.k*8);
   $('s2MaskCap').innerHTML=`マスク = <b class="num">${I.mo.join('.')}</b>。境界線がある第${I.k+1}オクテットは、1が${used.length}個なので ${used.join(' + ')} = ${mb} です。全部1のオクテットは255、全部0のオクテットは0になります。`;
   $('s2Note').innerHTML=`<b class="lbl">ポイント</b>「/${I.p}」と「${I.mo.join('.')}」は同じことを表す、2通りの書き方です。`;
@@ -1199,7 +1199,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.ip){st.ip=ipToInt(t.dataset.ip);$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value=t.dataset.ip;render();return;}
   if(t.dataset.go){const el=$(t.dataset.go)||$(t.dataset.fb||'s5');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return;}
   if(t.dataset.flip!==undefined){st.ip=(st.ip^(2**(31-(+t.dataset.flip))))>>>0;render();const b=document.querySelector(`[data-flip="${t.dataset.flip}"]`);if(b)b.focus();return;}
-  if(t.dataset.cut!==undefined){setP(+t.dataset.cut+1);const b=document.querySelector(`[data-cut="${t.dataset.cut}"]`);if(b)b.focus();return;}
+  if(t.dataset.cut!==undefined){const box=t.closest('.octets').id;setP(+t.dataset.cut+1);const b=document.querySelector(`#${box} [data-cut="${t.dataset.cut}"]`);if(b)b.focus();return;}
   if(t.dataset.hb){setP(32-(+t.dataset.hb));return;}
   if(t.dataset.blk!==undefined){const i=+t.dataset.blk,inBl=!!t.closest('#s4Blocks');blkSel=i;r4(info(st.ip,st.p));if(inBl){const b=document.querySelector(`#s4Blocks [data-blk="${i}"]`);if(b)b.focus();}return;}
   if(t.dataset.base){st.base=+t.dataset.base;r5(info(st.ip,st.p));return;}
