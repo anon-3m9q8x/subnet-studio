@@ -1128,8 +1128,10 @@ function r4(I){
   const bl=$('s4Blocks');bl.classList.toggle('w',I.inc<4&&!short);
   const cell=i=>{const a=i*I.inc,b=a+I.inc-1;return `<button type="button" class="blk${i===q?' hit':''}${i===sq?' sel':''}" data-blk="${i}" aria-pressed="${i===sq}"${i===q?' id="s4BlkHit"':''}><small>${i+1}番目${i===q?'・例のIP':''}</small><b>${I.inc===1?a:`${a}〜${b}`}</b></button>`};
   if(short){
-    const ids=[...new Set([0,1,q-2,q-1,q,q+1,q+2,sq-1,sq,sq+1,n-1])].filter(x=>x>=0&&x<n).sort((x,y)=>x-y);
-    let prev=-1;bl.innerHTML=ids.map(i=>{const d=i-prev-1,g=d===1?cell(i-1):d>1?`<button type="button" class="blk gap" data-blkall="1" aria-label="省略した${d}個を含めて、すべて表示">⋯<small>${d}個 省略</small></button>`:'';prev=i;return g+cell(i)}).join('');
+    // 256個に分かれるとき（/24・/32 など）は、例のIPの前後1つと、選んだ区画だけ
+    const only=I.inc===1;
+    const ids=[...new Set(only?[q-1,q,q+1,sq]:[0,1,q-2,q-1,q,q+1,q+2,sq-1,sq,sq+1,n-1])].filter(x=>x>=0&&x<n).sort((x,y)=>x-y);
+    let prev=only?ids[0]-1:-1;bl.innerHTML=ids.map(i=>{const d=i-prev-1,g=d===1?cell(i-1):d>1?`<button type="button" class="blk gap" data-blkall="1" aria-label="省略した${d}個を含めて、すべて表示">⋯<small>${d}個 省略</small></button>`:'';prev=i;return g+cell(i)}).join('');
   }else bl.innerHTML=Array.from({length:n},(_,i)=>cell(i)).join('');
   const hb=$('s4BlkHit');if(hb&&blkSel===null)bl.scrollTop=Math.max(0,hb.offsetTop-bl.offsetTop-bl.clientHeight/2);
   $('s4RangeTitle').innerHTML=`結果：${comma(sq+1)}番目の区画の範囲${sq===q?'（例のIPが入る区画）':` <button type="button" class="zero-btn" data-blk="${q}">例のIPの区画に戻す</button>`}`;
