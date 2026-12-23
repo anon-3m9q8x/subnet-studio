@@ -579,6 +579,7 @@ button.rung:hover{border-color:var(--fg)}
 .and-oct .oct-dec{font-size:12.5px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* subnet split */
+.grow-row{display:flex;align-items:center;gap:10px;font-size:20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
 .chips button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:15px}
 .chips button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
@@ -777,6 +778,9 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <label class="fig-title" for="hostIn" style="display:block">つなぎたい機器の台数（PC・スマホ・プリンター・ルーターなど）</label>
     <input id="hostIn" class="host-in" type="number" min="1" max="16777214" value="50" inputmode="numeric">
     <div class="chips" style="margin-top:12px"><button type="button" data-h="10">10台</button><button type="button" data-h="50">50台</button><button type="button" data-h="120">120台</button><button type="button" data-h="500">500台</button></div>
+    <label class="fig-title" for="growIn" style="display:block;margin-top:20px">何%追加する？（将来増える分の余裕。0なら追加なし）</label>
+    <div class="grow-row"><input id="growIn" class="host-in" type="number" min="0" max="1000" step="any" value="0" inputmode="decimal"><span>%</span></div>
+    <div class="chips" id="growChips" style="margin-top:12px"><button type="button" data-g="0">追加なし</button><button type="button" data-g="10">+10%</button><button type="button" data-g="20">+20%</button><button type="button" data-g="30">+30%</button><button type="button" data-g="50">+50%</button></div>
   </div>
   <div id="s6Body"></div>
 </section>
@@ -1002,8 +1006,8 @@ const maskInt=p=>p===0?0:(0xFFFFFFFF<<(32-p))>>>0;
 const bitsOf=v=>Array.from({length:32},(_,i)=>(v>>>(31-i))&1);
 function info(ip,p){const m=maskInt(p),net=(ip&m)>>>0,size=2**(32-p),bc=net+size-1,hb=32-p,k=Math.floor((p-1)/8),mo=octs(m),inc=256-mo[k];return {ip,p,m,net,size,bc,hb,usable:size-2,k,mo,inc,o:octs(ip),no:octs(net),bo:octs(bc)}}
 
-const st={ip:ipToInt('192.168.10.77'),p:26,hosts:50,base:null,theme:null};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){if(Number.isInteger(s.ip)&&s.ip>=0&&s.ip<=4294967295)st.ip=s.ip;if(Number.isInteger(s.p)&&s.p>=MINP&&s.p<=MAXP)st.p=s.p;if(Number.isInteger(s.hosts)&&s.hosts>=1)st.hosts=s.hosts;if(s.theme==='light'||s.theme==='dark')st.theme=s.theme;}}catch(e){}
+const st={ip:ipToInt('192.168.10.77'),p:26,hosts:50,grow:0,base:null,theme:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){if(Number.isInteger(s.ip)&&s.ip>=0&&s.ip<=4294967295)st.ip=s.ip;if(Number.isInteger(s.p)&&s.p>=MINP&&s.p<=MAXP)st.p=s.p;if(Number.isInteger(s.hosts)&&s.hosts>=1)st.hosts=s.hosts;if(Number.isFinite(s.grow)&&s.grow>=0&&s.grow<=1000)st.grow=s.grow;if(s.theme==='light'||s.theme==='dark')st.theme=s.theme;}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 if(st.theme)document.documentElement.dataset.theme=st.theme;
 
@@ -1127,14 +1131,20 @@ function r7(I){
   <div class="vs"><div class="vs-w"><p class="vs-h">ワイルドカードマスクを使う</p><p class="vs-s">「どのアドレスに<b>当てはまるか</b>」を選ぶとき</p><ul><li>アクセスリスト（ACL）</li><li>OSPF・EIGRP の network コマンド</li></ul></div><div class="vs-m"><p class="vs-h">サブネットマスクを使う</p><p class="vs-s">「区画の<b>大きさ</b>」を設定するとき</p><ul><li>インターフェースのIP設定<code class="cmd">ip address ${ipStr(I.net+1)} ${MK}</code></li><li>スタティックルート<code class="cmd">ip route ${N} ${MK} 次のルーターのIP</code></li><li>DHCPのアドレスプール<code class="cmd">network ${N} ${MK}</code></li></ul></div></div>
   <p class="cap">同じ区画でも、コマンドによって ${wo.join('.')}（ワイルドカード）と ${I.mo.join('.')}（サブネットマスク）を使い分けます。</p>`;
 }
+const okGrow=g=>Number.isFinite(g)&&g>=0&&g<=1000;
 function r6(){
-  const h=st.hosts,box=$('s6Body');
-  if(!Number.isInteger(h)||h<1){box.innerHTML='<p class="note">1以上の整数で台数を入れてください。</p>';return;}
+  const base=st.hosts,g=st.grow,box=$('s6Body');
+  document.querySelectorAll('#growChips button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===g)));
+  if(!Number.isInteger(base)||base<1){box.innerHTML='<p class="note">1以上の整数で台数を入れてください。</p>';return;}
+  if(!okGrow(g)){box.innerHTML='<p class="note">追加する割合は0〜1000の数字（%）で入れてください。</p>';return;}
+  // 端数の台数は切り上げ。toFixed は小数の%で出る計算誤差（例 110.00000000000001）を消すため
+  const raw=+(base*g/100).toFixed(6),add=Math.ceil(raw),h=base+add;
   const need=h+2;let n=2;while(2**n<need)n++;
   if(n>32-MINP){box.innerHTML='<p class="note">この台数は /8 より大きな区画が必要なので、このページでは扱いません。</p>';return;}
   const lo=Math.max(2,n-3),hi=Math.min(32-MINP,n+2),P=32-n;
   const rungs=Array.from({length:hi-lo+1},(_,i)=>{const b=lo+i,s=2**b,c=s<need?'short':b===n?'now':'';return `<div class="rung ${c}"><span>${sup(2,b)} ・ /${32-b}</span><b>${comma(s)}個</b><em>${s<need?'足りない':b===n?'ちょうど良い':'大きすぎる'}</em></div>`}).join('');
-  box.innerHTML=`
+  const grow=g>0?`<div class="formula" id="s6Grow"><span class="term"><small>追加する台数${raw===add?'':'（端数は切り上げ）'}</small>${comma(base)} × ${g}% = ${raw===add?'':raw.toLocaleString('ja-JP',{maximumFractionDigits:6})+' → '}${comma(add)}台</span><span class="arrow">→</span><span class="term"><small>追加後の台数</small>${comma(base)} + ${comma(add)} = ${comma(h)}台</span></div>`:'';
+  box.innerHTML=`${grow}
   <div class="formula" id="s6Formula"><span class="term"><small>必要なアドレス</small>${comma(h)} + 2 = ${comma(need)}個</span><span class="arrow">→</span><span class="term"><small>入る最小の大きさ</small>${sup(2,n)} = ${comma(2**n)}個</span><span class="arrow">→</span><span class="term"><small>/の数字</small><span class="hl">32 − ${n} = /${P}</span></span></div>
   <div class="fig"><p class="fig-title">区画の大きさの候補</p><div class="ladder">${rungs}</div></div>
   <div class="fig"><p class="fig-title">/${P} の区画（${comma(2**n)}個）のうち、使う分</p><div class="fill"><div style="width:${need/2**n*100}%"></div><span><b>${comma(need)}個 使う</b><b>空き ${comma(2**n-need)}個</b></span></div><p class="cap">ひとつ小さい /${P+1}（${comma(2**(n-1))}個）では、${comma(need)}個が入りきりません。</p></div>
@@ -1187,6 +1197,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.blk!==undefined){const i=+t.dataset.blk,inBl=!!t.closest('#s4Blocks');blkSel=i;r4(info(st.ip,st.p));if(inBl){const b=document.querySelector(`#s4Blocks [data-blk="${i}"]`);if(b)b.focus();}return;}
   if(t.dataset.dot!==undefined){dotSel=+t.dataset.dot;r3(info(st.ip,st.p));const b=document.querySelector(`[data-dot="${dotSel}"]`);if(b)b.focus();return;}
   if(t.dataset.base){st.base=+t.dataset.base;r5(info(st.ip,st.p));return;}
+  if(t.dataset.g){st.grow=+t.dataset.g;$('growIn').value=st.grow;r6();save();return;}
   if(t.dataset.h){st.hosts=+t.dataset.h;$('hostIn').value=st.hosts;r6();save();return;}
   if(t.id==='useP'){setP(+t.dataset.p);$('s3').scrollIntoView({behavior:'smooth'});return;}
   if(t.dataset.cp){setP(+t.dataset.cp);return;}
@@ -1196,11 +1207,12 @@ document.addEventListener('click',e=>{
   if(t.id==='qShow'){st.ip=Q.ip;st.p=Q.p;if(Q.base)st.base=Q.base;dotSel=null;render();$(Q.type==='wild'||Q.type==='wild2p'?'s7':Q.type==='count'?'s5':Q.type==='hosts'||Q.type==='prefix'?'s3':Q.type==='mask'?'s2':'s4').scrollIntoView({behavior:'smooth'});return;}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='qIn'){check(false);}else if(e.target.dataset&&e.target.dataset.cp){setP(+e.target.dataset.cp);}}});
+$('growIn').addEventListener('input',e=>{st.grow=e.target.value===''?NaN:Number(e.target.value);r6();if(okGrow(st.grow))save();});
 $('hostIn').addEventListener('input',e=>{st.hosts=e.target.value===''?NaN:Number(e.target.value);r6();if(Number.isInteger(st.hosts))save();});
 $('themeBtn').onclick=()=>{const cur=st.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');st.theme=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=st.theme;save();};
 
 $('ipZero').onclick=()=>{st.ip=0;$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value='0.0.0.0';dotSel=null;render();};
-$('hostIn').value=st.hosts;
+$('hostIn').value=st.hosts;$('growIn').value=st.grow;
 render();newQ();
 /* sidebar */
 (function(){const links=[...document.querySelectorAll('.side a')],side=$('side'),fab=$('tocFab'),scrim=$('sideScrim');
