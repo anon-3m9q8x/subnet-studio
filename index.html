@@ -807,6 +807,52 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   .quiz{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* 深掘り：ステップの終わりに付く、一段くわしい図（id は dp*）。押したときだけ動く */
+.deep{margin-top:44px;padding-top:22px;border-top:3px double var(--line)}
+.deep-h{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.5;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;word-break:auto-phrase}
+.deep-h>span{font:700 13px/1 var(--sans);color:var(--bg);background:var(--accent);border-radius:5px;padding:7px 9px}
+.deep .fig{margin-block:20px 26px}
+.dp-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:980px}
+.dp-card .at-stage{border-bottom:0}
+.dp-say{margin:12px 0 0;padding:12px 16px;border-radius:8px;background:var(--panel);font-size:15.5px;line-height:1.7;max-width:980px}
+.dp-say b:first-child{margin-right:.8em}
+.dp-say.ok b:first-child{color:var(--ok)}.dp-say.ng b:first-child{color:var(--ng)}
+.dp-node{transition:opacity .25s}.dp-node.off{opacity:.35}
+.dp-tag{font-size:13px;font-weight:700;text-anchor:middle;fill:var(--accent)}.dp-tag.ng{fill:var(--ng)}.dp-tag.ok{fill:var(--ok)}
+.at-wire.hi{stroke:var(--accent);stroke-width:4}
+.dp-nic{stroke:var(--fg);stroke-width:4;stroke-linecap:round}
+.at-pc.dp-hit rect.sc{stroke:var(--accent);stroke-width:3.5}
+.dp-reach{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:980px;margin-top:10px;font-size:13.5px;line-height:1.4;text-align:center}
+.dp-reach span{padding:8px 4px;border-radius:6px;border:1px dashed var(--line);color:var(--muted)}
+.dp-reach .on{border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.dp-tbl{max-width:980px;margin-top:12px;overflow-x:auto}.dp-tbl table{min-width:0}
+.dp-lan{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:760px}
+.dp-lan button{min-height:62px;padding:4px 0;border:1px solid var(--line);border-radius:8px;background:none;font-variant-numeric:tabular-nums;line-height:1.35}
+.dp-lan b{display:block;font:600 20px/1.3 var(--serif)}.dp-lan small{font-size:12.5px;color:var(--muted)}
+.dp-lan button[aria-pressed=true]{background:var(--accent-soft);border:2px solid var(--accent)}
+.dp-lan .in{border:2px dashed var(--ng)}.dp-lan .in small{color:var(--ng);font-weight:700}
+.dp-bits{display:grid;gap:4px;max-width:560px;margin-top:16px}
+.dp-bits>div{display:grid;grid-template-columns:58px repeat(8,minmax(0,1fr));gap:3px;align-items:center;font-variant-numeric:tabular-nums}
+.dp-bits i{font-style:normal;text-align:center;border-radius:4px;background:var(--host);color:var(--host-fg);line-height:32px;font-size:15px}
+.dp-bits i.n{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.dp-code{margin:12px 0 0;padding:12px 16px;border-radius:8px;background:var(--panel-2);font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;max-width:980px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dp-code .ng{color:var(--ng);font-weight:700}
+.dp-days{display:grid;grid-template-columns:minmax(104px,190px) repeat(6,minmax(0,1fr));gap:4px 3px;max-width:980px;font-size:13px;line-height:1.35;align-items:center}
+.dp-days code{font-size:13px;overflow-wrap:anywhere}
+.dp-days i{font-style:normal;text-align:center;min-height:38px;display:grid;place-items:center;border-radius:4px;color:var(--muted)}
+.dp-days .d{min-height:26px}.dp-days .now{color:var(--accent);font-weight:700;border-bottom:3px solid var(--accent);border-radius:0}
+.dp-days .use{background:var(--accent);color:var(--bg);font-weight:700}.dp-days .keep{background:var(--accent-soft);color:var(--accent)}.dp-days .fix{background:var(--host);color:var(--host-fg)}
+.dp-days .later{opacity:.22}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px;max-width:980px}
+.traps section{border:1px solid var(--line);border-left:5px solid var(--ng);border-radius:8px;padding:12px 16px;min-width:0}
+.traps h4{margin:0 0 8px;font-size:15.5px;line-height:1.5}
+.traps p{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;margin:0 0 4px;font-size:14px;line-height:1.7}
+.traps i{font-style:normal;font-weight:700;font-size:13px;line-height:1.85;color:var(--ng)}.traps p+p i{color:var(--ok)}
+.traps code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;overflow-wrap:anywhere}
+.dp-day{display:flex;align-items:center;gap:10px}.dp-day input{width:min(240px,46vw);min-height:44px;accent-color:var(--accent)}
+.dp-tbl code{overflow-wrap:anywhere}.dp-tbl th{white-space:nowrap}
+@media(max-width:640px){.dp-card .at-stage svg{width:max(100%,calc(var(--w)*.85))}.dp-lan{grid-template-columns:repeat(4,minmax(0,1fr))}.dp-reach{font-size:12.5px}.dp-days{grid-template-columns:86px repeat(6,minmax(0,1fr))}.dp-days,.dp-days code{font-size:12px}}
+.deep a{color:var(--accent)}
 </style>
 </head>
 <body data-ver="4">
@@ -859,6 +905,18 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
       <div class="c-lab"><span>最小値 0<small>全部0：00000000</small></span><span>最大値 255<small>全部1：11111111</small></span></div>
       <div class="c-brace">0 も 1個と数えるので、<b>総数は 255 + 1 = 256通り</b>（= 2<sup>8</sup>）</div>
     </div>
+  </div>
+  <div class="deep">
+    <h3 class="deep-h"><span>深掘り</span>番号の範囲で、どこまで届くかが決まっている</h3>
+    <div class="fig" id="dpKind">
+      <p class="fig-title">上のバーの番号へ送ると、どこまで届く？（番号を押すとバーに入ります）</p>
+      <div class="chips"><button type="button" data-ip="192.168.10.77">192.168.10.77</button><button type="button" data-ip="172.20.0.5">172.20.0.5</button><button type="button" data-ip="172.32.0.5">172.32.0.5</button><button type="button" data-ip="100.64.0.9">100.64.0.9</button><button type="button" data-ip="169.254.7.7">169.254.7.7</button><button type="button" data-ip="127.0.0.1">127.0.0.1</button><button type="button" data-ip="224.0.0.5">224.0.0.5</button><button type="button" data-ip="8.8.8.8">8.8.8.8</button></div>
+      <div class="dp-card" id="dpKindFig"></div>
+      <div class="dp-reach" id="dpKindReach"></div>
+      <p class="dp-say" id="dpKindSay" aria-live="polite"></p>
+      <div class="actions"><button type="button" class="btn primary" id="dpKindGo">送る</button></div>
+    </div>
+    <div class="traps"><section><h4>PC の番号が 169.254 で始まり、どこにもつながらない</h4><p><i>原因</i><span>DHCP サーバーから返事が無く、PC が自分で番号を付けた</span></p><p><i>直し方</i><span>線と VLAN、DHCP サーバー、ルーターの <code>ip helper-address</code> を順に確かめる</span></p></section><section><h4>172 で始まるので社内の番号だと思ったら、外の番号だった</h4><p><i>原因</i><span>プライベートは 172.16〜172.31 だけ。172.32 からはグローバル</span></p><p><i>直し方</i><span>社内には 172.16〜172.31 を使う。ACL は <code>172.16.0.0 0.15.255.255</code> と書く</span></p></section></div>
   </div>
 </section>
 
@@ -936,6 +994,18 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
   <label class="fig-title" for="baseIn" style="display:block">分割前の/の数字（分割後は上のバー）</label>
   <div class="base-row"><span aria-hidden="true">/</span><input id="baseIn" class="host-in" type="number" min="1" max="31" step="1" value="24" inputmode="numeric"></div>
   <div id="s5Body"></div>
+  <div class="deep">
+    <h3 class="deep-h"><span>深掘り</span>分割の逆：左からそろうビットまで戻すと、1行にまとまる</h3>
+    <div class="fig">
+      <p class="fig-title">使っている /24 を選ぶと、まとめた1行が決まる（押して選ぶ）</p>
+      <div class="chips" id="dpSumEx"><button type="button" data-set="8,9,10,11">8〜11</button><button type="button" data-set="8,9,10">8〜10</button><button type="button" data-set="9,10">9 と 10</button><button type="button" data-set="11,12">11 と 12</button></div>
+      <div class="dp-lan" id="dpSumLan"></div>
+      <div class="dp-bits" id="dpSumBits"></div>
+      <pre class="dp-code" id="dpSumCode"></pre>
+      <p class="dp-say" id="dpSumSay" aria-live="polite"></p>
+      <p class="cap">余分な番号あての通信が隣と往復し続けないように、まとめる側のルーターには行き止まりの経路（Null0）を置く。その動きは <a href="https://network-studio.pages.dev/#ch03/pick" target="_blank" rel="noopener">Network Studio 3章</a> で見られます。</p>
+    </div>
+  </div>
 </section>
 
 <section class="ch v4" id="s7">
@@ -1095,6 +1165,25 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <p class="fig-title">EUI-64 を使う所・使わない所</p>
     <div class="mcs"><div class="mc"><h3><span class="mk-ng">✕</span> パソコン・スマホで EUI-64</h3><div class="fl"><span>自宅</span><i>…:</i><span class="n">21a:2bff:fe3c:4d5e</span></div><div class="fl"><span>カフェ</span><i>…:</i><span class="n">21a:2bff:fe3c:4d5e</span></div><p>どこでも後半が同じ → 追跡されるおそれ</p></div><div class="mc"><h3><span class="mk-ok">○</span> パソコン・スマホはランダム</h3><div class="fl"><span>自宅</span><i>…:</i><span>8c1f:42d7:905b:e36a</span></div><div class="fl"><span>カフェ</span><i>…:</i><span>3e90:b7c4:1d2f:58a6</span></div><p>後半が変わる → 同じ機器と分かりにくい</p></div><div class="mc"><h3><span class="mk-ok">○</span> ルーターでは今も使う</h3><code>ipv6 address 2001:db8:1::/64 eui-64</code></div></div>
   </div>
+  <div class="deep">
+    <h3 class="deep-h"><span>深掘り</span>番号を自分で作るか、もらうかは、RA の3つの旗で決まる</h3>
+    <div class="fig">
+      <p class="fig-title">ルーターが配る RA（タイプ134）の旗を変えて、PC をつなぐ</p>
+      <div class="chips" id="dpRaFlags"><button type="button" data-f="A">A＝<b></b>　自分で作ってよい</button><button type="button" data-f="M">M＝<b></b>　番号は DHCPv6 で</button><button type="button" data-f="O">O＝<b></b>　ほかの情報は DHCPv6 で</button></div>
+      <div class="dp-card" id="dpRaFig"></div>
+      <div class="actions"><button type="button" class="btn primary" id="dpRaGo">PC をつなぐ</button></div>
+      <p class="dp-say" id="dpRaSay" aria-live="polite"></p>
+      <div class="dp-tbl" id="dpRaTbl"></div>
+    </div>
+    <div class="fig">
+      <p class="fig-title">外へ出るときの番号は、毎日入れ替わる（一時アドレス）</p>
+      <div class="dp-day"><label for="dpDay" class="cap" style="margin:0">今日は</label><input type="range" id="dpDay" min="0" max="5" value="1"><b class="pfx-val" id="dpDayV" style="font-size:22px"></b></div>
+      <div class="dp-days" id="dpDays" style="margin-top:12px"></div>
+      <p class="dp-say" id="dpDaySay" aria-live="polite"></p>
+      <p class="cap">標準（RFC 8981）の初めの値の例です。替わる間隔や残る日数は OS で違います。</p>
+    </div>
+    <div class="traps"><section><h4>M を 1 にしたのに、PC に記録の無い番号も付いている</h4><p><i>原因</i><span>A が 1 のまま。M と A は別の旗なので、両方の番号が付く</span></p><p><i>直し方</i><span>ルーターで <code>ipv6 nd prefix 2001:db8:1::/64 2592000 604800 no-autoconfig</code> のように A を 0 にする</span></p></section><section><h4>DHCPv6 だけにしたら、つながらないスマホがある</h4><p><i>原因</i><span>DHCPv6 で番号をもらわない機器がある（Android など）</span></p><p><i>直し方</i><span>その LAN では A を 1 にし、SLAAC も使えるようにする</span></p></section></div>
+  </div>
 </section>
 <section class="ch v6" id="v6s8">
   <div class="ch-num">IPv6　ステップ 8</div>
@@ -1107,6 +1196,32 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     </div>
     <div class="actions"><button type="button" class="btn" id="atAuto" aria-pressed="false">▶ 順番に自動で見る</button><button type="button" class="btn" id="atReplay">↻ もう一度再生</button></div>
     <div class="fl" style="margin-top:12px"><span>2001:db8::/32</span><i>＝ 説明用のアドレス（実際には使わない）</i></div>
+  </div>
+  <div class="deep">
+    <h3 class="deep-h"><span>深掘り</span>相手を探すとき、IPv6 は関係ない機器を起こさない</h3>
+    <div class="fig">
+      <p class="fig-title">MAC アドレスを調べる：ARP と NS で、働く機器の数を比べる</p>
+      <div class="chips" id="dpNdMode"><button type="button" data-m="arp">IPv4：ARP</button><button type="button" data-m="ns">IPv6：NS と NA</button><button type="button" data-m="dad">IPv6：番号の重複を確かめる</button></div>
+      <div class="chips" id="dpDupBox" hidden><button type="button">同じ番号の機器がいる</button></div>
+      <div class="dp-card" id="dpNdFig"></div>
+      <div class="actions"><button type="button" class="btn primary" id="dpNdGo">問い合わせる</button></div>
+      <p class="dp-say" id="dpNdSay" aria-live="polite"></p>
+      <div class="dp-tbl" id="dpNdAddr"></div>
+      <p class="cap">探す番号は、上のバーの IPv6 アドレスです。下6けた（24ビット）が宛先に入ります。この宛先を要請ノードマルチキャストと呼びます。</p>
+    </div>
+    <div class="traps"><section><h4>ACL の最後に deny を書いたら、隣とも通信できない</h4><p><i>原因</i><span>IPv6 の ACL は、書かなくても NS と NA を通す。<code>deny ipv6 any any log</code> を自分で書くと、それより先に当たって止まる</span></p><p><i>直し方</i><span>deny の上に <code>permit icmp any any nd-na</code> と <code>permit icmp any any nd-ns</code> を書く</span></p></section></div>
+  </div>
+  <div class="deep">
+    <h3 class="deep-h"><span>深掘り</span>次の相手が fe80:: なら、出口のポートも要る</h3>
+    <div class="fig">
+      <p class="fig-title">R1 の2本の線の先に、どちらも fe80::2 がいる</p>
+      <div class="chips" id="dpNhWay"><button type="button" data-w="none">fe80::2 だけ書く</button><button type="button" data-w="a">Gi0/0 も書く</button><button type="button" data-w="b">Gi0/1 も書く</button></div>
+      <div class="dp-card" id="dpNhFig"></div>
+      <pre class="dp-code" id="dpNhCode"></pre>
+      <p class="dp-say" id="dpNhSay" aria-live="polite"></p>
+      <div class="actions"><button type="button" class="btn primary" id="dpNhGo">PC から送る</button></div>
+      <p class="cap">OSPFv3 などで自動で学んだ経路も、次の相手は fe80:: になります。<code>show ipv6 route</code> では <code>via FE80::2, GigabitEthernet0/0</code> のように、出口と組で出ます。</p>
+    </div>
   </div>
 </section>
 <section class="ch v6" id="v6s9">
@@ -1206,6 +1321,7 @@ function render(){
   if(document.activeElement!==$('ipIn'))$('ipIn').value=ipStr(st.ip);
   $('ctlSum').innerHTML=`区画 <b>${ipStr(I.net)}/${st.p}</b>（${comma(I.size)}個）・ 使える台数 <b>${comma(I.usable)}台</b>`;
   r1(I);r2(I);r3(I);r4(I);r5(I);r6();r7(I);renderCheat();save();
+  window.SS4={ip:st.ip,p:st.p,str:ipStr(st.ip)};dispatchEvent(new Event('ss4')); // 深掘りの図へ知らせる
 }
 
 function r1(I){$('s1Bits').innerHTML=octetGrid(I.ip,{click:'flip',weights:true,sum:true,zoom:true});if(zoomI!==null)drawZoom();}
@@ -1761,6 +1877,7 @@ function apply(src,g2,p2){
   const hb=BigInt(128-p),net=fromBig((toBig(g)>>hb)<<hb);
   $('b6Sum').innerHTML=`区画 <b>${compress(net)}/${p}</b>（2<sup>${128-p}</sup>個）${p<64?`・ /64 が <b>2<sup>${64-p}</sup>個</b>入る`:''}`;
   try{localStorage.setItem(KEY6,compress(g)+'/'+p)}catch(e){}
+  window.SS6={g,p};dispatchEvent(new CustomEvent('ss6',{detail:window.SS6})); // 深掘りの図へ知らせる
   busy=false;
 }
 window.V6changed=apply;
@@ -1862,6 +1979,167 @@ $('v6s5').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(b.dataset.ld){p=+b.dataset.ld;sel=1;draw()}
   else if(b.dataset.room){sel=+b.dataset.room;draw();$('ldLand').querySelector(`[data-room="${sel}"]`).focus({preventScroll:true})}});
 draw();
+})();
+</script>
+<script>
+/* 深掘り：IPv4 ステップ1・6、IPv6 ステップ7・8。図は「送る」などを押したときだけ動く */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),{compress,hex4}=window.V6,RT=window.SS_RT||'',RM=matchMedia('(prefers-reduced-motion: reduce)');
+/* ---- 部品 ---- */
+const T=(x,y,t,c='at-name')=>t?`<text class="${c}" x="${x}" y="${y}">${t}</text>`:'';
+const rt=(x,y,n='',a='')=>`<g class="dp-node"><svg x="${x-44}" y="${y-36}" width="88" height="70" viewBox="0 0 100 80" overflow="visible">${RT}</svg>${T(x,y+52,n)}${T(x,y+70,a,'at-addr')}</g>`;
+const pc=(x,y,n='',a='',id='')=>`<g class="dp-node"><g class="at-pc"${id?` data-pc="${id}"`:''}><rect class="sc" x="${x-26}" y="${y-22}" width="52" height="34" rx="4"/><rect class="in" x="${x-21}" y="${y-17}" width="42" height="24" rx="2"/><path d="M${x} ${y+12}v8M${x-12} ${y+21}h24"/></g>${T(x,y+42,n)}${T(x,y+60,a,'at-addr')}</g>`;
+const srv=(x,y,n='',a='')=>`<g class="dp-node at-pc"><rect class="sc" x="${x-22}" y="${y-24}" width="44" height="20" rx="4"/><rect class="sc" x="${x-22}" y="${y}" width="44" height="20" rx="4"/><path d="M${x-13} ${y-14}h.1M${x-13} ${y+10}h.1M${x} ${y-14}h12M${x} ${y+10}h12"/></g>${T(x,y+42,n)}${T(x,y+60,a,'at-addr')}`;
+const sw=(x,y,n)=>`<g class="at-pc"><rect class="sc" x="${x-30}" y="${y-15}" width="60" height="30" rx="5"/><path d="M${x-18} ${y-4}h32m-6-4l6 4l-6 4M${x+18} ${y+6}h-32m6-4l-6 4l6 4"/></g>${T(x,y+34,n)}`;
+const cloud=(x,y,t)=>`<path class="at-cloud" d="M${x-52} ${y+18}a22 22 0 0 1 6-38a28 28 0 0 1 48-12a26 26 0 0 1 46 14a20 20 0 0 1 4 36z"/><text class="at-cloud-t" x="${x}" y="${y+8}">${t}</text>`;
+const wire=(...p)=>`<polyline class="at-wire" fill="none" points="${p.join(' ')}"/>`;
+const stage=(id,w,h,label,inner)=>{$(id).innerHTML=`<span class="at-hint">← 図は横にスクロールできます →</span><div class="at-stage"><svg viewBox="0 0 ${w} ${h}" style="--w:${w}px" role="img" aria-label="${label}">${inner}<g data-fx></g></svg></div>`;return $(id).querySelector('svg')};
+const say=(id,h,c='')=>{$(id).className='dp-say '+c;$(id).innerHTML=h};
+/* 1つの図につき1つの再生。もう一度押すと前の再生は止まる */
+const RUN={};
+function player(svg,key){
+  const my=RUN[key]=(RUN[key]||0)+1,fx=svg.querySelector('[data-fx]'),live=()=>RUN[key]===my;fx.innerHTML='';
+  const add=h=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;fx.append(g);return g};
+  const wait=ms=>new Promise(r=>setTimeout(r,RM.matches?0:ms));
+  async function send(pts,label,{ms=900,ng=false,stop=false,keep=false}={}){
+    if(!live())return false;
+    const g=add(`<g class="at-pk"><rect x="-7" y="-7" width="14" height="14" rx="3"/><text y="-13">${label}</text></g>`),L=[];let sum=0;
+    if(ng)g.querySelector('rect').style.fill='var(--ng)';
+    for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(d);sum+=d}
+    const box=svg.parentElement,follow=x=>{if(box.scrollWidth>box.clientWidth+2)box.scrollLeft=x/svg.viewBox.baseVal.width*box.scrollWidth-box.clientWidth/2};
+    const at=k=>{let d=k*sum,i=0;while(i<L.length-1&&d>L[i])d-=L[i++];const q=L[i]?Math.min(1,d/L[i]):1;const x=pts[i][0]+(pts[i+1][0]-pts[i][0])*q;follow(x);g.setAttribute('transform',`translate(${x} ${pts[i][1]+(pts[i+1][1]-pts[i][1])*q})`)};
+    if(RM.matches)at(1);else await new Promise(r=>{let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/ms);at(k);k<1&&live()?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+    if(!live())return false;
+    if(!keep)g.remove();if(stop){const e=pts[pts.length-1];add(`<text class="at-x" x="${e[0]}" y="${e[1]+10}">✕</text>`)}
+    return true}
+  return {add,wait,send,live}}
+const press=(root,sel,fn)=>$(root).addEventListener('click',e=>{const b=e.target.closest(sel);if(b)fn(b)});
+const mark=(root,sel,on)=>$(root).querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(!!on(b))));
+
+/* ---- IPv4 ステップ1：アドレスの種類と届く範囲 ---- */
+(()=>{
+const ip=s=>s.split('.').reduce((a,b)=>a*256+ +b,0);
+// [先頭, /の数字, 名前, 届く所（0自分 1同じLAN 2社内 3通信会社の中 4インターネット -1送り先に使わない）, 説明]
+const R=[['0.0.0.0',8,'まだ番号が無いことを表す',-1,'送り先には使わない。番号をもらう前の PC が、送信元に 0.0.0.0 と書く。'],
+['10.0.0.0',8,'プライベート',2,'社内や家の中だけで使う。インターネットには道が無いので、出るときは NAT で別の番号に替える。'],
+['100.64.0.0',10,'通信会社の NAT 用（CGNAT）',3,'通信会社が、契約者へ配る番号を節約するために使う。プライベートとは別の範囲。'],
+['127.0.0.0',8,'ループバック',0,'自分の中で折り返す。線には出ない。'],
+['169.254.0.0',16,'リンクローカル（APIPA）',1,'DHCP から返事が無いとき、PC が自分で付ける。ルーターは越えられない。'],
+['172.16.0.0',12,'プライベート',2,'172.16〜172.31 まで。/12 なので、第2オクテットの途中で切れる。'],
+['192.0.2.0',24,'説明用',-1,'本や資料の例に書くための番号。実際の機器には付けない。'],
+['192.168.0.0',16,'プライベート',2,'家や小さな会社でよく使う。インターネットへは NAT で出る。'],
+['198.51.100.0',24,'説明用',-1,'本や資料の例に書くための番号。実際の機器には付けない。'],
+['203.0.113.0',24,'説明用',-1,'本や資料の例に書くための番号。実際の機器には付けない。'],
+['224.0.0.0',4,'マルチキャスト',1,'グループ宛て。224.0.0.x はルーターを越えない（ほかは、ルーターに設定すれば越えられる）。'],
+['240.0.0.0',4,'予約',-1,'将来のために空けてある。最後の 255.255.255.255 だけは、同じ LAN の全員宛て。']];
+const kind=v=>{if(v===4294967295)return ['255.255.255.255',32,'同じ LAN の全員宛て',1,'ブロードキャスト。ルーターは越えない。'];return R.find(r=>Math.floor(v/2**(32-r[1]))===Math.floor(ip(r[0])/2**(32-r[1])))||[null,0,'グローバル',4,'世界で1つの番号。インターネットの向こうまで届く。']};
+const X=[70,205,345,480,615];let cur;
+const svg=stage('dpKindFig',690,190,'PC から、社内、通信会社、インターネットへ続く道',wire('70,95','615,95')+pc(70,95,'PC')+rt(205,95,'社内ルーター')+rt(345,95,'会社の出口')+cloud(480,93,'通信会社')+cloud(615,93,'インターネット'));
+const LAB=['自分の中','同じ LAN','社内','通信会社の中','インターネット'];
+function draw(){const I=window.SS4;if(!I)return;const v=I.ip;cur=kind(v);cur.ip=I.str;RUN.kind=(RUN.kind||0)+1;svg.querySelector('[data-fx]').innerHTML='';
+  $('dpKindReach').innerHTML=LAB.map((t,i)=>`<span class="${i<=cur[3]?'on':''}">${t}</span>`).join('');
+  $('dpKind').querySelectorAll('[data-ip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ip===I.str)));
+  say('dpKindSay',`<b>${I.str} は ${cur[2]}${cur[0]?`（${cur[0]}/${cur[1]}）`:''}</b>${cur[4]}`)}
+$('dpKindGo').onclick=async()=>{const p=player(svg,'kind'),k=cur[3],l=cur.ip;
+  if(k===-1){p.add(T(150,60,'送り先に使わない','dp-tag ng'));return}
+  if(k===0){await p.send([[70,95],[110,40],[70,18],[30,40],[70,95]],l,{ms:1300});if(p.live())p.add(T(150,60,'自分に戻った','dp-tag ok'));return}
+  if(k===4){if(await p.send([[70,95],[615,95]],l,{ms:2200}))p.add(T(615,45,'届いた','dp-tag ok'));return}
+  const end={1:X[1]-52,2:X[3]-62,3:X[4]-62}[k];
+  if(await p.send([[70,95],[end,95]],l,{ms:k*650,stop:true}))p.add(T(end,48,{1:'ルーターを越えない',2:'道が無い',3:'ここまで'}[k],'dp-tag ng'))};
+addEventListener('ss4',draw);draw();
+})();
+
+/* ---- IPv4 ステップ6：経路をまとめる ---- */
+(()=>{
+const on=new Set([8,9,10]);
+function draw(){
+  $('dpSumLan').innerHTML=[8,9,10,11,12,13,14,15].map(n=>`<button type="button" data-n="${n}" aria-pressed="${on.has(n)}"><small>192.168.</small><b>${n}</b><small></small></button>`).join('');
+  const a=[...on].sort((x,y)=>x-y);
+  if(!a.length){$('dpSumBits').innerHTML='';$('dpSumCode').textContent='';say('dpSumSay','<b>LAN を押して選んでください</b>');return}
+  let k=8;while(Math.floor(a[0]/2**(8-k))!==Math.floor(a[a.length-1]/2**(8-k)))k--;
+  const size=2**(8-k),base=a[0]-a[0]%size,ex=[];for(let n=base;n<base+size;n++)if(!on.has(n))ex.push(n);
+  $('dpSumLan').querySelectorAll('button').forEach(b=>{const n=+b.dataset.n;if(ex.includes(n)){b.classList.add('in');b.lastElementChild.textContent='余分'}else b.lastElementChild.textContent=on.has(n)?'使う':'—'});
+  $('dpSumBits').innerHTML=a.map(n=>`<div><span>.${n}.</span>${n.toString(2).padStart(8,'0').split('').map((c,i)=>`<i class="${i<k?'n':''}">${c}</i>`).join('')}</div>`).join('');
+  const net=`192.168.${base}.0/${16+k}`;
+  $('dpSumCode').textContent=a.length===1?`${net}（まとめる相手がいない）`:`${a.map(n=>`192.168.${n}.0/24`).join('\n')}\n　↓ ${a.length}行を1行に\n${net}`;
+  say('dpSumSay',a.length===1?'<b>1つだけ</b>もう1つ選ぶと、そろっているビットの数が変わる。':`<b>${net}</b>第3オクテットは左から ${k}ビットが同じ。16 + ${k} = /${16+k}。`+(ex.length?` 使っていない ${ex.map(n=>'.'+n+'.').join('、')} も範囲に入ってしまう。`:' 余分は無く、ちょうど収まる。'),ex.length?'ng':'ok')}
+press('dpSumLan','[data-n]',b=>{const n=+b.dataset.n;on.has(n)?on.delete(n):on.add(n);draw();$('dpSumLan').querySelector(`[data-n="${n}"]`).focus({preventScroll:true})});
+press('dpSumEx','[data-set]',b=>{on.clear();b.dataset.set.split(',').forEach(n=>on.add(+n));draw()});
+draw();
+})();
+
+/* ---- IPv6 ステップ7：RA の3つの旗 ---- */
+(()=>{
+const f={A:1,M:0,O:0};
+const svg=stage('dpRaFig',640,236,'ルーターと DHCPv6 サーバーから、PC が番号をもらう流れ',wire('110,140','320,140','540,60')+wire('320,140','518,170')+pc(110,140,'PC')+sw(320,140,'スイッチ')+rt(540,60,'ルーター')+srv(540,170,'DHCPv6 サーバー'));
+const PC=[110,140],SW=[320,140],RO=[525,65],DH=[515,168];
+const NAME=()=>f.A&&f.M?'両方もらう':f.M?'ステートフル DHCPv6':f.A?(f.O?'ステートレス DHCPv6':'SLAAC だけ'):'番号が付かない';
+function draw(){RUN.ra=(RUN.ra||0)+1;svg.querySelector('[data-fx]').innerHTML='';
+  mark('dpRaFlags','[data-f]',b=>f[b.dataset.f]);$('dpRaFlags').querySelectorAll('[data-f]').forEach(b=>b.querySelector('b').textContent=f[b.dataset.f]);
+  const ad=[f.A&&'PC が自分で作る',f.M&&'DHCPv6 からもらう'].filter(Boolean).join(' ＋ ')||'リンクローカル（fe80::）だけ';
+  $('dpRaTbl').innerHTML=`<table><tbody><tr><th>IPv6 アドレス</th><td>${ad}</td></tr><tr><th>DNS サーバー</th><td>${f.M||f.O?'DHCPv6 からもらう':'RA に書いてあれば、そこから'}</td></tr><tr><th>デフォルトゲートウェイ</th><td><b>いつも RA の送り主</b></td></tr></tbody></table>`;
+  say('dpRaSay',`<b>${NAME()}</b>`+(f.A&&f.M?'1台に2種類の番号が付く。DHCPv6 の番号だけにしたいなら、A を 0 にする。':f.M?'誰に何番を貸したか、サーバーに記録が残る。':f.A&&f.O?'番号は自分で作り、DNS などの情報だけを聞く。':f.A?'サーバーは要らない。前半 64ビットを教わり、後半は自分で作る。':'同じリンクの中でしか話せない。'),!f.A&&!f.M?'ng':'')}
+press('dpRaFlags','[data-f]',b=>{f[b.dataset.f]^=1;draw()});
+$('dpRaGo').onclick=async()=>{const p=player(svg,'ra');
+  if(!await p.send([RO,SW,PC],`RA：A=${f.A} M=${f.M} O=${f.O}`,{ms:1300}))return;
+  let y=208;const got=(t,c='ok')=>{p.add(T(110,y,t,'dp-tag '+c));y+=18};
+  if(f.A){await p.wait(250);if(!await p.send([PC,[60,95],[110,60],[160,95],PC],'自分で作る',{ms:1100}))return;got('自分で作った番号')}
+  if(f.M||f.O){if(!await p.send([PC,SW,DH],f.M?'番号と DNS をください':'DNS だけ教えて',{ms:1000}))return;if(!await p.send([DH,SW,PC],f.M?'番号と DNS':'DNS',{ms:1000}))return;if(f.M)got('もらった番号')}
+  if(!f.A&&!f.M&&p.live())got('fe80:: だけ','ng')};
+draw();
+// 一時アドレス：RFC 8981 の既定（新しい通信に1日、覚えておくのは2日）
+const ID=['8c1f:42d7:…','3e90:b7c4:…','a5d2:09ef:…','61bb:7c38:…','f047:d1a6:…'];
+const days=()=>{const d=+$('dpDay').value;$('dpDayV').textContent=`${d+1}日目`;
+  $('dpDays').innerHTML='<i></i>'+[0,1,2,3,4,5].map(i=>`<i class="d${i===d?' now':''}">${i+1}日目</i>`).join('')+`<code>変えない番号</code>`+[0,1,2,3,4,5].map(i=>`<i class="fix${i>d?' later':''}">待つ</i>`).join('')+ID.map((x,k)=>`<code>${x}</code>`+[0,1,2,3,4,5].map(i=>`<i class="${i===k?'use':i===k+1?'keep':''}${i>d?' later':''}">${i===k?'使う':i===k+1?'続き':''}</i>`).join('')).join('');
+  say('dpDaySay',d<5?`<b>${ID[d]} で外へ出る</b>${d?`前の日の ${ID[d-1]} は、つないだままの通信のためだけに残る。`:'外から見える番号は、毎日変わる。'}`:`<b>6日目も、また新しい番号に替わる</b>（この図では省略）`)};
+$('dpDay').addEventListener('input',days);days();
+})();
+
+/* ---- IPv6 ステップ8：隣を探す ---- */
+(()=>{
+let m='arp',dup=false;const Y=[42,104,166,228],X=280,NIC=236;
+const svg=stage('dpNdFig',415,290,'PC がスイッチを通して4台に問い合わせる図',wire('45,130','140,130')+Y.map(y=>wire('140,130',`${NIC},${y}`)+`<line class="dp-nic" x1="${NIC}" y1="${y-13}" x2="${NIC}" y2="${y+13}"/>`+pc(X,y,'','','d'+y)).join('')+pc(45,130,'聞く PC')+sw(140,130,'')+T(140,104,'スイッチ')+T(NIC,274,'NIC','at-addr mute')+`<g data-names></g>`);
+let g=[0x2001,0xdb8,0xabcd,0x12,0,0,0,0x1a];
+const low=()=>[g[6]&255,g[7]],sol=()=>`ff02::1:ff${(g[6]&255).toString(16).padStart(2,'0')}:${hex4(g[7])}`;
+const INFO={arp:['IPv4 の ARP','ff:ff:ff:ff:ff:ff（全員）','全部の機器が受け取り、CPU で「自分のこと？」と調べる。'],ns:['IPv6 の NS（タイプ135）','','スイッチが全ポートに流しても、関係ない機器は NIC の所で捨てる。CPU は働かない。'],dad:['重複の確認（DAD）','','自分がこれから使う番号を聞く。送信元は、まだ番号が無いので「::」。']};
+function draw(){RUN.nd=(RUN.nd||0)+1;svg.querySelector('[data-fx]').innerHTML='';svg.querySelectorAll('.dp-hit').forEach(e=>e.classList.remove('dp-hit'));
+  mark('dpNdMode','[data-m]',b=>b.dataset.m===m);$('dpDupBox').hidden=m!=='dad';mark('dpDupBox','button',()=>dup);
+  svg.querySelector('[data-names]').innerHTML=Y.map((y,i)=>`<text class="at-addr" style="text-anchor:start" x="${X+34}" y="${y+4}">${i!==2?'別の番号':m==='dad'&&!dup?'別の番号':m==='dad'?'同じ番号':'探す相手'}</text>`).join('');
+  const [a,b]=low(),mac=`33:33:ff:${[a,b>>8,b&255].map(n=>n.toString(16).padStart(2,'0')).join(':')}`;
+  $('dpNdAddr').innerHTML=m==='arp'?`<table><tbody><tr><th>宛先 MAC</th><td><code>ff:ff:ff:ff:ff:ff</code>（全員宛て）</td></tr></tbody></table>`:`<table><tbody><tr><th>${m==='dad'?'使いたい番号':'探す番号'}</th><td><code>${g.map(hex4).join(':').slice(0,-7)}<b style="color:var(--accent)">${g.map(hex4).join(':').slice(-7)}</b></code></td></tr><tr><th>宛先 IPv6</th><td><code>ff02::1:ff<b style="color:var(--accent)">${sol().slice(-7)}</b></code></td></tr><tr><th>宛先 MAC</th><td><code>${mac}</code></td></tr></tbody></table>`;
+  say('dpNdSay',`<b>${INFO[m][0]}</b>${INFO[m][2]}`)}
+press('dpNdMode','[data-m]',b=>{m=b.dataset.m;draw()});press('dpDupBox','button',()=>{dup=!dup;draw()});
+$('dpNdGo').onclick=async()=>{draw();const p=player(svg,'nd'),hit=y=>svg.querySelector(`[data-pc="d${y}"]`).classList.add('dp-hit');
+  if(!await p.send([[45,130],[140,130]],m==='arp'?'誰？':m==='ns'?'NS':'使っている人は？',{ms:800}))return;
+  const takes=i=>m==='arp'||i===2&&(m==='ns'||dup);
+  await Promise.all(Y.map((y,i)=>p.send([[140,130],[takes(i)?X:NIC-12,y]],'',{ms:takes(i)?950:800,stop:!takes(i)})));if(!p.live())return;
+  Y.forEach((y,i)=>{if(takes(i)){hit(y);p.add(`<text class="dp-tag ${m==='arp'&&i!==2?'ng':'ok'}" style="text-anchor:start" x="${X+34}" y="${y+22}">${m==='arp'&&i!==2?'調べて捨てる':'自分のことだ'}</text>`)}});
+  if(m==='dad'&&!dup){await p.wait(900);if(p.live()){p.add(T(45,92,'返事なし','dp-tag ok'));say('dpNdSay','<b>この番号を使ってよい</b>待っても返事（NA）が無ければ、重なっていない。','ok')}return}
+  await p.wait(500);if(!await p.send([[X,Y[2]],[140,130],[45,130]],m==='arp'?'私です':'NA',{ms:1200}))return;
+  if(m==='dad'){p.add(T(45,92,'使わない','dp-tag ng'));say('dpNdSay','<b>重なっているので、この番号は使わない</b>相手は返事（NA、タイプ136）を全員宛ての ff02::1 に送る。','ng')}
+  else say('dpNdSay',m==='arp'?'<b>4台の CPU が働いた</b>必要だったのは1台だけ。台数が多い LAN ほど、むだが増える。':'<b>働いた CPU は1台だけ</b>下6けたが同じ機器だけが受け取る。返事（NA、タイプ136）で MAC アドレスが分かる。',m==='arp'?'ng':'ok')};
+addEventListener('ss6',e=>{g=e.detail.g;draw()});if(window.SS6)g=window.SS6.g;draw();
+})();
+
+/* ---- IPv6 ステップ8：次の相手はリンクローカル ---- */
+(()=>{
+let w='none';
+const svg=stage('dpNhFig',660,250,'R1 から2本の線が出て、どちらの先も fe80::2',wire('75,120','215,120')+`<line class="at-wire" data-l="a" x1="215" y1="120" x2="420" y2="60"/><line class="at-wire" data-l="b" x1="215" y1="120" x2="420" y2="175"/>`+wire('420,60','568,60')+pc(75,120,'PC')+rt(215,120,'R1')+rt(420,60,'')+rt(420,175,'')+T(420,18,'R2　fe80::2','at-addr')+T(420,232,'R3　fe80::2','at-addr')+srv(590,60,'サーバー','2001:db8:2::10')+T(296,76,'Gi0/0','at-addr mute')+T(296,172,'Gi0/1','at-addr mute'));
+const V={none:['ipv6 route 2001:db8:2::/64 fe80::2','<span class="ng">% Interface has to be specified for a link-local nexthop</span>','<b>設定できない</b>fe80::2 は、線ごとに別の機器がいてよい番号。どちらの線の fe80::2 か分からない。','ng'],
+a:['ipv6 route 2001:db8:2::/64 GigabitEthernet0/0 fe80::2','','<b>届く</b>Gi0/0 の先の fe80::2、つまり R2 だと決まる。','ok'],
+b:['ipv6 route 2001:db8:2::/64 GigabitEthernet0/1 fe80::2','','<b>設定は通るが、届かない</b>Gi0/1 の先の fe80::2 は R3。サーバーへの道を知らない。','ng']};
+function draw(){RUN.nh=(RUN.nh||0)+1;svg.querySelector('[data-fx]').innerHTML='';mark('dpNhWay','[data-w]',b=>b.dataset.w===w);
+  svg.querySelectorAll('[data-l]').forEach(l=>l.classList.toggle('hi',l.dataset.l===w));
+  $('dpNhCode').innerHTML=`R1(config)# ${V[w][0]}${V[w][1]?'\n'+V[w][1]:''}`;say('dpNhSay',V[w][2],V[w][3])}
+press('dpNhWay','[data-w]',b=>{w=b.dataset.w;draw()});
+$('dpNhGo').onclick=async()=>{const p=player(svg,'nh');
+  if(w==='none'){if(await p.send([[75,120],[163,120]],'データ',{ms:700,stop:true}))p.add(T(163,80,'経路が無い','dp-tag ng'));return}
+  if(!await p.send([[75,120],[215,120]],'データ',{ms:600}))return;
+  if(w==='a'){if(await p.send([[215,120],[420,60],[590,60]],'データ',{ms:1500}))p.add(T(590,24,'届いた','dp-tag ok'))}
+  else if(await p.send([[215,120],[385,166]],'データ',{ms:900,stop:true}))p.add(T(500,180,'道を知らない','dp-tag ng'))};
+draw();
+})();
 })();
 </script>
 </body>
