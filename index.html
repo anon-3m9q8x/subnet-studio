@@ -326,7 +326,7 @@ body[data-ver="4"] .v6,body[data-ver="6"] .v4{display:none!important}
 /* 最後のステップが短くても、見出しが上のバーの線にそろう所までスクロールできるようにする */
 #s10,#v6s11{min-height:calc(100vh - var(--ctl-h,130px))}
 /* layout + sidebar */
-.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:1360px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;max-width:1390px}
 .layout>main{min-width:0}
 .side{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--ctl-h,130px));align-self:start;padding-top:16px;max-height:calc(100vh - var(--ctl-h,130px));overflow:auto}
 .side-h{font-size:12.5px;letter-spacing:.14em;color:var(--muted);margin:0 0 10px}
@@ -853,6 +853,13 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .dp-tbl code{overflow-wrap:anywhere}.dp-tbl th{white-space:nowrap}
 @media(max-width:640px){.dp-card .at-stage svg{width:max(100%,calc(var(--w)*.85))}.dp-lan{grid-template-columns:repeat(4,minmax(0,1fr))}.dp-reach{font-size:12.5px}.dp-days{grid-template-columns:86px repeat(6,minmax(0,1fr))}.dp-days,.dp-days code{font-size:12px}}
 .deep a{color:var(--accent)}
+/* 目次の2段目と、図の番号 */
+.ch-num b{color:var(--accent);letter-spacing:0;font-size:15.5px}
+.side ol.sub{padding:0 0 8px 39px}.side ol.sub::before{display:none}
+.side .sub a{min-height:0;gap:7px;padding:3px 0;font-size:12.5px;line-height:1.45;align-items:flex-start}.side .sub i{flex:none;min-width:27px;font-style:normal;font-variant-numeric:tabular-nums}
+.side a[data-step] .st{font-weight:700;color:var(--fg)}.side a[data-step].on .st{color:var(--accent)}
+.numd{counter-reset:fg}.numd .fig-title::before{counter-increment:fg;content:var(--no) counter(fg);display:inline-block;margin-right:9px;padding:5px 7px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font:700 13px/1 var(--sans);font-variant-numeric:tabular-nums}
+@media(max-width:960px){.side .sub a{font-size:14px;padding:8px 0}}
 </style>
 </head>
 <body data-ver="4">
@@ -882,7 +889,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </div>
 
 <div class="layout wrap">
-<nav class="side" id="side" aria-label="ステップ一覧"><div class="ver ver-side" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div><ol class="v4"><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットと重み</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">境界線とマスク</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">3</span><span class="st">区画の範囲</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">4</span><span class="st">ホスト台数を算出</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">5</span><span class="st">台数から逆算</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">6</span><span class="st">サブネット数（分割）</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカード</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">8</span><span class="st">練習問題</span></a></li></ol><ol class="v6"><li><a href="#v6s1" data-step="v6s1"><span class="sn">1</span><span class="st">IPv4との違い</span></a></li><li><a href="#v6s2" data-step="v6s2"><span class="sn">2</span><span class="st">アドレスを8つに区切る</span></a></li><li><a href="#v6s3" data-step="v6s3"><span class="sn">3</span><span class="st">省略のルール</span></a></li><li><a href="#v6s4" data-step="v6s4"><span class="sn">4</span><span class="st">なぜ /64 なのか</span></a></li><li><a href="#v6s5" data-step="v6s5"><span class="sn">5</span><span class="st">/48 から /64 を作る</span></a></li><li><a href="#v6s6" data-step="v6s6"><span class="sn">6</span><span class="st">/の数字の使い分け</span></a></li><li><a href="#v6s7" data-step="v6s7"><span class="sn">7</span><span class="st">EUI-64</span></a></li><li><a href="#v6s8" data-step="v6s8"><span class="sn">8</span><span class="st">アドレスの種類</span></a></li><li><a href="#v6s9" data-step="v6s9"><span class="sn">9</span><span class="st">範囲の計算（4で割る）</span></a></li><li><a href="#v6s10" data-step="v6s10"><span class="sn">10</span><span class="st">区画の範囲の結果</span></a></li><li><a href="#v6s11" data-step="v6s11"><span class="sn">11</span><span class="st">練習問題</span></a></li></ol></nav>
+<nav class="side" id="side" aria-label="ステップ一覧"><div class="ver ver-side" role="group" aria-label="IPv4とIPv6の切り替え"><button type="button" data-ver="4" aria-pressed="true">IPv4</button><button type="button" data-ver="6" aria-pressed="false">IPv6</button></div><ol class="v4"><li><a href="#s1" data-step="s1"><span class="sn">1</span><span class="st">ビットの重みと10進数</span></a></li><li><a href="#s2" data-step="s2"><span class="sn">2</span><span class="st">ネットワーク部とサブネットマスク</span></a></li><li><a href="#s4" data-step="s4"><span class="sn">3</span><span class="st">区画の先頭と末尾</span></a></li><li><a href="#s3" data-step="s3"><span class="sn">4</span><span class="st">ホストの台数（2個引く理由）</span></a></li><li><a href="#s6" data-step="s6"><span class="sn">5</span><span class="st">台数から/の数字を決める</span></a></li><li><a href="#s5" data-step="s5"><span class="sn">6</span><span class="st">サブネット分割と経路の集約</span></a></li><li><a href="#s7" data-step="s7"><span class="sn">7</span><span class="st">ワイルドカードマスク</span></a></li><li><a href="#s10" data-step="s10"><span class="sn">8</span><span class="st">練習問題：IPv4 の計算</span></a></li></ol><ol class="v6"><li><a href="#v6s1" data-step="v6s1"><span class="sn">1</span><span class="st">IPv4 と IPv6 の長さ</span></a></li><li><a href="#v6s2" data-step="v6s2"><span class="sn">2</span><span class="st">8つのフィールドと16進数</span></a></li><li><a href="#v6s3" data-step="v6s3"><span class="sn">3</span><span class="st">0 と :: の省略</span></a></li><li><a href="#v6s4" data-step="v6s4"><span class="sn">4</span><span class="st">/64 を使う理由</span></a></li><li><a href="#v6s5" data-step="v6s5"><span class="sn">5</span><span class="st">/48 から /64 を作る</span></a></li><li><a href="#v6s6" data-step="v6s6"><span class="sn">6</span><span class="st">/の数字ごとの使い道</span></a></li><li><a href="#v6s7" data-step="v6s7"><span class="sn">7</span><span class="st">EUI-64・SLAAC・DHCPv6</span></a></li><li><a href="#v6s8" data-step="v6s8"><span class="sn">8</span><span class="st">アドレスの種類と近隣探索</span></a></li><li><a href="#v6s9" data-step="v6s9"><span class="sn">9</span><span class="st">範囲の計算（4で割る）</span></a></li><li><a href="#v6s10" data-step="v6s10"><span class="sn">10</span><span class="st">計算した区画の範囲</span></a></li><li><a href="#v6s11" data-step="v6s11"><span class="sn">11</span><span class="st">練習問題：IPv6 の計算</span></a></li></ol></nav>
 <button type="button" class="toc-fab" id="tocFab" aria-controls="side" aria-expanded="false">ステップ一覧</button>
 <div class="side-scrim" id="sideScrim" hidden></div>
 <main>
@@ -1518,8 +1525,33 @@ $('hostIn').addEventListener('input',e=>{st.hosts=e.target.value===''?NaN:Number
 $('ipZero').onclick=()=>{st.ip=0;$('ipIn').removeAttribute('aria-invalid');$('ipErr').textContent='';$('ipIn').value='0.0.0.0';render();};
 $('hostIn').value=st.hosts;$('growIn').value=st.grow;
 render();newQ();
+/* 目次の2段目。1行＝ 節のid|ステップの名前|図の見出しの短い名前（画面に出る順）|…|!症状の名前。番号（1-1 など）は CSS の counter で見出しにも付く */
+const TOC=`s1|ビットの重みと10進数|0と1を切り替える|128〜1 の重み|0〜255 の256通り|番号の種類と届く範囲|!169.254・172.32 の見分け
+s2|ネットワーク部とサブネットマスク|境界線を引く|32ビットの内訳|マスクの1と0|3つの書き方|/31 と /32
+s4|区画の先頭と末尾|区画に区切る|範囲の結果
+s3|ホストの台数（2個引く理由）|ホスト部のビット数|先頭と末尾は使えない
+s6|台数から/の数字を決める|機器の台数|増える分の余裕|区画の大きさの候補|台数が入るか
+s5|サブネット分割と経路の集約|分割前の/の数字|境界線が右へ動く|複数の /24 を1行に集約
+s7|ワイルドカードマスク|0と1を反対にする|255 から引く|ビットの意味|一致する範囲|ACL・OSPF などで使う場面|サブネットマスクを使う場面|よく使う書き方
+s10|練習問題：IPv4 の計算
+v6s1|IPv4 と IPv6 の長さ
+v6s2|8つのフィールドと16進数|アドレスを入れる|/の数字|16ビットずつ8つ|16進数1けたは4ビット
+v6s3|0 と :: の省略
+v6s4|/64 を使う理由|後半64ビットの役目|4つの理由
+v6s5|/48 から /64 を作る|/64 に分ける|作れる区画の数|次の区画の番号
+v6s6|/の数字ごとの使い道|/32・/48・/64・/128|マスク表記が無い理由
+v6s7|EUI-64・SLAAC・DHCPv6|MAC から後半を作る|7ビット目の反転|使う所・使わない所|RA の A・M・O フラグ|一時アドレス|!番号が2つ付く・付かない
+v6s8|アドレスの種類と近隣探索|種類と届く範囲|ARP と NS・NA|!ACL の deny で隣と切れる|次の相手が fe80::
+v6s9|範囲の計算（4で割る）|アドレスと/を入れる|32けたに展開|あまりの早見表
+v6s10|計算した区画の範囲|区画に区切る|範囲の結果
+v6s11|練習問題：IPv6 の計算`.split('\n').map(l=>l.split('|'));
+const tocHit=(id,k)=>k==='t'?$(id).querySelector('.traps'):$(id).querySelectorAll('.fig-title')[k-1];
+TOC.forEach(([id,n,...f])=>{const a=document.querySelector('.side a[data-step="'+id+'"]'),no=a.querySelector('.sn').textContent,s=$(id);
+  s.querySelector('.ch-num').insertAdjacentHTML('beforeend','　<b>'+n+'</b>');
+  if(!f.length)return;s.style.setProperty('--no','"'+no+'-"');s.classList.add('numd');
+  a.insertAdjacentHTML('afterend','<ol class="sub">'+f.map((x,j)=>{const w=x[0]==='!',i=f.slice(0,j).filter(y=>y[0]!=='!').length;return '<li><a href="#'+id+'" data-in="'+id+'" data-k="'+(w?'t':i+1)+'"><i>'+(w?'!':no+'-'+(i+1))+'</i><span>'+(w?x.slice(1):x)+'</span></a></li>'}).join('')+'</ol>')});
 /* sidebar */
-(function(){const links=[...document.querySelectorAll('.side a')],side=$('side'),fab=$('tocFab'),scrim=$('sideScrim');
+(function(){const links=[...document.querySelectorAll('.side a[data-step]')],subs=[...document.querySelectorAll('.sub a')],side=$('side'),fab=$('tocFab'),scrim=$('sideScrim');
   const ctl=()=>document.querySelector('.ctl.v'+st.ver);
   const setH=()=>document.documentElement.style.setProperty('--ctl-h',ctl().offsetHeight+'px');setH();addEventListener('resize',setH);
   if(window.ResizeObserver){const ro=new ResizeObserver(setH);document.querySelectorAll('.ctl').forEach(e=>ro.observe(e))}
@@ -1527,7 +1559,10 @@ render();newQ();
   fab.onclick=()=>{const o=!side.classList.contains('open');side.classList.toggle('open',o);scrim.hidden=!o;fab.setAttribute('aria-expanded',String(o))};
   scrim.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.step).scrollIntoView({behavior:'smooth',block:'start'});close();}));
-  const mark=()=>{const secs=links.filter(a=>a.closest('ol').classList.contains('v'+st.ver)).map(a=>$(a.dataset.step));const y=ctl().offsetHeight+innerHeight*0.25;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}links.forEach(a=>{const on=a.dataset.step===cur.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})};
+  subs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const x=tocHit(a.dataset.in,a.dataset.k);if(x)scrollTo({top:x.getBoundingClientRect().top+scrollY-ctl().offsetHeight-14,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});close()}));
+  const follow=a=>{if(!a||side.matches(':hover')||side.scrollHeight<=side.clientHeight+2)return;const r=a.getBoundingClientRect(),b=side.getBoundingClientRect();if(r.top<b.top+30||r.bottom>b.bottom-30)side.scrollTop+=r.top-b.top-b.height*.4};
+  const mark=()=>{const secs=links.filter(a=>a.closest('ol').classList.contains('v'+st.ver)).map(a=>$(a.dataset.step));const y=ctl().offsetHeight+innerHeight*0.25;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}links.forEach(a=>{const on=a.dataset.step===cur.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
+    const y2=ctl().offsetHeight+60;let c2=null,t2=-1e9;for(const a of subs)if(a.dataset.in===cur.id){const x=tocHit(a.dataset.in,a.dataset.k);const r=x&&x.getBoundingClientRect().top;if(x&&r<=y2&&r>t2+4){c2=a;t2=r}}subs.forEach(a=>a.classList.toggle('on',a===c2));follow(c2||links.find(a=>a.classList.contains('on')))};
   addEventListener('scroll',mark,{passive:true});
   const setVer=v=>{st.ver=v;document.body.dataset.ver=v;document.querySelectorAll('.ver button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ver===v)));setH();mark()};
   document.querySelectorAll('.ver button').forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.ver;if(v===st.ver)return;setVer(v);save();
