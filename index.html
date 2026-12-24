@@ -1178,6 +1178,7 @@ dl.gl dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
     <div class="fig">
       <p class="fig-title">外へ出るときの番号は、毎日入れ替わる（一時アドレス）</p>
       <div class="dp-day"><label for="dpDay" class="cap" style="margin:0">今日は</label><input type="range" id="dpDay" min="0" max="5" value="1"><b class="pfx-val" id="dpDayV" style="font-size:22px"></b></div>
+      <div class="chips" id="dpDayB"><button type="button" data-day="0">1日目</button><button type="button" data-day="1">2日目</button><button type="button" data-day="2">3日目</button><button type="button" data-day="3">4日目</button><button type="button" data-day="4">5日目</button><button type="button" data-day="5">6日目</button></div>
       <div class="dp-days" id="dpDays" style="margin-top:12px"></div>
       <p class="dp-say" id="dpDaySay" aria-live="polite"></p>
       <p class="cap">標準（RFC 8981）の初めの値の例です。替わる間隔や残る日数は OS で違います。</p>
@@ -2090,10 +2091,10 @@ $('dpRaGo').onclick=async()=>{const p=player(svg,'ra');
 draw();
 // 一時アドレス：RFC 8981 の既定（新しい通信に1日、覚えておくのは2日）
 const ID=['8c1f:42d7:…','3e90:b7c4:…','a5d2:09ef:…','61bb:7c38:…','f047:d1a6:…'];
-const days=()=>{const d=+$('dpDay').value;$('dpDayV').textContent=`${d+1}日目`;
+const days=()=>{const d=+$('dpDay').value;$('dpDayV').textContent=`${d+1}日目`;mark('dpDayB','[data-day]',b=>+b.dataset.day===d);
   $('dpDays').innerHTML='<i></i>'+[0,1,2,3,4,5].map(i=>`<i class="d${i===d?' now':''}">${i+1}日目</i>`).join('')+`<code>変えない番号</code>`+[0,1,2,3,4,5].map(i=>`<i class="fix${i>d?' later':''}">待つ</i>`).join('')+ID.map((x,k)=>`<code>${x}</code>`+[0,1,2,3,4,5].map(i=>`<i class="${i===k?'use':i===k+1?'keep':''}${i>d?' later':''}">${i===k?'使う':i===k+1?'続き':''}</i>`).join('')).join('');
   say('dpDaySay',d<5?`<b>${ID[d]} で外へ出る</b>${d?`前の日の ${ID[d-1]} は、つないだままの通信のためだけに残る。`:'外から見える番号は、毎日変わる。'}`:`<b>6日目も、また新しい番号に替わる</b>（この図では省略）`)};
-$('dpDay').addEventListener('input',days);days();
+$('dpDay').addEventListener('input',days);press('dpDayB','[data-day]',b=>{$('dpDay').value=b.dataset.day;days()});days();
 })();
 
 /* ---- IPv6 ステップ8：隣を探す ---- */
